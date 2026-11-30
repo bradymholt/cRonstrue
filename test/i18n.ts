@@ -389,6 +389,13 @@ describe("i18n", function () {
       );
     });
 
+    it("0 12 10 * */2,1", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "ru" }),
+        "В 12:00, в 10 число месяца и каждые 2 дня недели и понедельник",
+      );
+    });
+
     it("* * * * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string, { locale: "ru" }), "Каждую минуту");
     });

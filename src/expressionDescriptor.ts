@@ -326,12 +326,15 @@ export class ExpressionDescriptor {
       // A list with a step joins its items with its own "and", so a day in it leaves out the "and" of
       // ", and on %s" ("*\/2,1" would read "every 2 days of the week and and on Monday"). The "and" that
       // joins the day of week clause to the day of month goes once in front of the whole list below.
+      // Compare without the comma: ru has " и " as its "and" but ", и %s" for a day.
+      const andWord = andPrefix ? ExpressionDescriptor.removeLeadingComma(andPrefix).trim() : "";
+      const dayWithAnd = ExpressionDescriptor.removeLeadingComma(this.i18n.commaAndOnX0()).replace(/^\s+/, "");
       const dropsDayAnd =
         isListWithStep &&
         this.expressionParts[3] != "*" &&
         !this.options.logicalAndDayFields &&
-        !!andPrefix &&
-        this.i18n.commaAndOnX0().indexOf(andPrefix) == 0;
+        !!andWord &&
+        dayWithAnd.indexOf(andWord + " ") == 0;
 
       description = this.getSegmentDescription(dayOfWeekExpression, {
         all: this.i18n.commaEveryDay(),
@@ -393,7 +396,7 @@ export class ExpressionDescriptor {
             } else if (this.options.logicalAndDayFields) {
               format = this.i18n.commaOnlyOnX0(s);
             } else if (dropsDayAnd) {
-              format = this.i18n.commaAndOnX0().substring(andPrefix!.length);
+              format = dayWithAnd.substring(andWord.length).replace(/^\s+/, "");
             } else {
               format = this.i18n.commaAndOnX0();
             }

@@ -1179,6 +1179,13 @@ describe("Cronstrue", function () {
       );
     });
 
+    it("0 12 10 * 1,3,*/2", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 PM, on day 10 of the month, and on Monday, on Wednesday, and every 2 days of the week",
+      );
+    });
+
     it("0 12 10 * */2,1/2", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string),
