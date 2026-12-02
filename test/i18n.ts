@@ -610,6 +610,22 @@ describe("i18n", function () {
         "次において実施00:00、月のうち 5 日ごと、月の 5 日目 に開始",
       );
     });
+
+    // Every part after the time starts with "、", like the other parts of this locale do
+    [
+      ["0 0 * * 1", "次において実施00:00、月曜日 にのみ"],
+      ["0 0 * 1 *", "次において実施00:00、1月 でのみ"],
+      ["0 0 1 1 * 2026", "次において実施00:00、月の 1 日目、1月 でのみ、2026 でのみ"],
+      ["0 0 L * *", "次において実施00:00、月の最終日に"],
+      ["0 0 LW * *", "次において実施00:00、月の最後の平日に"],
+      ["0 0 15W * *", "次において実施00:00、月の 15 日の直近の平日 に"],
+      ["0 0 * * 5L", "次において実施00:00、月の最後の 金曜日 に"],
+      ["0 0 * * 1#2", "次において実施00:00、月のうち 2 番目 月曜日"],
+    ].forEach(([expression, expected]) => {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "ja" }), expected);
+      });
+    });
   });
 
   describe("ko", function () {

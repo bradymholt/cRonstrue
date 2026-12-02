@@ -83,28 +83,28 @@ export class ja implements Locale {
     return "5 番目";
   }
   commaOnThe(): string {
-    return "次に";
+    return "、";
   }
   spaceX0OfTheMonth(): string {
     return "月のうち %s";
   }
   commaOnTheLastX0OfTheMonth(): string {
-    return "月の最後の %s に";
+    return "、月の最後の %s に";
   }
   commaOnlyOnX0(): string {
-    return "%s にのみ";
+    return "、%s にのみ";
   }
   commaEveryX0Months(): string {
     return "、%s か月ごと";
   }
   commaOnlyInX0(): string {
-    return "%s でのみ";
+    return "、%s でのみ";
   }
   commaOnTheLastDayOfTheMonth(): string {
-    return "次の最終日に";
+    return "、月の最終日に";
   }
   commaOnTheLastWeekdayOfTheMonth(): string {
-    return "月の最後の平日に";
+    return "、月の最後の平日に";
   }
   firstWeekday(): string {
     return "最初の平日";
@@ -113,7 +113,7 @@ export class ja implements Locale {
     return "%s 日の直近の平日";
   }
   commaOnTheX0OfTheMonth(): string {
-    return "月の %s に";
+    return "、月の %s に";
   }
   commaEveryX0Days(): string {
     return "、月のうち %s 日ごと";
