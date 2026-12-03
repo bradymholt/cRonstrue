@@ -382,6 +382,16 @@ describe("i18n", function () {
   });
 
   describe("ru", function () {
+    [
+      ["0 0 * */2 *", "В 00:00, каждые 2 месяца"],
+      ["0 0 1 */3 *", "В 00:00, в 1 число месяца, каждые 3 месяца"],
+      ["0 0 * 1,*/2 *", "В 00:00, только январь и каждые 2 месяца"],
+    ].forEach(([expression, expected]) => {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "ru" }), expected);
+      });
+    });
+
     it("0 * 31 * 1-5/2", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ru" }),
@@ -529,6 +539,16 @@ describe("i18n", function () {
   });
 
   describe("tg", function () {
+    [
+      ["0 0 * */2 *", "Дар 00:00, ҳар 2 моҳ"],
+      ["0 0 1 */3 *", "Дар 00:00, дар рӯзи 1-и моҳ, ҳар 3 моҳ"],
+      ["0 0 * 1,*/2 *", "Дар 00:00, танҳо январ ва ҳар 2 моҳ"],
+    ].forEach(([expression, expected]) => {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "tg" }), expected);
+      });
+    });
+
     it("* * * * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string, { locale: "tg" }), "Ҳар дақиқа");
     });
@@ -817,6 +837,16 @@ describe("i18n", function () {
   });
 
   describe("bg", function () {
+    [
+      ["0 0 * */2 *", "В 00:00, всеки 2 месеца"],
+      ["0 0 1 */3 *", "В 00:00, на 1-во число от месеца, всеки 3 месеца"],
+      ["0 0 * 1,*/2 *", "В 00:00, януари и всеки 2 месеца"],
+    ].forEach(([expression, expected]) => {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "bg" }), expected);
+      });
+    });
+
     it("* * * * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string, { locale: "bg" }), "Всяка минута");
     });
