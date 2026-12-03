@@ -334,6 +334,23 @@ describe("Cronstrue", function () {
       );
     });
 
+    // A leading zero does not change the day: "07" is 7 (Sunday), as "01" is 1 (Monday)
+    it("46 9 * * 07", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 09:46 AM, only on Sunday");
+    });
+
+    it("46 9 * * 05-07", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 09:46 AM, Friday through Sunday");
+    });
+
+    it("46 9 * * 00-07", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 09:46 AM, Sunday through Saturday");
+    });
+
+    it("46 9 * * 07#2", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 09:46 AM, on the second Sunday of the month");
+    });
+
     it("23 12 15 * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, on day 15 of the month");
     });

@@ -188,6 +188,9 @@ export class CronParser {
       }
     }
 
+    // A leading zero does not change a day (not a # or / number), so "07" is 7. Drop it before 7 and "0-7" are matched below.
+    expressionParts[5] = expressionParts[5].replace(/(^|[^#/\d])0+(?=\d)/g, "$1");
+
     if (this.dayOfWeekStartIndexZero) {
       // "0-7" runs from Sunday to Sunday again, i.e. every day. Read it as 0-6 so that 7 => 0 below
       // does not turn it into "0-0" (Sunday through Sunday).
