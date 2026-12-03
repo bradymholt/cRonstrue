@@ -151,7 +151,9 @@ export class ExpressionDescriptor {
       minuteExpression.indexOf("-") > -1 &&
       !(minuteExpression.indexOf(",") > -1) &&
       !(minuteExpression.indexOf("/") > -1) &&
-      !StringUtilities.containsAny(hourExpression, ExpressionDescriptor.specialCharacters)
+      !StringUtilities.containsAny(hourExpression, ExpressionDescriptor.specialCharacters) &&
+      // a range that wraps past the end of the hour (i.e. 50-10) is not one stretch of time
+      parseInt(minuteExpression.split("-")[0]) <= parseInt(minuteExpression.split("-")[1])
     ) {
       // minute range in single hour (i.e. 0-10 11)
       let minuteParts: string[] = minuteExpression.split("-");
