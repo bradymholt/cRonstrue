@@ -176,6 +176,11 @@ export class CronParser {
     // Convert ? to * for Hour. ? isn't valid for hour position but we can work around it.
     expressionParts[2] = expressionParts[2].replace("?", "*");
 
+    // A leading zero does not change a second, minute or hour, so "00" is 0 and "05" is 5
+    for (let i = 0; i <= 2; i++) {
+      expressionParts[i] = expressionParts[i].replace(/(^|\D)0+(?=\d)/g, "$1");
+    }
+
     // A step from the field's first value ("0/5" for minutes, "1/5" for DOM) is the same as "*/5"
     const firstValueSteps: { [index: number]: string } = { 0: "0/", 1: "0/", 2: "0/", 3: "1/", 6: "1/" };
     if (!this.monthStartIndexZero) {
