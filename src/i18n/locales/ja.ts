@@ -146,7 +146,7 @@ export class ja implements Locale {
     return "PM";
   }
   commaDaysBeforeTheLastDayOfTheMonth(): string {
-    return "月の最終日の %s 日前";
+    return "、月の最終日の %s 日前";
   }
   lastDay() {
     return "最終日";
