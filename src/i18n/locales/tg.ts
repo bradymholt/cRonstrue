@@ -136,7 +136,7 @@ export class tg implements Locale {
     return ", ва %s";
   }
   commaEveryX0Months() {
-    return " ҳар %s моҳ";
+    return ", ҳар %s моҳ";
   }
   commaOnlyInMonthX0() {
     return ", танҳо %s";

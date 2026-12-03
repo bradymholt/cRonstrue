@@ -116,7 +116,7 @@ export class ru implements Locale {
     return ", и %s";
   }
   commaEveryX0Months(s?: string) {
-    return getPhraseByNumber(s, ["", " каждые %s месяца", " каждые %s месяцев"]);
+    return getPhraseByNumber(s, ["", ", каждые %s месяца", ", каждые %s месяцев"]);
   }
   commaOnlyInMonthX0() {
     return ", только %s";

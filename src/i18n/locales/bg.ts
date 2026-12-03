@@ -122,7 +122,7 @@ export class bg implements Locale {
     return " и %s";
   }
   public commaEveryX0Months(s?: string): string {
-    return " всеки %s месеца";
+    return ", всеки %s месеца";
   }
   public commaOnlyInMonthX0(): string {
     return ", %s";
