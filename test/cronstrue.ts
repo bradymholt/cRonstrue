@@ -132,6 +132,26 @@ describe("Cronstrue", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "Every hour, between 09:00 AM and 05:00 PM");
     });
 
+    // A leading zero does not change a time value: "00" is 0, as "05" is 5
+    it("00 9-17 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "Every hour, between 09:00 AM and 05:00 PM");
+    });
+
+    it("00 */2 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "On the hour, every 2 hours");
+    });
+
+    it("00 30 9 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 09:30 AM");
+    });
+
+    it("0 05/15 * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "Every 15 minutes, starting at 5 minutes past the hour",
+      );
+    });
+
     it("0 * ? * 2/1 *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "Every hour, Tuesday through Saturday");
     });
