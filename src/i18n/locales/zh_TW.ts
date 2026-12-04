@@ -90,13 +90,13 @@ export class zh_TW implements Locale {
     return ", 在每月 ";
   }
   spaceX0OfTheMonth() {
-    return "%s ";
+    return "%s";
   }
   lastDay() {
     return "最後一天";
   }
   commaOnTheLastX0OfTheMonth() {
-    return ", 每月的最後一個 %s ";
+    return ", 每月的最後一個 %s";
   }
   commaOnlyOnX0() {
     return ", 僅在 %s";
@@ -105,7 +105,7 @@ export class zh_TW implements Locale {
     return ", 或 %s";
   }
   commaEveryX0Months() {
-    return ", 每 %s 月";
+    return ", 每 %s 個月";
   }
   commaOnlyInX0() {
     return ", 僅在 %s";
@@ -132,7 +132,7 @@ export class zh_TW implements Locale {
     return "最接近 %s 號的工作日";
   }
   commaOnTheX0OfTheMonth() {
-    return ", 每月的 %s ";
+    return ", 每月的%s";
   }
   commaEveryX0Days() {
     return ", 每 %s 天";
@@ -150,7 +150,7 @@ export class zh_TW implements Locale {
     return ", %s 開始";
   }
   dayX0() {
-    return " %s 號";
+    return "%s 號";
   }
   daysOfTheWeek() {
     return ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
