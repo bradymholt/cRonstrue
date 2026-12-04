@@ -486,6 +486,34 @@ describe("i18n", function () {
         "每 5 分鐘, 在 15:00 和 15:59 之間, 星期一 到 星期五",
       );
     });
+
+    it("0 12 1,15 */2 *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "zh_TW" }),
+        "在 12:00, 每月的 1 號 和 15 號, 每 2 個月",
+      );
+    });
+
+    it("0 12 1-10 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "zh_TW" }),
+        "在 12:00, 在每月的 1 號 和 10 號 之間",
+      );
+    });
+
+    it("0 12 15W * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "zh_TW" }),
+        "在 12:00, 每月的最接近 15 號的工作日",
+      );
+    });
+
+    it("0 12 * * 5#2,5L", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "zh_TW" }),
+        "在 12:00, 在每月第二個 星期五 和 每月的最後一個 星期五",
+      );
+    });
   });
 
   describe("he", function () {
