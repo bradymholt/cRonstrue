@@ -46,7 +46,7 @@ export class ca implements Locale {
     return ", el dia %s del mes";
   }
   commaOnlyInX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", sólo %s" : ", sólo en %s";
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", només %s" : ", només en %s";
   }
   commaOnlyOnX0(s?: string) {
     return s && s.split(",")[0].indexOf("-") > -1 ? ", només %s" : ", només el %s";

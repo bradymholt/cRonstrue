@@ -1029,7 +1029,7 @@ describe("i18n", function () {
       ["fr", "0 9 * * 1-3,5", "À 09:00, uniquement de lundi à mercredi et vendredi"],
       ["fr", "0 9 * 1-3,6 *", "À 09:00, uniquement de janvier à mars et juin"],
       ["ca", "0 9 * * 1-3,5", "A les 09:00, només de dilluns a dimecres i divendres"],
-      ["ca", "0 9 * 1-3,6 *", "A les 09:00, sólo de gener a març i juny"],
+      ["ca", "0 9 * 1-3,6 *", "A les 09:00, només de gener a març i juny"],
       ["pt_BR", "0 9 * 1-3,6 *", "Às 09:00, somente de janeiro a março e junho"],
       ["pt_BR", "0 9 * 10-12,1 *", "Às 09:00, somente de outubro a dezembro e janeiro"],
       ["pt_PT", "0 9 * * 1-3,5", "Às 09:00, somente de segunda-feira a quarta-feira e sexta-feira"],
