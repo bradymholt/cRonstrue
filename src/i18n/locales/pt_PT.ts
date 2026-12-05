@@ -44,11 +44,11 @@ export class pt_PT implements Locale {
   commaOnDayX0OfTheMonth() {
     return ", no dia %s do mês";
   }
-  commaOnlyInX0() {
-    return ", somente em %s";
+  commaOnlyInX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", somente %s" : ", somente em %s";
   }
-  commaOnlyOnX0() {
-    return ", somente de %s";
+  commaOnlyOnX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", somente %s" : ", somente de %s";
   }
   commaAndOnX0() {
     return ", e de %s";

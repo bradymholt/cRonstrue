@@ -1019,6 +1019,42 @@ describe("i18n", function () {
     });
   });
 
+  describe("a list that starts with a range", function () {
+    // The range brings its own "from" ("de lunes a miércoles"), so "only on/in" leaves out its preposition
+    const cases: [string, string, string][] = [
+      ["es", "0 9 * * 1-3,5", "A las 09:00, sólo de lunes a miércoles y viernes"],
+      ["es", "0 9 * 1-3,6 *", "A las 09:00, sólo de enero a marzo y junio"],
+      ["es", "0 0 9 1 1 ? 2020-2022,2025", "A las 09:00, el día 1 del mes, sólo en enero, sólo de 2020 a 2022 y 2025"],
+      ["es", "0 9 * * 1,3-5", "A las 09:00, sólo el lunes y de miércoles a viernes"],
+      ["fr", "0 9 * * 1-3,5", "À 09:00, uniquement de lundi à mercredi et vendredi"],
+      ["fr", "0 9 * 1-3,6 *", "À 09:00, uniquement de janvier à mars et juin"],
+      ["ca", "0 9 * * 1-3,5", "A les 09:00, només de dilluns a dimecres i divendres"],
+      ["ca", "0 9 * 1-3,6 *", "A les 09:00, només de gener a març i juny"],
+      ["pt_BR", "0 9 * 1-3,6 *", "Às 09:00, somente de janeiro a março e junho"],
+      ["pt_BR", "0 9 * 10-12,1 *", "Às 09:00, somente de outubro a dezembro e janeiro"],
+      ["pt_PT", "0 9 * * 1-3,5", "Às 09:00, somente de segunda-feira a quarta-feira e sexta-feira"],
+      ["pt_PT", "0 9 * 1-3,6 *", "Às 09:00, somente de janeiro a março e junho"],
+      ["ro", "0 9 * 1-3,6 *", "La 09:00, doar de ianuarie până martie și iunie"],
+      ["ru", "0 9 * * 1-3,5", "В 09:00, только с понедельника по среду и пятницу"],
+      ["ru", "0 9 * * 2-4,6", "В 09:00, только со вторника по четверг и субботу"],
+      ["tg", "0 9 * * 1-3,5", "Дар 09:00, танҳо аз душанбе то чоршанбе ва ҷумъа"],
+      ["cs", "0 9 * * 1-3,5", "V 09:00, pouze od Pondělí do Středa a Pátek"],
+      ["cs", "0 9 * 1-3,6 *", "V 09:00, pouze od Leden do Březen a Červen"],
+      ["sk", "0 9 * * 1-3,5", "V 09:00, iba od Pondelok do Streda a Piatok"],
+      ["sk", "0 9 * 1-3,6 *", "V 09:00, iba od Január do Marec a Jún"],
+      ["sl", "0 9 * * 1-3,5", "Ob 09:00, samo od Ponedeljek do Sreda in Petek"],
+      ["sl", "0 9 * 1-3,6 *", "Ob 09:00, samo od januar do marec in junij"],
+      ["hr", "0 9 * 1-3,6 *", "U 09:00, samo od siječanj do ožujak i lipanj"],
+      ["sr", "0 9 * 1-3,6 *", "U 09:00, samo od januar do mart i jun"],
+    ];
+
+    cases.forEach(([locale, expression, expected]) => {
+      it(`${locale}: ${expression}`, function () {
+        assert.equal(cronstrue.toString(expression, { locale }), expected);
+      });
+    });
+  });
+
   describe("@reboot", function () {
     const expectedByLocale: { [locale: string]: string } = {
       af: "Loop een keer, met opstart",

@@ -110,6 +110,9 @@ export class ru implements Locale {
     return getPhraseByDayOfWeek(s, [", в последнее %s месяца", ", в последний %s месяца", ", в последнюю %s месяца"]);
   }
   commaOnlyOnX0(s?: string) {
+    if (s && s.split(",")[0].indexOf("-") > -1) {
+      return ", только %s";
+    }
     return s && s[0] === "2" ? ", только во %s" : ", только в %s";
   }
   commaAndOnX0() {
@@ -121,8 +124,8 @@ export class ru implements Locale {
   commaOnlyInMonthX0() {
     return ", только %s";
   }
-  commaOnlyInX0() {
-    return ", только в %s";
+  commaOnlyInX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", только %s" : ", только в %s";
   }
   commaOnTheLastDayOfTheMonth() {
     return ", в последний день месяца";

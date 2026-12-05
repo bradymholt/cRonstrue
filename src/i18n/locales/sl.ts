@@ -47,11 +47,11 @@ export class sl implements Locale {
   commaOnDayX0OfTheMonth() {
     return ", %s. dan v mesecu";
   }
-  commaOnlyInX0() {
-    return ", samo v %s";
+  commaOnlyInX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", samo %s" : ", samo v %s";
   }
-  commaOnlyOnX0() {
-    return ", samo v %s";
+  commaOnlyOnX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", samo %s" : ", samo v %s";
   }
   commaAndOnX0() {
     return "in naprej %s";
