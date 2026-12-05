@@ -45,10 +45,10 @@ export class pt_BR implements Locale {
     return ", no dia %s do mês";
   }
   commaOnlyInX0(s?: string) {
-    return s && s.length > 1 && s[1] === "-" ? "somente %s" : ", somente em %s";
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", somente %s" : ", somente em %s";
   }
   commaOnlyOnX0(s?: string) {
-    return s && s.length > 1 && s[1] === "-" ? ", somente %s" : ", somente de %s";
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", somente %s" : ", somente de %s";
   }
   commaAndOnX0() {
     return ", e de %s";

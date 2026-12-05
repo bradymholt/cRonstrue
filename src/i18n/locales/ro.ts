@@ -56,8 +56,8 @@ export class ro implements Locale {
   commaOnDayX0OfTheMonth() {
     return ", în ziua %s a lunii";
   }
-  commaOnlyInX0() {
-    return ", doar în %s";
+  commaOnlyInX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", doar %s" : ", doar în %s";
   }
   commaOnlyOnX0() {
     return ", doar %s";

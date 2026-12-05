@@ -102,8 +102,8 @@ export class fr implements Locale {
   commaOnTheLastX0OfTheMonth() {
     return ", le dernier %s du mois";
   }
-  commaOnlyOnX0() {
-    return ", uniquement le %s";
+  commaOnlyOnX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", uniquement %s" : ", uniquement le %s";
   }
   commaAndOnX0() {
     return ", et %s";
@@ -111,8 +111,8 @@ export class fr implements Locale {
   commaEveryX0Months() {
     return ", tous les %s mois";
   }
-  commaOnlyInX0() {
-    return ", uniquement en %s";
+  commaOnlyInX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", uniquement %s" : ", uniquement en %s";
   }
   commaOnTheLastDayOfTheMonth() {
     return ", le dernier jour du mois";

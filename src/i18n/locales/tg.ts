@@ -129,8 +129,8 @@ export class tg implements Locale {
   commaOnTheLastX0OfTheMonth() {
     return ", дар охирин %s-и моҳ";
   }
-  commaOnlyOnX0() {
-    return ", танҳо дар %s";
+  commaOnlyOnX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", танҳо %s" : ", танҳо дар %s";
   }
   commaAndOnX0() {
     return ", ва %s";
@@ -141,8 +141,8 @@ export class tg implements Locale {
   commaOnlyInMonthX0() {
     return ", танҳо %s";
   }
-  commaOnlyInX0() {
-    return ", танҳо дар %s";
+  commaOnlyInX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", танҳо %s" : ", танҳо дар %s";
   }
   commaOnTheLastDayOfTheMonth() {
     return ", дар рӯзи охирини моҳ";

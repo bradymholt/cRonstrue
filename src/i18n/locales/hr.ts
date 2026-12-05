@@ -63,8 +63,8 @@ export class hr implements Locale {
     return ", %s. dan u mjesecu";
   }
 
-  commaOnlyInX0() {
-    return ", samo u %s";
+  commaOnlyInX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", samo %s" : ", samo u %s";
   }
 
   commaOnlyOnX0() {

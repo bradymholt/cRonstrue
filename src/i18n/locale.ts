@@ -49,7 +49,7 @@ export interface Locale {
   commaOnlyOnX0(s?: string): string;
   commaAndOnX0(): string;
   commaEveryX0Months(s?: string): string;
-  commaOnlyInX0(): string;
+  commaOnlyInX0(s?: string): string;
   commaOnlyInMonthX0?(): string;
   commaOnlyInYearX0?(): string;
   commaOnTheLastDayOfTheMonth(): string;

@@ -96,8 +96,8 @@ export class sk implements Locale {
   commaOnTheLastX0OfTheMonth() {
     return ", posledný %s v mesiaci";
   }
-  commaOnlyOnX0() {
-    return ", iba v %s";
+  commaOnlyOnX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", iba %s" : ", iba v %s";
   }
   commaAndOnX0() {
     return ", a v %s";
@@ -105,8 +105,8 @@ export class sk implements Locale {
   commaEveryX0Months() {
     return ", každých %s mesiacov";
   }
-  commaOnlyInX0() {
-    return ", iba v %s";
+  commaOnlyInX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", iba %s" : ", iba v %s";
   }
   commaOnTheLastDayOfTheMonth() {
     return ", posledný deň v mesiaci";
