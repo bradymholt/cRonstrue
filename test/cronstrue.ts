@@ -1114,6 +1114,20 @@ describe("Cronstrue", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 07:05 AM, every 4 years, 2016 through 9999");
     });
 
+    it("5 7 1 * * 2016/4", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 07:05 AM, on day 1 of the month, every 4 years, 2016 through 9999",
+      );
+    });
+
+    it("23 12 * JAN-MAR * 2013-2021/2", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:23 PM, January through March, every 2 years, 2013 through 2021",
+      );
+    });
+
     it("0 30 10-13 ? * wed,FRI", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string),
