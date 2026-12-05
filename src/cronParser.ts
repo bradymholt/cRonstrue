@@ -144,10 +144,10 @@ export class CronParser {
         first part as a minute part rather than a second part.
 
         Ways we detect:
-          1. Last part is a literal year (i.e. 2020)
+          1. Last part has a literal year in it (i.e. 2020, 2020-2030 or 2020/2), which a day of week never has
           2. 3rd or 5th part is specified as "?" (DOM or DOW)
       */
-      const isYearWithNoSecondsPart = /\d{4}$/.test(parsed[5]) || parsed[4] == "?" || parsed[2] == "?";
+      const isYearWithNoSecondsPart = /\d{4}/.test(parsed[5]) || parsed[4] == "?" || parsed[2] == "?";
 
       if (isYearWithNoSecondsPart) {
         // year provided; shift parts over by one
