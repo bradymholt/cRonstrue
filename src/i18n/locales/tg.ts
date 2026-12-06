@@ -1,6 +1,7 @@
 // Tajik
 
 import { Locale } from "../locale";
+import { startsWithRange } from "../localeHelpers";
 
 const weekdays = ["якшанбе", "душанбе", "сешанбе", "чоршанбе", "панҷшанбе", "ҷумъа", "шанбе"];
 
@@ -70,7 +71,7 @@ export class tg implements Locale {
     return "сонияҳои аз %s то %s";
   }
   atX0SecondsPastTheMinute(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s сония" : "дар %s сония";
+    return startsWithRange(s) ? "%s сония" : "дар %s сония";
   }
   everyX0Minutes() {
     return "ҳар %s дақиқа";
@@ -79,7 +80,7 @@ export class tg implements Locale {
     return "дақиқаҳои аз %s то %s";
   }
   atX0MinutesPastTheHour(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s дақиқа" : "дар %s дақиқа";
+    return startsWithRange(s) ? "%s дақиқа" : "дар %s дақиқа";
   }
   everyX0Hours() {
     return "ҳар %s соат";
@@ -88,7 +89,7 @@ export class tg implements Locale {
     return "аз %s то %s";
   }
   atX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "дар %s";
+    return startsWithRange(s) ? "%s" : "дар %s";
   }
   commaEveryDay() {
     return ", ҳар рӯз";
@@ -130,7 +131,7 @@ export class tg implements Locale {
     return ", дар охирин %s-и моҳ";
   }
   commaOnlyOnX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", танҳо %s" : ", танҳо дар %s";
+    return startsWithRange(s) ? ", танҳо %s" : ", танҳо дар %s";
   }
   commaAndOnX0() {
     return ", ва %s";
@@ -142,7 +143,7 @@ export class tg implements Locale {
     return ", танҳо %s";
   }
   commaOnlyInX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", танҳо %s" : ", танҳо дар %s";
+    return startsWithRange(s) ? ", танҳо %s" : ", танҳо дар %s";
   }
   commaOnTheLastDayOfTheMonth() {
     return ", дар рӯзи охирини моҳ";

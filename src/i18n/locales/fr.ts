@@ -1,6 +1,7 @@
 // French
 
 import { Locale } from "../locale";
+import { startsWithRange } from "../localeHelpers";
 export class fr implements Locale {
   conciseVerbosityReplacements() {
     return {
@@ -103,7 +104,7 @@ export class fr implements Locale {
     return ", le dernier %s du mois";
   }
   commaOnlyOnX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", uniquement %s" : ", uniquement le %s";
+    return startsWithRange(s) ? ", uniquement %s" : ", uniquement le %s";
   }
   commaAndOnX0() {
     return ", et %s";
@@ -112,7 +113,7 @@ export class fr implements Locale {
     return ", tous les %s mois";
   }
   commaOnlyInX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", uniquement %s" : ", uniquement en %s";
+    return startsWithRange(s) ? ", uniquement %s" : ", uniquement en %s";
   }
   commaOnTheLastDayOfTheMonth() {
     return ", le dernier jour du mois";
@@ -139,7 +140,7 @@ export class fr implements Locale {
     return ", du %s au %s du mois";
   }
   commaOnDayX0OfTheMonth(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", les jours %s du mois" : ", le %s du mois";
+    return startsWithRange(s) ? ", les jours %s du mois" : ", le %s du mois";
   }
   commaEveryHour() {
     return ", chaque heure";

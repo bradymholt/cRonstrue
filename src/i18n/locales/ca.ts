@@ -1,5 +1,6 @@
 // Catalan
 import { Locale } from "../locale";
+import { startsWithRange } from "../localeHelpers";
 
 export class ca implements Locale {
   use24HourTimeFormatByDefault() {
@@ -16,13 +17,13 @@ export class ca implements Locale {
     return "A les ";
   }
   atX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "a les %s";
+    return startsWithRange(s) ? "%s" : "a les %s";
   }
   atX0MinutesPastTheHour(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s minuts de l'hora" : "als %s minuts de l'hora";
+    return startsWithRange(s) ? "%s minuts de l'hora" : "als %s minuts de l'hora";
   }
   atX0SecondsPastTheMinute(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s segonds del minut" : "als %s segonds del minut";
+    return startsWithRange(s) ? "%s segonds del minut" : "als %s segonds del minut";
   }
   betweenX0AndX1() {
     return "entre les %s i les %s";
@@ -43,13 +44,13 @@ export class ca implements Locale {
     return ", cada %s mesos";
   }
   commaOnDayX0OfTheMonth(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", els dies %s del mes" : ", el dia %s del mes";
+    return startsWithRange(s) ? ", els dies %s del mes" : ", el dia %s del mes";
   }
   commaOnlyInX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", només %s" : ", només en %s";
+    return startsWithRange(s) ? ", només %s" : ", només en %s";
   }
   commaOnlyOnX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", només %s" : ", només el %s";
+    return startsWithRange(s) ? ", només %s" : ", només el %s";
   }
   commaAndOnX0() {
     return ", i el %s";

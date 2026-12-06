@@ -1,6 +1,7 @@
 // Russian
 
 import { Locale } from "../locale";
+import { startsWithRange } from "../localeHelpers";
 
 const getPhraseByNumber = (str: string | undefined, words: Array<string>) => {
   const number = Number(str);
@@ -50,7 +51,7 @@ export class ru implements Locale {
     return "секунды с %s по %s";
   }
   atX0SecondsPastTheMinute(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1
+    return startsWithRange(s)
       ? getPhraseByNumber(s, ["%s секунду", "%s секунды", "%s секунд"])
       : getPhraseByNumber(s, ["в %s секунду", "в %s секунды", "в %s секунд"]);
   }
@@ -61,7 +62,7 @@ export class ru implements Locale {
     return "минуты с %s по %s";
   }
   atX0MinutesPastTheHour(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1
+    return startsWithRange(s)
       ? getPhraseByNumber(s, ["%s минуту", "%s минуты", "%s минут"])
       : getPhraseByNumber(s, ["в %s минуту", "в %s минуты", "в %s минут"]);
   }
@@ -72,7 +73,7 @@ export class ru implements Locale {
     return "с %s по %s";
   }
   atX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "в %s";
+    return startsWithRange(s) ? "%s" : "в %s";
   }
   commaEveryDay() {
     return ", каждый день";
@@ -114,7 +115,7 @@ export class ru implements Locale {
     return getPhraseByDayOfWeek(s, [", в последнее %s месяца", ", в последний %s месяца", ", в последнюю %s месяца"]);
   }
   commaOnlyOnX0(s?: string) {
-    if (s && s.split(",")[0].indexOf("-") > -1) {
+    if (startsWithRange(s)) {
       return ", только %s";
     }
     return s && s[0] === "2" ? ", только во %s" : ", только в %s";
@@ -129,7 +130,7 @@ export class ru implements Locale {
     return ", только %s";
   }
   commaOnlyInX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", только %s" : ", только в %s";
+    return startsWithRange(s) ? ", только %s" : ", только в %s";
   }
   commaOnTheLastDayOfTheMonth() {
     return ", в последний день месяца";
@@ -160,11 +161,7 @@ export class ru implements Locale {
     return s && s.substring(0, s.indexOf("-")) == "2" ? ", со %s по %s число месяца" : ", с %s по %s число месяца";
   }
   commaOnDayX0OfTheMonth(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1
-      ? ", %s число месяца"
-      : s && s[0] == "2"
-        ? ", во %s число месяца"
-        : ", в %s число месяца";
+    return startsWithRange(s) ? ", %s число месяца" : s && s[0] == "2" ? ", во %s число месяца" : ", в %s число месяца";
   }
   commaEveryX0Years(s?: string) {
     return getPhraseByNumber(s, [", каждый %s год", ", каждые %s года", ", каждые %s лет"]);

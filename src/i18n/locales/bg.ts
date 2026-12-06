@@ -1,6 +1,7 @@
 // Bulgarian
 
 import type { Locale } from "../locale";
+import { startsWithRange } from "../localeHelpers";
 
 const getPhraseByPlural = (str: string | undefined, words: string[]): string => {
   const strAsNumber = str != null ? Number(str) : 0;
@@ -74,7 +75,7 @@ export class bg implements Locale {
     return "от %s до %s";
   }
   public atX0(s?: string): string {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "в %s";
+    return startsWithRange(s) ? "%s" : "в %s";
   }
   public commaEveryDay(): string {
     return ", всеки ден";
@@ -156,7 +157,7 @@ export class bg implements Locale {
     return `, от %s-${getNumberEnding(values[0], "ср")} до %s-${getNumberEnding(values[1], "ср")} число на месеца`;
   }
   public commaOnDayX0OfTheMonth(s?: string): string {
-    const on = s && s.split(",")[0].indexOf("-") > -1 ? "" : "на ";
+    const on = startsWithRange(s) ? "" : "на ";
     return `, ${on}%s-${getNumberEnding(s, "ср")} число от месеца`;
   }
   public commaEveryX0Years(s?: string): string {

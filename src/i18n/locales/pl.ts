@@ -1,6 +1,7 @@
 // Polish
 
 import { Locale } from "../locale";
+import { startsWithRange } from "../localeHelpers";
 export class pl implements Locale {
   use24HourTimeFormatByDefault() {
     return true;
@@ -15,13 +16,13 @@ export class pl implements Locale {
     return "O ";
   }
   atX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "o %s";
+    return startsWithRange(s) ? "%s" : "o %s";
   }
   atX0MinutesPastTheHour(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "w minutach %s" : "w %s minucie";
+    return startsWithRange(s) ? "w minutach %s" : "w %s minucie";
   }
   atX0SecondsPastTheMinute(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "w sekundach %s" : "w %s sekundzie";
+    return startsWithRange(s) ? "w sekundach %s" : "w %s sekundzie";
   }
   betweenX0AndX1() {
     return "od %s do %s";

@@ -1,6 +1,7 @@
 // Czech
 
 import { Locale } from "../locale";
+import { startsWithRange } from "../localeHelpers";
 export class cs implements Locale {
   use24HourTimeFormatByDefault() {
     return true;
@@ -37,7 +38,7 @@ export class cs implements Locale {
     return "sekundy od %s do %s";
   }
   atX0SecondsPastTheMinute(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s sekund" : "v %s sekund";
+    return startsWithRange(s) ? "%s sekund" : "v %s sekund";
   }
   everyX0Minutes() {
     return "každých %s minut";
@@ -46,7 +47,7 @@ export class cs implements Locale {
     return "minuty od %s do %s";
   }
   atX0MinutesPastTheHour(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s minut" : "v %s minut";
+    return startsWithRange(s) ? "%s minut" : "v %s minut";
   }
   everyX0Hours() {
     return "každých %s hodin";
@@ -55,7 +56,7 @@ export class cs implements Locale {
     return "mezi %s a %s";
   }
   atX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "v %s";
+    return startsWithRange(s) ? "%s" : "v %s";
   }
   commaEveryDay() {
     return ", každý den";
@@ -97,7 +98,7 @@ export class cs implements Locale {
     return ", poslední %s v měsíci";
   }
   commaOnlyOnX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", pouze %s" : ", pouze v %s";
+    return startsWithRange(s) ? ", pouze %s" : ", pouze v %s";
   }
   commaAndOnX0() {
     return ", a v %s";
@@ -106,7 +107,7 @@ export class cs implements Locale {
     return ", každých %s měsíců";
   }
   commaOnlyInX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", pouze %s" : ", pouze v %s";
+    return startsWithRange(s) ? ", pouze %s" : ", pouze v %s";
   }
   commaOnTheLastDayOfTheMonth() {
     return ", poslední den v měsíci";
