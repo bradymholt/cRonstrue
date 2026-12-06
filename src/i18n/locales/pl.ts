@@ -14,14 +14,14 @@ export class pl implements Locale {
   atSpace() {
     return "O ";
   }
-  atX0() {
-    return "o %s";
+  atX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "o %s";
   }
-  atX0MinutesPastTheHour() {
-    return "w %s minucie";
+  atX0MinutesPastTheHour(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "w minutach %s" : "w %s minucie";
   }
-  atX0SecondsPastTheMinute() {
-    return "w %s sekundzie";
+  atX0SecondsPastTheMinute(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "w sekundach %s" : "w %s sekundzie";
   }
   betweenX0AndX1() {
     return "od %s do %s";

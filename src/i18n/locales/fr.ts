@@ -138,8 +138,8 @@ export class fr implements Locale {
   commaBetweenDayX0AndX1OfTheMonth() {
     return ", du %s au %s du mois";
   }
-  commaOnDayX0OfTheMonth() {
-    return ", le %s du mois";
+  commaOnDayX0OfTheMonth(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", les jours %s du mois" : ", le %s du mois";
   }
   commaEveryHour() {
     return ", chaque heure";

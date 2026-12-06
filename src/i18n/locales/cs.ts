@@ -36,8 +36,8 @@ export class cs implements Locale {
   secondsX0ThroughX1PastTheMinute() {
     return "sekundy od %s do %s";
   }
-  atX0SecondsPastTheMinute() {
-    return "v %s sekund";
+  atX0SecondsPastTheMinute(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s sekund" : "v %s sekund";
   }
   everyX0Minutes() {
     return "každých %s minut";
@@ -45,8 +45,8 @@ export class cs implements Locale {
   minutesX0ThroughX1PastTheHour() {
     return "minuty od %s do %s";
   }
-  atX0MinutesPastTheHour() {
-    return "v %s minut";
+  atX0MinutesPastTheHour(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s minut" : "v %s minut";
   }
   everyX0Hours() {
     return "každých %s hodin";
@@ -54,8 +54,8 @@ export class cs implements Locale {
   betweenX0AndX1() {
     return "mezi %s a %s";
   }
-  atX0() {
-    return "v %s";
+  atX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "v %s";
   }
   commaEveryDay() {
     return ", každý den";

@@ -19,16 +19,16 @@ export class sr implements Locale {
     return "U ";
   }
 
-  atX0() {
-    return "u %s";
+  atX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "u %s";
   }
 
-  atX0MinutesPastTheHour() {
-    return "u %s minuta posle punog sata";
+  atX0MinutesPastTheHour(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s minuta posle punog sata" : "u %s minuta posle punog sata";
   }
 
-  atX0SecondsPastTheMinute() {
-    return "u %s sekundi posle pune minute";
+  atX0SecondsPastTheMinute(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s sekundi posle pune minute" : "u %s sekundi posle pune minute";
   }
 
   betweenX0AndX1() {

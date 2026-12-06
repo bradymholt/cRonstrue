@@ -14,14 +14,14 @@ export class pt_BR implements Locale {
   atSpace() {
     return "às ";
   }
-  atX0() {
-    return "Às %s";
+  atX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "Às %s";
   }
-  atX0MinutesPastTheHour() {
-    return "aos %s minutos da hora";
+  atX0MinutesPastTheHour(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s minutos da hora" : "aos %s minutos da hora";
   }
-  atX0SecondsPastTheMinute() {
-    return "aos %s segundos do minuto";
+  atX0SecondsPastTheMinute(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s segundos do minuto" : "aos %s segundos do minuto";
   }
   betweenX0AndX1() {
     return "entre %s e %s";
@@ -41,8 +41,8 @@ export class pt_BR implements Locale {
   commaEveryX0Months() {
     return ", a cada %s meses";
   }
-  commaOnDayX0OfTheMonth() {
-    return ", no dia %s do mês";
+  commaOnDayX0OfTheMonth(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? ", nos dias %s do mês" : ", no dia %s do mês";
   }
   commaOnlyInX0(s?: string) {
     return s && s.split(",")[0].indexOf("-") > -1 ? ", somente %s" : ", somente em %s";

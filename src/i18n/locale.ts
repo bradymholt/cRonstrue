@@ -23,14 +23,14 @@ export interface Locale {
   everyX0Seconds(s?: string): string;
   secondsX0ThroughX1PastTheMinute(): string;
   atX0SecondsPastTheMinute(s?: string): string;
-  atX0SecondsPastTheMinuteGt20?(): string;
+  atX0SecondsPastTheMinuteGt20?(s?: string): string;
   everyX0Minutes(s?: string): string;
   minutesX0ThroughX1PastTheHour(): string;
   atX0MinutesPastTheHour(s?: string): string;
-  atX0MinutesPastTheHourGt20?(): string;
+  atX0MinutesPastTheHourGt20?(s?: string): string;
   everyX0Hours(s?: string): string;
   betweenX0AndX1(): string;
-  atX0(): string;
+  atX0(s?: string): string;
   commaEveryDay(): string;
   commaEveryX0DaysOfTheWeek(s?: string): string;
   commaX0ThroughX1(s?: string): string;

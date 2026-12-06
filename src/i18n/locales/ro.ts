@@ -23,14 +23,14 @@ export class ro implements Locale {
   atSpace() {
     return "La ";
   }
-  atX0() {
-    return "la %s";
+  atX0(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s" : "la %s";
   }
-  atX0MinutesPastTheHour() {
-    return "la și %s minute";
+  atX0MinutesPastTheHour(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s minute" : "la și %s minute";
   }
-  atX0SecondsPastTheMinute() {
-    return "la și %s secunde";
+  atX0SecondsPastTheMinute(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s secunde" : "la și %s secunde";
   }
   betweenX0AndX1() {
     return "între %s și %s";
@@ -155,11 +155,11 @@ export class ro implements Locale {
   commaYearX0ThroughYearX1() {
     return ", din %s până în %s";
   }
-  atX0MinutesPastTheHourGt20() {
-    return "la și %s de minute";
+  atX0MinutesPastTheHourGt20(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s de minute" : "la și %s de minute";
   }
-  atX0SecondsPastTheMinuteGt20() {
-    return "la și %s de secunde";
+  atX0SecondsPastTheMinuteGt20(s?: string) {
+    return s && s.split(",")[0].indexOf("-") > -1 ? "%s de secunde" : "la și %s de secunde";
   }
   commaStartingX0() {
     return ", pornire %s";
