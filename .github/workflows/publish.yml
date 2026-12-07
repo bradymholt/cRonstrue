@@ -14,17 +14,24 @@ on:
     workflows: [Build]
     types: [completed]
     branches: [main]
+  schedule:
+    - cron: '0 15 * * *'
 
 permissions:
   id-token: write
   contents: write
   issues: write
   pull-requests: write
+  actions: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     outputs:
       release: ${{ steps.changes.outputs.release }}
     steps:
@@ -34,6 +41,9 @@ jobs:
           fetch-depth: 0
       - name: Check for releasable changes since last release
         id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COOLDOWN_HOURS: 48
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             echo "release=true" >> $GITHUB_OUTPUT
@@ -43,14 +53,32 @@ jobs:
           changed=$(git diff --name-only "$last_tag" HEAD -- . \
             ':!*.md' ':!docs/**' ':!test/**' ':!.github/**' ':!.vscode/**' \
             ':!.editorconfig' ':!.gitignore' ':!.tool-versions' ':!LICENSE')
-          if [ -n "$changed" ]; then
-            echo "Releasable changes since $last_tag:"
-            echo "$changed"
-            echo "release=true" >> $GITHUB_OUTPUT
-          else
+          if [ -z "$changed" ]; then
             echo "No releasable changes since $last_tag; skipping release."
             echo "release=false" >> $GITHUB_OUTPUT
+            exit 0
           fi
+          echo "Releasable changes since $last_tag:"
+          echo "$changed"
+
+          age_hours=$(( ($(date +%s) - $(git log -1 --format=%ct "$last_tag")) / 3600 ))
+          if [ "$age_hours" -lt "$COOLDOWN_HOURS" ]; then
+            echo "$last_tag was released ${age_hours}h ago (cooldown ${COOLDOWN_HOURS}h); deferring to a scheduled run."
+            echo "release=false" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            build=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml \
+              --commit "$(git rev-parse HEAD)" --json conclusion --jq '.[0].conclusion')
+            if [ "$build" != "success" ]; then
+              echo "Build for main HEAD is '${build:-missing}'; skipping release."
+              echo "release=false" >> $GITHUB_OUTPUT
+              exit 0
+            fi
+          fi
+
+          echo "release=true" >> $GITHUB_OUTPUT
 
   publish:
     runs-on: ubuntu-latest
