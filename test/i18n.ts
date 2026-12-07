@@ -1055,6 +1055,43 @@ describe("i18n", function () {
     });
   });
 
+  describe("a second, minute, hour or day of month list that starts with a range", function () {
+    // The range brings its own "from" ("de 5 a 10"), so the "at" or "on" before the list is left out
+    const cases: [string, string, string][] = [
+      ["es", "5-10,20 * * * *", "De 5 a 10 y 20 minutos de la hora"],
+      ["es", "0 9-11,15 * * *", "Cada hora, de 09:00 a 11:00 y 15:00"],
+      ["es", "0 0 1-5,10 * *", "A las 00:00, los días de 1 a 5 y 10 del mes"],
+      ["es", "10-20,30 * * * * *", "De 10 a 20 y 30 segundos del minuto"],
+      ["es", "5,10-15 * * * *", "A los 5 y de 10 a 15 minutos de la hora"],
+      ["ca", "5-10,20 * * * *", "De 5 a 10 i 20 minuts de l'hora"],
+      ["ca", "0 0 1-5,10 * *", "A les 00:00, els dies de 1 a 5 i 10 del mes"],
+      ["pt_BR", "5-10,20 * * * *", "De 5 a 10 e 20 minutos da hora"],
+      ["pt_BR", "0 9-11,15 * * *", "A cada hora, de 09:00 a 11:00 e 15:00"],
+      ["pt_BR", "0 0 1-5,10 * *", "Às 00:00, nos dias de 1 a 5 e 10 do mês"],
+      ["pt_PT", "0 0 1-5,10 * *", "Às 00:00, nos dias de 1 a 5 e 10 do mês"],
+      ["fr", "0 0 1-5,10 * *", "À 00:00, les jours de 1 à 5 et 10 du mois"],
+      ["cs", "5-10,20 * * * *", "Od 5 do 10 a 20 minut"],
+      ["sk", "0 9-11,15 * * *", "Každú hodinu, od 09:00 do 11:00 a 15:00"],
+      ["hr", "5-10,20 * * * *", "Od 5 do 10 i 20 minuta nakon punog sata"],
+      ["sr", "0 9-11,15 * * *", "Svaki sat, od 09:00 do 11:00 i 15:00"],
+      ["pl", "5-10,20 * * * *", "W minutach od 5 do 10 i 20"],
+      ["sl", "0 9-11,15 * * *", "Vsako uro, od 09:00 do 11:00 in 15:00"],
+      ["ro", "25-30,40 * * * *", "De 25 până 30 și 40 de minute"],
+      ["ro", "25-30,40 * * * * *", "De 25 până 30 și 40 de secunde"],
+      ["ru", "5-10,20 * * * *", "С 5 по 10 и 20 минут"],
+      ["ru", "0 0 1-5,10 * *", "В 00:00, с 1 по 5 и 10 число месяца"],
+      ["tg", "0 9-11,15 * * *", "Ҳар соат, аз 09:00 то 11:00 ва 15:00"],
+      ["bg", "0 9-11,15 * * *", "Всеки час, от 09:00 до 11:00 и 15:00"],
+      ["bg", "0 0 1-5,10 * *", "В 00:00, от 1 до 5 и 10-то число от месеца"],
+    ];
+
+    cases.forEach(([locale, expression, expected]) => {
+      it(`${locale}: ${expression}`, function () {
+        assert.equal(cronstrue.toString(expression, { locale }), expected);
+      });
+    });
+  });
+
   describe("@reboot", function () {
     const expectedByLocale: { [locale: string]: string } = {
       af: "Loop een keer, met opstart",

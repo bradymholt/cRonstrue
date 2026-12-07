@@ -1,6 +1,7 @@
 // Romanian
 
 import { Locale } from "../locale";
+import { startsWithRange } from "../localeHelpers";
 
 // Romanian puts "de" between a number and its noun when the number is 20 or more and ends in 00 or 20 to 99:
 // "5 minute", "19 minute", "20 de minute", "101 minute", "120 de minute"
@@ -23,14 +24,14 @@ export class ro implements Locale {
   atSpace() {
     return "La ";
   }
-  atX0() {
-    return "la %s";
+  atX0(s?: string) {
+    return startsWithRange(s) ? "%s" : "la %s";
   }
-  atX0MinutesPastTheHour() {
-    return "la și %s minute";
+  atX0MinutesPastTheHour(s?: string) {
+    return startsWithRange(s) ? "%s minute" : "la și %s minute";
   }
-  atX0SecondsPastTheMinute() {
-    return "la și %s secunde";
+  atX0SecondsPastTheMinute(s?: string) {
+    return startsWithRange(s) ? "%s secunde" : "la și %s secunde";
   }
   betweenX0AndX1() {
     return "între %s și %s";
@@ -57,7 +58,7 @@ export class ro implements Locale {
     return ", în ziua %s a lunii";
   }
   commaOnlyInX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", doar %s" : ", doar în %s";
+    return startsWithRange(s) ? ", doar %s" : ", doar în %s";
   }
   commaOnlyOnX0() {
     return ", doar %s";
@@ -155,11 +156,11 @@ export class ro implements Locale {
   commaYearX0ThroughYearX1() {
     return ", din %s până în %s";
   }
-  atX0MinutesPastTheHourGt20() {
-    return "la și %s de minute";
+  atX0MinutesPastTheHourGt20(s?: string) {
+    return startsWithRange(s) ? "%s de minute" : "la și %s de minute";
   }
-  atX0SecondsPastTheMinuteGt20() {
-    return "la și %s de secunde";
+  atX0SecondsPastTheMinuteGt20(s?: string) {
+    return startsWithRange(s) ? "%s de secunde" : "la și %s de secunde";
   }
   commaStartingX0() {
     return ", pornire %s";

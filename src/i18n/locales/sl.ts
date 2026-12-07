@@ -1,6 +1,7 @@
 // Slovenian
 
 import { Locale } from "../locale";
+import { startsWithRange } from "../localeHelpers";
 export class sl implements Locale {
   use24HourTimeFormatByDefault() {
     return true;
@@ -14,14 +15,14 @@ export class sl implements Locale {
   atSpace() {
     return "Ob ";
   }
-  atX0() {
-    return "ob %s";
+  atX0(s?: string) {
+    return startsWithRange(s) ? "%s" : "ob %s";
   }
-  atX0MinutesPastTheHour() {
-    return "ob %s.";
+  atX0MinutesPastTheHour(s?: string) {
+    return startsWithRange(s) ? "%s." : "ob %s.";
   }
-  atX0SecondsPastTheMinute() {
-    return "ob %s.";
+  atX0SecondsPastTheMinute(s?: string) {
+    return startsWithRange(s) ? "%s." : "ob %s.";
   }
   betweenX0AndX1() {
     return "od %s do %s";
@@ -48,10 +49,10 @@ export class sl implements Locale {
     return ", %s. dan v mesecu";
   }
   commaOnlyInX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", samo %s" : ", samo v %s";
+    return startsWithRange(s) ? ", samo %s" : ", samo v %s";
   }
   commaOnlyOnX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", samo %s" : ", samo v %s";
+    return startsWithRange(s) ? ", samo %s" : ", samo v %s";
   }
   commaAndOnX0() {
     return "in naprej %s";

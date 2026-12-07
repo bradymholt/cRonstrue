@@ -226,7 +226,7 @@ export class ExpressionDescriptor {
           ? ""
           : parseInt(s) < 20
             ? this.i18n.atX0SecondsPastTheMinute(s)
-            : this.i18n.atX0SecondsPastTheMinuteGt20?.() || this.i18n.atX0SecondsPastTheMinute(s),
+            : this.i18n.atX0SecondsPastTheMinuteGt20?.(s) || this.i18n.atX0SecondsPastTheMinute(s),
       bounds: { min: 0, max: 59 },
     });
   }
@@ -246,7 +246,7 @@ export class ExpressionDescriptor {
             ? this.i18n.onTheHour?.() || this.i18n.atX0MinutesPastTheHour(s)
             : parseInt(s) < 20
               ? this.i18n.atX0MinutesPastTheHour(s)
-              : this.i18n.atX0MinutesPastTheHourGt20?.() || this.i18n.atX0MinutesPastTheHour(s),
+              : this.i18n.atX0MinutesPastTheHourGt20?.(s) || this.i18n.atX0MinutesPastTheHour(s),
       bounds: { min: 0, max: 59 },
     });
   }
@@ -281,7 +281,7 @@ export class ExpressionDescriptor {
       },
       increment: (s) => StringUtilities.format(this.i18n.everyX0Hours(s), s),
       range: () => this.i18n.betweenX0AndX1(),
-      format: () => this.i18n.atX0(),
+      format: (s) => this.i18n.atX0(s),
       bounds: { min: 0, max: 23 },
     });
   }

@@ -1,6 +1,7 @@
 // Croatian
 
 import { Locale } from "../locale";
+import { startsWithRange } from "../localeHelpers";
 
 export class hr implements Locale {
   use24HourTimeFormatByDefault() {
@@ -19,16 +20,16 @@ export class hr implements Locale {
     return "U ";
   }
 
-  atX0() {
-    return "u %s";
+  atX0(s?: string) {
+    return startsWithRange(s) ? "%s" : "u %s";
   }
 
-  atX0MinutesPastTheHour() {
-    return "u %s minuta nakon punog sata";
+  atX0MinutesPastTheHour(s?: string) {
+    return startsWithRange(s) ? "%s minuta nakon punog sata" : "u %s minuta nakon punog sata";
   }
 
-  atX0SecondsPastTheMinute() {
-    return "u %s sekundi nakon pune minute";
+  atX0SecondsPastTheMinute(s?: string) {
+    return startsWithRange(s) ? "%s sekundi nakon pune minute" : "u %s sekundi nakon pune minute";
   }
 
   betweenX0AndX1() {
@@ -64,7 +65,7 @@ export class hr implements Locale {
   }
 
   commaOnlyInX0(s?: string) {
-    return s && s.split(",")[0].indexOf("-") > -1 ? ", samo %s" : ", samo u %s";
+    return startsWithRange(s) ? ", samo %s" : ", samo u %s";
   }
 
   commaOnlyOnX0() {
