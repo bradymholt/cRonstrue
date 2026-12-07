@@ -720,6 +720,24 @@ describe("i18n", function () {
     it("* * LW * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string, { locale: "ko" }), "1분마다, 매월 마지막 평일");
     });
+
+    it("0 0 12 * * ? 2026", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string, { locale: "ko" }), "오후 12:00, 2026년에만");
+    });
+
+    it("0 0 12 * * ? 2026-2028", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "ko" }),
+        "오후 12:00, 2026년부터 2028년까지",
+      );
+    });
+
+    it("0 0 12 * * ? 2026/2", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "ko" }),
+        "오후 12:00, 2년마다, 2026년부터 9999년까지",
+      );
+    });
   });
 
   describe("hu", function () {

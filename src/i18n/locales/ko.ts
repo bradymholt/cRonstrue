@@ -155,6 +155,14 @@ export class ko implements Locale {
     return ", %s에만";
   }
 
+  public commaOnlyInYearX0() {
+    return ", %s년에만";
+  }
+
+  public commaYearX0ThroughYearX1() {
+    return ", %s년부터 %s년까지";
+  }
+
   public commaOnTheLastDayOfTheMonth() {
     return ", 해당 월의 마지막 날에";
   }
