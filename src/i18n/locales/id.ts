@@ -61,7 +61,7 @@ export class id implements Locale {
     return ", setiap hari";
   }
   commaEveryX0DaysOfTheWeek() {
-    return ", setiap hari %s  dalam seminggu";
+    return ", setiap %s hari dalam seminggu";
   }
   commaX0ThroughX1() {
     return ", %s sampai %s";
@@ -103,7 +103,7 @@ export class id implements Locale {
     return ", dan pada %s";
   }
   commaEveryX0Months() {
-    return ", setiap bulan %s ";
+    return ", setiap %s bulan";
   }
   commaOnlyInX0() {
     return ", hanya pada %s";

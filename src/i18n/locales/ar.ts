@@ -16,7 +16,7 @@ export class ar implements Locale {
     return "كل ساعة";
   }
   atSpace() {
-    return " ";
+    return "";
   }
   everyMinuteBetweenX0AndX1() {
     return "كل دقيقة بين %s و %s";
