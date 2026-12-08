@@ -127,7 +127,14 @@ describe("i18n", function () {
     it("0 9 * * */2", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "id" }),
-        "Pada 09:00, setiap hari 2  dalam seminggu",
+        "Pada 09:00, setiap 2 hari dalam seminggu",
+      );
+    });
+
+    it("0 0 1 */3 *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "id" }),
+        "Pada 00:00, pada hari 1 dalam sebulan, setiap 3 bulan",
       );
     });
   });
@@ -790,14 +797,14 @@ describe("i18n", function () {
     it("0 0 L-3,L-1 * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        " 00:00، 3 أيام قبل اخر يوم من الشهر و 1 أيام قبل اخر يوم من الشهر",
+        "00:00، 3 أيام قبل اخر يوم من الشهر و 1 أيام قبل اخر يوم من الشهر",
       );
     });
 
     it("0 0 * * 1,5L", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        " 00:00، الإثنين فقط و في اخر الجمعة من الشهر",
+        "00:00، الإثنين فقط و في اخر الجمعة من الشهر",
       );
     });
 
@@ -815,28 +822,28 @@ describe("i18n", function () {
     it("0 0 1-5,15 * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        " 00:00، في اليوم 1 حتى 5 و 15 من الشهر",
+        "00:00، في اليوم 1 حتى 5 و 15 من الشهر",
       );
     });
 
     it("0 0 * * 1,3-5", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        " 00:00، الإثنين و الأربعاء حتى الجمعة فقط",
+        "00:00، الإثنين و الأربعاء حتى الجمعة فقط",
       );
     });
 
     it("0 0 * 3/2 *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        " 00:00، كل 2 أشهر، مارس حتى ديسمبر",
+        "00:00، كل 2 أشهر، مارس حتى ديسمبر",
       );
     });
 
     it("0 0 5/5 * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        " 00:00، كل 5 أيام، بداية من في اليوم 5 من الشهر",
+        "00:00، كل 5 أيام، بداية من في اليوم 5 من الشهر",
       );
     });
   });
