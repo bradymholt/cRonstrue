@@ -66,7 +66,7 @@ export class bg implements Locale {
     return "минути от %s до %s";
   }
   public atX0MinutesPastTheHour(s?: string): string {
-    return `%s-${getNumberEnding(s, "ж")} минутa`;
+    return `%s-${getNumberEnding(s, "ж")} минута`;
   }
   public everyX0Hours(s?: string): string {
     return "всеки %s часа";
@@ -90,7 +90,7 @@ export class bg implements Locale {
     return " и от %s до %s";
   }
   public first(s?: string): string {
-    return getPhraseByDayOfWeek(s, ["первият", "первата"]);
+    return getPhraseByDayOfWeek(s, ["първият", "първата"]);
   }
   public second(s?: string): string {
     return getPhraseByDayOfWeek(s, ["вторият", "втората"]);
@@ -99,7 +99,7 @@ export class bg implements Locale {
     return getPhraseByDayOfWeek(s, ["третият", "третата"]);
   }
   public fourth(s?: string): string {
-    return getPhraseByDayOfWeek(s, ["четвертият", "четвертата"]);
+    return getPhraseByDayOfWeek(s, ["четвъртият", "четвъртата"]);
   }
   public fifth(s?: string): string {
     return getPhraseByDayOfWeek(s, ["петият", "петата"]);
@@ -114,7 +114,7 @@ export class bg implements Locale {
     return "последният ден";
   }
   public commaOnTheLastX0OfTheMonth(s?: string): string {
-    return getPhraseByDayOfWeek(s, [", в последният %s от месеца", ", в последната %s отмесеца"]);
+    return getPhraseByDayOfWeek(s, [", в последният %s от месеца", ", в последната %s от месеца"]);
   }
   public commaOnlyOnX0(s?: string): string {
     return ", %s";
@@ -147,7 +147,7 @@ export class bg implements Locale {
     return "най-близкият делничен ден до %s число";
   }
   public commaOnTheX0OfTheMonth(): string {
-    return ", на %s число от месеца";
+    return ", на %s от месеца";
   }
   public commaEveryX0Days(s?: string): string {
     return getPhraseByPlural(s, [", всеки %s ден", ", всеки %s дена"]);
