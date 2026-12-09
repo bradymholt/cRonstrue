@@ -1310,6 +1310,20 @@ describe("Cronstrue", function () {
         "Every minute, at 01:00 AM through 02:59 AM and 10:00 PM through 11:59 PM",
       );
     });
+
+    it("*/10 8-12/2,14-18 * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "Every 10 minutes, every 2 hours, between 08:00 AM and 12:59 PM and between 02:00 PM and 06:59 PM",
+      );
+    });
+
+    it("15 */6,13-14 * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 15 minutes past the hour, every 6 hours and between 01:00 PM and 02:59 PM",
+      );
+    });
   });
 
   describe("@ expressions", function () {

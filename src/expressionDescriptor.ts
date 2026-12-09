@@ -252,33 +252,11 @@ export class ExpressionDescriptor {
   }
 
   protected getHoursDescription() {
-    let expression = this.expressionParts[2];
-
-    // Collect the end values of hour ranges (e.g., "7-19" -> "19") to determine if ":59" should be used instead of ":00" for the last minute of the range.
-    let hourIndex = 0;
-    const rangeEndValues: { value: string; index: number }[] = [];
-    expression
-      .split("/")[0] // Ignore step values (e.g., "7-19/2" -> "7-19")
-      .split(",") // Split multiple ranges or values (e.g., "7-19,20" -> ["7-19", "20"])
-      .forEach((range) => {
-        const rangeParts = range.split("-"); // Split ranges into start and end (e.g., "7-19" -> ["7", "19"])
-        if (rangeParts.length === 2) {
-          rangeEndValues.push({ value: rangeParts[1], index: hourIndex + 1 });
-        }
-        hourIndex += rangeParts.length;
-      });
-
-    let evaluationIndex = 0;
-    return this.getSegmentDescription(expression, {
+    return this.getSegmentDescription(this.expressionParts[2], {
       all: this.i18n.everyHour(),
-      single: (s) => {
-        const match = rangeEndValues.find((r) => r.value === s && r.index === evaluationIndex);
-        const isRangeEndWithNonZeroMinute = match && this.expressionParts[1] !== "0";
-
-        evaluationIndex++;
-
-        return isRangeEndWithNonZeroMinute ? this.formatTime(s, "59", "") : this.formatTime(s, "0", "");
-      },
+      // The end of a range (form 2) is "19:59" rather than "19:00" when the minute part is not 0 ("*/5 7-19" runs at
+      // 19:55). This holds for every range of a list, also one after a step ("8-12/2,14-18").
+      single: (s, form) => this.formatTime(s, form === 2 && this.expressionParts[1] !== "0" ? "59" : "0", ""),
       increment: (s) => StringUtilities.format(this.i18n.everyX0Hours(s), s),
       range: () => this.i18n.betweenX0AndX1(),
       format: (s) => this.i18n.atX0(s),
