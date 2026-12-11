@@ -632,6 +632,13 @@ describe("Cronstrue", function () {
       );
     });
 
+    it("0 12 15 * 1,3#2,5L", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 PM, on day 15 of the month, and on Monday and on the second Wednesday of the month and on the last Friday of the month",
+      );
+    });
+
     it("0 12 15 * 5L with logicalAndDayFields", function () {
       assert.equal(
         cronstrue.toString("0 12 15 * 5L", { logicalAndDayFields: true }),
