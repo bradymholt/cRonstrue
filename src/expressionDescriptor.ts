@@ -276,8 +276,10 @@ export class ExpressionDescriptor {
       description = "";
     } else {
       const dayOfWeekItems = dayOfWeekExpression.split(",");
+      // The first part keeps this clause's place: in "1,2#2,6L" the "2#2,6L" part comes after "and", so its own
+      // first part ("2#2") must not start with "and" again
       const describeSeparately = (items: string[], otherItems: string[]) =>
-        (this.getDayOfWeekDescription(items.join(",")) ?? "") +
+        (this.getDayOfWeekDescription(items.join(","), isFirstClause) ?? "") +
         `${this.i18n.spaceAnd()} ` +
         ExpressionDescriptor.removeLeadingComma(this.getDayOfWeekDescription(otherItems.join(","), false) ?? "");
 

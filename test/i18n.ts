@@ -71,6 +71,13 @@ describe("i18n", function () {
         "Um 12:00, an Tag 10 des Monats, und alle 2 Tage der Woche und jeden Montag",
       );
     });
+
+    it("0 12 15 * 1,3#2,5L", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "de" }),
+        "Um 12:00, an Tag 15 des Monats, und jeden Montag und am zweiten Mittwoch des Monats und am letzten Freitag des Monats",
+      );
+    });
   });
 
   describe("es", function () {
