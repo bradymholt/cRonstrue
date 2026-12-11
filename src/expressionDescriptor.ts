@@ -222,11 +222,9 @@ export class ExpressionDescriptor {
       increment: (s) => StringUtilities.format(this.i18n.everyX0Seconds(s), s),
       range: () => this.i18n.secondsX0ThroughX1PastTheMinute(),
       format: (s) =>
-        s == "0"
-          ? ""
-          : parseInt(s) < 20
-            ? this.i18n.atX0SecondsPastTheMinute(s)
-            : this.i18n.atX0SecondsPastTheMinuteGt20?.(s) || this.i18n.atX0SecondsPastTheMinute(s),
+        parseInt(s) < 20
+          ? this.i18n.atX0SecondsPastTheMinute(s)
+          : this.i18n.atX0SecondsPastTheMinuteGt20?.(s) || this.i18n.atX0SecondsPastTheMinute(s),
       bounds: { min: 0, max: 59 },
     });
   }
