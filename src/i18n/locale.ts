@@ -37,6 +37,7 @@ export interface Locale {
   commaAndX0ThroughX1(s?: string): string;
   commaMonthX0ThroughMonthX1?(): string;
   commaYearX0ThroughYearX1?(): string;
+  commaDayX0ThroughDayX1?(): string;
   first(s?: string): string;
   second(s?: string): string;
   third(s?: string): string;
