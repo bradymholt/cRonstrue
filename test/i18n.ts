@@ -480,6 +480,21 @@ describe("i18n", function () {
         "每隔 5 分钟, 在 下午 03:00 和 下午 03:59 之间, 星期一至星期五",
       );
     });
+
+    it("has no doubled spaces around day numbers", function () {
+      const cases: [string, string][] = [
+        ["0 0 15 * *", "在00:00, 限每月 15 号"],
+        ["0 0 1,15 * *", "在00:00, 限每月 1 号 和 15 号"],
+        ["0 0 1,2,3 * *", "在00:00, 限每月 1 号, 2 号, 和 3 号"],
+        ["0 0 1-10 * *", "在00:00, 限每月的 1 号 至 10 号 之间"],
+        ["0 0 1-5,10 * *", "在00:00, 限每月 1 号 至 5 号 和 10 号"],
+        ["0 0 5,1-3 * *", "在00:00, 限每月 5 号 和 1 号 至 3 号"],
+        ["0 0 3-5,*/7 * *", "在00:00, 限每月的 3 号 至 5 号 之间 和 每隔 7 天"],
+      ];
+      for (const [expression, expected] of cases) {
+        assert.equal(cronstrue.toString(expression, { locale: "zh_CN", use24HourTimeFormat: true }), expected);
+      }
+    });
   });
 
   describe("zh_TW", function () {
