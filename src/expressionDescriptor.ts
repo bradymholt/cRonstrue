@@ -233,14 +233,17 @@ export class ExpressionDescriptor {
 
   protected getMinutesDescription() {
     const secondsExpression = this.expressionParts[0];
+    const minuteExpression = this.expressionParts[1];
     const hourExpression = this.expressionParts[2];
     return this.getSegmentDescription(this.expressionParts[1], {
       all: this.i18n.everyMinute(),
       single: (s) => s,
       increment: (s) => StringUtilities.format(this.i18n.everyX0Minutes(s), s),
       range: () => this.i18n.minutesX0ThroughX1PastTheHour(),
+      // "Every hour" is only for a whole minute part of 0 ("0 * * * *"). A 0 item of a list with a step
+      // ("0,10-50/20") or the start of a step item ("5,0/20") is "on the hour".
       format: (s) =>
-        s == "0" && hourExpression.indexOf("/") == -1 && secondsExpression == ""
+        minuteExpression == "0" && hourExpression.indexOf("/") == -1 && secondsExpression == ""
           ? this.i18n.everyHour()
           : s == "0"
             ? this.i18n.onTheHour?.() || this.i18n.atX0MinutesPastTheHour(s)
