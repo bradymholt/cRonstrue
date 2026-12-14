@@ -303,6 +303,15 @@ export class CronParser {
       expressionParts[2] += `-${expressionParts[2]}`;
     }
 
+    // The same goes for each single hour of a list when the minutes vary: "*/5 14,18" runs from 14:00 to 14:55 and
+    // from 18:00 to 18:55, so read it as "*/5 14-14,18-18" rather than as the times 14:00 and 18:00.
+    if (expressionParts[2].indexOf(",") > -1 && /\*|\//.test(expressionParts[1])) {
+      expressionParts[2] = expressionParts[2]
+        .split(",")
+        .map((item) => (/^\d+$/.test(item) ? `${item}-${item}` : item))
+        .join(",");
+    }
+
     // Loop through all parts and apply global normalization
     for (let i = 0; i < expressionParts.length; i++) {
       // ignore empty characters around comma
