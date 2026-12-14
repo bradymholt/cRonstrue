@@ -181,6 +181,15 @@ export class CronParser {
       expressionParts[i] = expressionParts[i].replace(/(^|\D)0+(?=\d)/g, "$1");
     }
 
+    // A "*/1" item of a list is "*" ("*/1,3" is "*,3", which parse() reads as "*"). Do this before the first value
+    // steps below: "1/1,3" does not start with "*", which matters for the day parts (see parse())
+    for (let i = 0; i < expressionParts.length; i++) {
+      expressionParts[i] = expressionParts[i]
+        .split(",")
+        .map((item) => (item == "*/1" ? "*" : item))
+        .join(",");
+    }
+
     // A step from the field's first value ("0/5" for minutes, "1/5" for DOM) is the same as "*/5"
     const firstValueSteps: { [index: number]: string } = { 0: "0/", 1: "0/", 2: "0/", 3: "1/", 6: "1/" };
     if (!this.monthStartIndexZero) {

@@ -109,6 +109,31 @@ describe("Cronstrue", function () {
     it("0 0 5 * MON,*", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
     });
+
+    it("0 */1,3 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "Every hour");
+    });
+
+    it("0 0 * * */1,3", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 * 3,*/1 *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 3,*/1 * MON", function () {
+      // "3,*/1" does not start with *, so the day parts are combined using OR, and "*/1" matches every day
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 1/1,3 * MON", function () {
+      // "1/1,3" does not start with *, so the day parts are still combined using OR (it is not read as "*,3")
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, every day and on day 3 of the month, and on Monday",
+      );
+    });
   });
 
   describe("interval", function () {
