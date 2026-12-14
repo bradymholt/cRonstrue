@@ -2091,6 +2091,29 @@ describe("Cronstrue", function () {
       }, "DOW nth weekday must be >= 1 and <= 5");
     });
 
+    it("nth weekday without a single day", function () {
+      assert.throws(function () {
+        cronstrue.toString("0 0 * * #2");
+      }, "DOW nth weekday must follow a single day");
+
+      assert.throws(function () {
+        cronstrue.toString("0 0 * * 1-3#2");
+      }, "DOW nth weekday must follow a single day");
+
+      assert.throws(function () {
+        cronstrue.toString("0 0 * * 1L#2");
+      }, "DOW nth weekday must follow a single day");
+
+      assert.throws(function () {
+        cronstrue.toString("0 0 * * 1,#2");
+      }, "DOW nth weekday must follow a single day");
+
+      // Day 0 is out of range when the week starts at 1
+      assert.throws(function () {
+        cronstrue.toString("0 0 * * 0#2", { dayOfWeekStartIndexZero: false });
+      }, "DOW part must be >= 1 and <= 7");
+    });
+
     it("range end out of range", function () {
       assert.throws(function () {
         cronstrue.toString("10-60 * * * * *");
