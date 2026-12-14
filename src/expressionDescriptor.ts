@@ -14,6 +14,8 @@ interface SegmentDescribers {
   increment: (t: string) => string;
   range: (t: string) => string;
   format: (t: string) => string;
+  // describes a range that is one item of a list without a step (defaults to commaX0ThroughX1)
+  listRange?: (t: string) => string;
   bounds?: { min: number; max: number };
 }
 
@@ -539,6 +541,7 @@ export class ExpressionDescriptor {
                 s == "L" ? this.i18n.lastDay() : this.i18n.dayX0 ? StringUtilities.format(this.i18n.dayX0(), s) : s,
               increment: (s) => (s == "1" ? this.i18n.commaEveryDay() : this.i18n.commaEveryX0Days(s)),
               range: (s) => this.i18n.commaBetweenDayX0AndX1OfTheMonth(s),
+              listRange: (s) => this.i18n.commaDayX0ThroughDayX1?.() || this.i18n.commaX0ThroughX1(s),
               // a lone L item of a list with a step ("1-5/2,L") has no day number to put in "on day %s"
               format: (s) => (s == "L" ? this.i18n.commaOnTheLastDayOfTheMonth() : this.i18n.commaOnDayX0OfTheMonth(s)),
             });
@@ -606,7 +609,9 @@ export class ExpressionDescriptor {
 
           let currentDescriptionContent = this.getSegmentDescription(
             segments[i],
-            isBareRange ? { ...itemDescribers, range: this.i18n.commaX0ThroughX1 } : itemDescribers,
+            isBareRange
+              ? { ...itemDescribers, range: describers.listRange || ((s) => this.i18n.commaX0ThroughX1(s)) }
+              : itemDescribers,
           );
 
           if (isBareRange || i > 0) {

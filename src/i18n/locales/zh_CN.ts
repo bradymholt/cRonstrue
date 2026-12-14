@@ -153,7 +153,7 @@ export class zh_CN implements Locale {
     return ", 限每月的 %s 至 %s 之间";
   }
   commaOnDayX0OfTheMonth() {
-    return ", 限每月%s";
+    return ", 限每月 %s";
   }
   commaEveryX0Years() {
     return ", 每隔 %s 年";
@@ -161,8 +161,11 @@ export class zh_CN implements Locale {
   commaStartingX0() {
     return ", %s开始";
   }
+  commaDayX0ThroughDayX1() {
+    return ", %s 至 %s";
+  }
   dayX0() {
-    return " %s 号";
+    return "%s 号";
   }
   daysOfTheWeek() {
     return ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
