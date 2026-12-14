@@ -296,13 +296,13 @@ export class CronParser {
 
     // Loop through all parts and apply global normalization
     for (let i = 0; i < expressionParts.length; i++) {
-      // ignore empty characters around comma
+      // ignore empty characters around comma; list duplicate items once (as DOW already does for 0,7 / MON,1)
       // if nothing left, set it to *
       if (expressionParts[i].indexOf(",") != -1) {
         expressionParts[i] =
           expressionParts[i]
             .split(",")
-            .filter((str) => str !== "")
+            .filter((str, index, items) => str !== "" && items.indexOf(str) === index)
             .join(",") || "*";
       }
       // convert all '*/1' to '*'
