@@ -121,7 +121,7 @@ export class fa implements Locale {
     return "اولین روز کاری";
   }
   weekdayNearestDayX0() {
-    return "روز نزدیک به روز %s";
+    return "روز کاری نزدیک به روز %s";
   }
   commaOnTheX0OfTheMonth() {
     return ", در %s ماه";

@@ -109,7 +109,7 @@ export class it implements Locale {
     return "primo";
   }
   firstWeekday() {
-    return "primo giorno della settimana";
+    return "primo giorno feriale";
   }
   fourth() {
     return "quarto";
@@ -136,7 +136,7 @@ export class it implements Locale {
     return "terzo";
   }
   weekdayNearestDayX0() {
-    return "giorno della settimana più vicino al %s";
+    return "giorno feriale più vicino al %s";
   }
   commaStartingX0() {
     return ", a partire %s";
