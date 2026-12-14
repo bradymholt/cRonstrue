@@ -62,7 +62,7 @@ export class es implements Locale {
     return ", en el último día del mes";
   }
   commaOnTheLastWeekdayOfTheMonth() {
-    return ", en el último día de la semana del mes";
+    return ", en el último día hábil del mes";
   }
   commaDaysBeforeTheLastDayOfTheMonth() {
     return ", %s días antes del último día del mes";
@@ -107,7 +107,7 @@ export class es implements Locale {
     return "primero";
   }
   firstWeekday() {
-    return "primer día de la semana";
+    return "primer día hábil";
   }
   fourth() {
     return "cuarto";
@@ -134,7 +134,7 @@ export class es implements Locale {
     return "tercer";
   }
   weekdayNearestDayX0() {
-    return "día de la semana más próximo al %s";
+    return "día hábil más próximo al %s";
   }
   commaEveryX0Years() {
     return ", cada %s años";

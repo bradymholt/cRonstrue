@@ -61,7 +61,7 @@ export class pt_PT implements Locale {
     return ", no último dia do mês";
   }
   commaOnTheLastWeekdayOfTheMonth() {
-    return ", no último dia da semana do mês";
+    return ", no último dia útil do mês";
   }
   commaDaysBeforeTheLastDayOfTheMonth() {
     return ", %s dias antes do último dia do mês";
@@ -106,7 +106,7 @@ export class pt_PT implements Locale {
     return s === "6" || s === "0" ? "primeiro" : "primeira";
   }
   firstWeekday() {
-    return "primeiro dia da semana";
+    return "primeiro dia útil";
   }
   fourth(s?: string) {
     return s === "6" || s === "0" ? "quarto" : "quarta";
@@ -133,7 +133,7 @@ export class pt_PT implements Locale {
     return s === "6" || s === "0" ? "terceiro" : "terceira";
   }
   weekdayNearestDayX0() {
-    return "dia da semana mais próximo do dia %s";
+    return "dia útil mais próximo do dia %s";
   }
   commaEveryX0Years() {
     return ", a cada %s anos";

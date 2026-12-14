@@ -112,16 +112,16 @@ export class ar implements Locale {
     return "، في اخر يوم من الشهر";
   }
   commaOnTheLastWeekdayOfTheMonth() {
-    return "، في اخر يوم أسبوع من الشهر";
+    return "، في آخر يوم عمل من الشهر";
   }
   commaDaysBeforeTheLastDayOfTheMonth() {
     return "، %s أيام قبل اخر يوم من الشهر";
   }
   firstWeekday() {
-    return "اول ايام الأسبوع";
+    return "أول يوم عمل";
   }
   weekdayNearestDayX0() {
-    return "يوم الأسبوع الأقرب ليوم %s";
+    return "يوم العمل الأقرب ليوم %s";
   }
   commaOnTheX0OfTheMonth() {
     return "، في %s من الشهر";

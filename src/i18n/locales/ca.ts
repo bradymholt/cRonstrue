@@ -62,7 +62,7 @@ export class ca implements Locale {
     return ", en l'últim dia del mes";
   }
   commaOnTheLastWeekdayOfTheMonth() {
-    return ", en l'últim dia de la setmana del mes";
+    return ", en l'últim dia laborable del mes";
   }
   commaDaysBeforeTheLastDayOfTheMonth() {
     return ", %s dies abans de l'últim dia del mes";
@@ -107,7 +107,7 @@ export class ca implements Locale {
     return "primer";
   }
   firstWeekday() {
-    return "primer dia de la setmana";
+    return "primer dia laborable";
   }
   fourth() {
     return "quart";
@@ -134,7 +134,7 @@ export class ca implements Locale {
     return "tercer";
   }
   weekdayNearestDayX0() {
-    return "dia de la setmana més proper al %s";
+    return "dia laborable més proper al %s";
   }
   commaEveryX0Years() {
     return ", cada %s anys";
