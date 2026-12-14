@@ -407,6 +407,10 @@ describe("Cronstrue", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 1 minute past the hour");
     });
 
+    it("* 1,1 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), cronstrue.toString("* 1 * * *"));
+    });
+
     it("0 7 * * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 07:00 AM", "trailing space");
     });

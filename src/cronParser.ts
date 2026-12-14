@@ -277,6 +277,14 @@ export class CronParser {
       expressionParts[4] = expressionParts[4].replace(new RegExp(month, "gi"), MONTHS[month].toString());
     }
 
+    // list duplicate items once before the single-item steps below (e.g. hour 1,1 => 1 => 1-1)
+    for (let i = 0; i < expressionParts.length; i++) {
+      expressionParts[i] = expressionParts[i]
+        .split(",")
+        .filter((item, index, items) => item === "" || items.indexOf(item) === index)
+        .join(",");
+    }
+
     // Convert 0 second to (empty)
     if (expressionParts[0] == "0") {
       expressionParts[0] = "";
@@ -296,13 +304,13 @@ export class CronParser {
 
     // Loop through all parts and apply global normalization
     for (let i = 0; i < expressionParts.length; i++) {
-      // ignore empty characters around comma; list duplicate items once (as DOW already does for 0,7 / MON,1)
+      // ignore empty characters around comma
       // if nothing left, set it to *
       if (expressionParts[i].indexOf(",") != -1) {
         expressionParts[i] =
           expressionParts[i]
             .split(",")
-            .filter((str, index, items) => str !== "" && items.indexOf(str) === index)
+            .filter((str) => str !== "")
             .join(",") || "*";
       }
       // convert all '*/1' to '*'
