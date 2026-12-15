@@ -331,6 +331,16 @@ export class CronParser {
       if (stepRangeThrough && expressionParts[i].indexOf("/") > -1 && !/^\*|\-|\,/.test(expressionParts[i])) {
         const parts = expressionParts[i].split("/");
         expressionParts[i] = `${parts[0]}-${stepRangeThrough}/${parts[1]}`;
+      } else if ((stepRangeThrough || i == 3) && expressionParts[i].indexOf(",") > -1) {
+        // An "X/1" item of a list runs from X to the last value, so give it that range, as a whole "X/1" part gets above:
+        // "2/1,6" is "2-12/1,6" and "5/1,*\/10" is "5-31/1,*\/10". Without it a step of 1, which is left out ("every 1
+        // month") or dropped ("every day"), leaves "starting only in February" or "starting on day 5" with no step. A
+        // "0/1" day is left as it is: written as "0/1" it covers every day, and from "7/1" it is Sunday alone.
+        const rangeThrough = stepRangeThrough || "31";
+        expressionParts[i] = expressionParts[i]
+          .split(",")
+          .map((item) => (/^[1-9]\d*\/1$/.test(item) ? item.replace("/", `-${rangeThrough}/`) : item))
+          .join(",");
       }
     }
   }
