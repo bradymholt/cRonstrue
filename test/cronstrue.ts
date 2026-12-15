@@ -1381,7 +1381,21 @@ describe("Cronstrue", function () {
     it("*/10 30 9,17 * * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string),
-        "Every 10 seconds, at 30 minutes past the hour, at 09:00 AM and 05:00 PM",
+        "Every 10 seconds, at 30 minutes past the hour, at 09:00 AM through 09:59 AM and 05:00 PM through 05:59 PM",
+      );
+    });
+
+    it("0-30 6,8-9 * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "Minutes 0 through 30 past the hour, at 06:00 AM through 06:59 AM and 08:00 AM through 09:59 AM",
+      );
+    });
+
+    it("0-30 9,17 * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "Minutes 0 through 30 past the hour, at 09:00 AM through 09:59 AM and 05:00 PM through 05:59 PM",
       );
     });
 
