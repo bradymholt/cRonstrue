@@ -1394,6 +1394,27 @@ describe("Cronstrue", function () {
         "At 5 seconds past the minute and every 20 seconds, starting at 0 seconds past the minute",
       );
     });
+
+    it("0,10-50/20 9 * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "On the hour and every 20 minutes, minutes 10 through 50 past the hour, between 09:00 AM and 09:59 AM",
+      );
+    });
+
+    it("5-9,0,30-50/10 8 * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "Minutes 5 through 9 past the hour, on the hour, and every 10 minutes, minutes 30 through 50 past the hour, between 08:00 AM and 08:59 AM",
+      );
+    });
+
+    it("5,0/20 * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 5 minutes past the hour and every 20 minutes, starting on the hour",
+      );
+    });
   });
 
   describe("@ expressions", function () {
