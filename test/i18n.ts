@@ -819,14 +819,14 @@ describe("i18n", function () {
     it("0 0 L-3,L-1 * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        "00:00، 3 أيام قبل اخر يوم من الشهر و 1 أيام قبل اخر يوم من الشهر",
+        "00:00، 3 أيام قبل آخر يوم من الشهر و 1 أيام قبل آخر يوم من الشهر",
       );
     });
 
     it("0 0 * * 1,5L", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        "00:00، الإثنين فقط و في اخر الجمعة من الشهر",
+        "00:00، الإثنين فقط و في آخر الجمعة من الشهر",
       );
     });
 
@@ -1081,6 +1081,13 @@ describe("i18n", function () {
       ["ar", "0 9 LW * *", "09:00، في آخر يوم عمل من الشهر"],
       ["ar", "0 9 1W * *", "09:00، في أول يوم عمل من الشهر"],
       ["ar", "0 9 15W * *", "09:00، في يوم العمل الأقرب ليوم 15 من الشهر"],
+      ["ar", "0 9 L * *", "09:00، في آخر يوم من الشهر"],
+      ["fi", "0 9 LW * *", "Klo 09:00, kuukauden viimeisenä arkipäivänä"],
+      ["fi", "0 9 1W * *", "Klo 09:00, kuukauden ensimmäinen arkipäivä"],
+      ["fi", "0 9 15W * *", "Klo 09:00, kuukauden arkipäivä lähintä 15 päivää"],
+      ["he", "0 9 1W * *", "ב 09:00, ביום החול הראשון של החודש"],
+      ["he", "0 9 15W * *", "ב 09:00, ביום החול הקרוב אל 15 של החודש"],
+      ["my", "0 9 1W * *", "Pada 09:00 AM, pada hari bekerja pertama bulan"],
     ];
 
     cases.forEach(([locale, expression, expected]) => {

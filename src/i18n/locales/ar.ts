@@ -94,7 +94,7 @@ export class ar implements Locale {
     return "اليوم الأخير";
   }
   commaOnTheLastX0OfTheMonth() {
-    return "، في اخر %s من الشهر";
+    return "، في آخر %s من الشهر";
   }
   commaOnlyOnX0() {
     return "، %s فقط";
@@ -109,13 +109,13 @@ export class ar implements Locale {
     return "، %s فقط";
   }
   commaOnTheLastDayOfTheMonth() {
-    return "، في اخر يوم من الشهر";
+    return "، في آخر يوم من الشهر";
   }
   commaOnTheLastWeekdayOfTheMonth() {
     return "، في آخر يوم عمل من الشهر";
   }
   commaDaysBeforeTheLastDayOfTheMonth() {
-    return "، %s أيام قبل اخر يوم من الشهر";
+    return "، %s أيام قبل آخر يوم من الشهر";
   }
   firstWeekday() {
     return "أول يوم عمل";
