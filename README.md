@@ -277,6 +277,9 @@ Thank you to the following sponsors of this project!
 <a href="https://github.com/getsentry"><img src="https://github.com/getsentry.png" width="50px" alt="getsentry" style="max-width: 100%;"></a>
 <a href="https://github.com/KevinWang15"><img src="https://github.com/KevinWang15.png" width="50px" alt="KevinWang15" style="max-width: 100%;"></a>
 <a href="https://github.com/timheuer"><img src="https://github.com/timheuer.png" width="50px" alt="timheuer" style="max-width: 100%;"></a>
+<a href="https://github.com/codecov"><img src="https://github.com/codecov.png" width="50px" alt="codecov" style="max-width: 100%;"></a>
+<a href="https://github.com/jobrunr"><img src="https://github.com/jobrunr.png" width="50px" alt="jobrunr" style="max-width: 100%;"></a>
+<a href="https://github.com/canonical"><img src="https://github.com/canonical.png" width="50px" alt="canonical" style="max-width: 100%;"></a>
 
 
 ## License
