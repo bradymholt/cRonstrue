@@ -104,6 +104,7 @@ export class ExpressionDescriptor {
         this.expression,
         this.options.dayOfWeekStartIndexZero,
         this.options.monthStartIndexZero,
+        this.options.logicalAndDayFields,
       );
       this.expressionParts = parser.parse();
 

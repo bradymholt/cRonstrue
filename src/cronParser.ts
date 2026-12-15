@@ -28,11 +28,18 @@ export class CronParser {
   expression: string;
   dayOfWeekStartIndexZero: boolean;
   monthStartIndexZero: boolean;
+  logicalAndDayFields: boolean;
 
-  constructor(expression: string, dayOfWeekStartIndexZero: boolean = true, monthStartIndexZero: boolean = false) {
+  constructor(
+    expression: string,
+    dayOfWeekStartIndexZero: boolean = true,
+    monthStartIndexZero: boolean = false,
+    logicalAndDayFields: boolean = false,
+  ) {
     this.expression = expression;
     this.dayOfWeekStartIndexZero = dayOfWeekStartIndexZero;
     this.monthStartIndexZero = monthStartIndexZero;
+    this.logicalAndDayFields = logicalAndDayFields;
   }
 
   /**
@@ -55,6 +62,12 @@ export class CronParser {
       parsed = this.extractParts(this.expression);
     }
 
+    // The day parts as written decide how they are combined (see below). Keep them: normalize() can turn a first item
+    // into "*" ("1/1,3" is "*,3", and "1/8" is "*/8"), and a whole list into "*" ("0/1,*" is "*,*", listed once as "*")
+    const writtenParts = parsed.slice();
+    // "?" is "*" for the day parts (see normalize()), so "?,5" starts with "*" too
+    const writtenStartsWithStar = (part: string) => part[0] === "*" || part[0] === "?";
+
     this.normalize(parsed);
     this.validate(parsed);
 
@@ -64,11 +77,19 @@ export class CronParser {
 
     // Day of month and day of week are combined with AND only when one of them starts with "*" (as in Vixie cron
     // and cronie), otherwise with OR. So "0 0 5,* * MON" runs every day, while "0 0 *,5 * MON" runs on Mondays.
+    // With logicalAndDayFields they are always combined with AND, so the other day part stays.
     for (const [part, otherPart] of [
       [3, 5],
       [5, 3],
     ]) {
-      if (hasWildcardItem(parsed[part]) && parsed[part][0] !== "*" && parsed[otherPart][0] !== "*") {
+      const coversEveryValue =
+        writtenParts[part].indexOf(",") > -1 && (parsed[part] == "*" || hasWildcardItem(parsed[part]));
+      if (
+        !this.logicalAndDayFields &&
+        coversEveryValue &&
+        !writtenStartsWithStar(writtenParts[part]) &&
+        !writtenStartsWithStar(writtenParts[otherPart])
+      ) {
         parsed[otherPart] = "*";
       }
     }
@@ -181,12 +202,28 @@ export class CronParser {
       expressionParts[i] = expressionParts[i].replace(/(^|\D)0+(?=\d)/g, "$1");
     }
 
-    // A "*/1" item of a list is "*" ("*/1,3" is "*,3", which parse() reads as "*"). Do this before the first value
-    // steps below: "1/1,3" does not start with "*", which matters for the day parts (see parse())
+    // A leading zero does not change a day (not a # or / number), so "07" is 7. Drop it before 7 and "0-7" are matched below.
+    expressionParts[5] = expressionParts[5].replace(/(^|[^#/\d])0+(?=\d)/g, "$1");
+
+    // A "*/1" item of a list is "*" ("*/1,3" is "*,3", which parse() reads as "*"). So is a step of 1 from the field's
+    // first value, which covers every value too: by default "0/1" for seconds, minutes, hours and day of week, "1/1"
+    // for the rest (see dayOfWeekStartIndexZero and monthStartIndexZero below)
+    const firstValues: { [index: number]: string[] } = {
+      0: ["0"],
+      1: ["0"],
+      2: ["0"],
+      3: ["1"],
+      4: [this.monthStartIndexZero ? "0" : "1", "JAN"],
+      5: [this.dayOfWeekStartIndexZero ? "0" : "1", "SUN"],
+      6: ["1"],
+    };
     for (let i = 0; i < expressionParts.length; i++) {
-      expressionParts[i] = expressionParts[i]
-        .split(",")
-        .map((item) => (item == "*/1" ? "*" : item))
+      const items = expressionParts[i].split(",");
+      expressionParts[i] = items
+        .map((item) => {
+          const [start, step] = item.split("/");
+          return item == "*/1" || (items.length > 1 && step == "1" && firstValues[i].indexOf(start) > -1) ? "*" : item;
+        })
         .join(",");
     }
 
@@ -201,9 +238,6 @@ export class CronParser {
         expressionParts[index] = expressionParts[index].replace(firstValueSteps[index], "*/");
       }
     }
-
-    // A leading zero does not change a day (not a # or / number), so "07" is 7. Drop it before 7 and "0-7" are matched below.
-    expressionParts[5] = expressionParts[5].replace(/(^|[^#/\d])0+(?=\d)/g, "$1");
 
     if (this.dayOfWeekStartIndexZero) {
       // "0-7" runs from Sunday to Sunday again, i.e. every day. Read it as 0-6 so that 7 => 0 below
@@ -347,7 +381,7 @@ export class CronParser {
         // of month has no STEP_RANGE_THROUGH entry ("5/2" stays "every 2 days in a month, starting on day 5 of the
         // month"), and a whole "5/1" reads "starting on day 5 of the month". An item that starts on the last value
         // ("31/1", "12/1") is left as it is, so it does not become a range of one value. A "0/1" day is left as it is
-        // too: written as "0/1" it covers every day, and from "7/1" it is Sunday alone.
+        // too: one written as "0/1" is already "*" (see above), so here it comes from "7/1", which is Sunday alone.
         const rangeThrough = stepRangeThrough || "31";
         expressionParts[i] = expressionParts[i]
           .split(",")

@@ -128,10 +128,97 @@ describe("Cronstrue", function () {
     });
 
     it("0 0 1/1,3 * MON", function () {
-      // "1/1,3" does not start with *, so the day parts are still combined using OR (it is not read as "*,3")
+      // "1/1,3" does not start with *, so the day parts are combined using OR, and "1/1" matches every day
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 15 * 0/1,*", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 15 * 0/1,3", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("15,29 * 1/8,3-5,*,5/14 */3 2", function () {
+      // "1/8,3-5,*,5/14" does not start with *, so the day parts are combined using OR (it is not read as "*/8,...")
       assert.equal(
         cronstrue.toString(this.test?.title as string),
-        "At 12:00 AM, every day and on day 3 of the month, and on Monday",
+        "At 15 and 29 minutes past the hour, every 3 months",
+      );
+    });
+
+    it("0 0 1/8 * 3,*", function () {
+      // "1/8" does not start with * either, so "3,*" (every day) is enough
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 */5 * 3,0/1", function () {
+      // "*/5" starts with *, so the day parts are combined using AND
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, every 5 days in a month");
+    });
+
+    it("0 0 ?,5 * MON", function () {
+      // "?" is "*" for a day part, so the day parts are combined using AND
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Monday");
+    });
+
+    it("0 0 * * 3,0/1", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 * * SUN/1,3", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 * * 00/1,3", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 * 1/1,3 *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 * JAN/1,3 *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0/1,5 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "Every minute");
+    });
+
+    it("0 0/1,5 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "Every hour");
+    });
+
+    it("0/1,5 * * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "Every second");
+    });
+
+    it("0 0 0 * * * 1/1,2026", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 * * 4,1/1", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string, { dayOfWeekStartIndexZero: false }), "At 12:00 AM");
+    });
+
+    it("0 0 * 0/1,3 *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string, { monthStartIndexZero: true }), "At 12:00 AM");
+    });
+
+    it("0 0 1/1,3 * MON with logicalAndDayFields", function () {
+      assert.equal(cronstrue.toString("0 0 1/1,3 * MON", { logicalAndDayFields: true }), "At 12:00 AM, only on Monday");
+    });
+
+    it("0 0 5,* * MON with logicalAndDayFields", function () {
+      assert.equal(cronstrue.toString("0 0 5,* * MON", { logicalAndDayFields: true }), "At 12:00 AM, only on Monday");
+    });
+
+    it("0 0 15 * 3,0/1 with logicalAndDayFields", function () {
+      assert.equal(
+        cronstrue.toString("0 0 15 * 3,0/1", { logicalAndDayFields: true }),
+        "At 12:00 AM, on day 15 of the month",
       );
     });
 
@@ -142,10 +229,10 @@ describe("Cronstrue", function () {
       );
     });
 
-    it("0 0 ? JAN/1,JUN *", function () {
+    it("0 0 ? FEB/1,JUN *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string),
-        "At 12:00 AM, January through December and only in June",
+        "At 12:00 AM, February through December and only in June",
       );
     });
 
