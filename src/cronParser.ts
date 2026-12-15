@@ -286,6 +286,14 @@ export class CronParser {
       expressionParts[4] = expressionParts[4].replace(new RegExp(month, "gi"), MONTHS[month].toString());
     }
 
+    // list duplicate items once before the single-item steps below (e.g. hour 1,1 => 1 => 1-1)
+    for (let i = 0; i < expressionParts.length; i++) {
+      expressionParts[i] = expressionParts[i]
+        .split(",")
+        .filter((item, index, items) => item === "" || items.indexOf(item) === index)
+        .join(",");
+    }
+
     // Convert 0 second to (empty)
     if (expressionParts[0] == "0") {
       expressionParts[0] = "";

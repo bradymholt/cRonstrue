@@ -412,6 +412,30 @@ describe("Cronstrue", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, only in January");
     });
 
+    it("23 12 * 1,JAN *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, only in January");
+    });
+
+    it("23 12 * JAN,FEB,JAN *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, only in January and February");
+    });
+
+    it("23 12 1,1 * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, on day 1 of the month");
+    });
+
+    it("30 14,14,16 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 02:30 PM and 04:30 PM");
+    });
+
+    it("1,1 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 1 minute past the hour");
+    });
+
+    it("* 1,1 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), cronstrue.toString("* 1 * * *"));
+    });
+
     it("0 7 * * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 07:00 AM", "trailing space");
     });
