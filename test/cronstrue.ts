@@ -690,6 +690,28 @@ describe("Cronstrue", function () {
         "At 12:00 AM, on the weekday nearest 30 days before the last day of the month",
       );
     });
+
+    // A leading zero does not change a day offset: "L-030W" is L-30W, as in Quartz, and "1W-02" is 1W-2
+    it("0 0 L-030W * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, on the weekday nearest 30 days before the last day of the month",
+      );
+    });
+
+    it("0 0 1W-02 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, 2 days before the first weekday of the month",
+      );
+    });
+
+    it("0 0 15W+03 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, 3 days after the weekday nearest day 15 of the month",
+      );
+    });
   });
 
   describe("last", function () {
@@ -865,6 +887,42 @@ describe("Cronstrue", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string),
         "At 12:00 AM, 30 days before the last day of the month",
+      );
+    });
+
+    // A leading zero does not change a day offset: "L-030" is L-30, as in Quartz, and "L-00" is L-0
+    it("0 0 L-030 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, 30 days before the last day of the month",
+      );
+    });
+
+    it("0 0 L-005 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, 5 days before the last day of the month",
+      );
+    });
+
+    it("0 0 L-0 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, 0 days before the last day of the month",
+      );
+    });
+
+    it("0 0 L-00 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, 0 days before the last day of the month",
+      );
+    });
+
+    it("0 0 1,L-030 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, on day 1 of the month and 30 days before the last day of the month",
       );
     });
 
@@ -1783,7 +1841,7 @@ describe("Cronstrue", function () {
     });
 
     it("dayOfMonth last day offset out of range", function () {
-      for (const dom of ["L-31", "L-99", "L-100", "L-31W", "1,L-31", "L-3,L-45", "1-L-31"]) {
+      for (const dom of ["L-31", "L-99", "L-100", "L-31W", "1,L-31", "L-3,L-45", "1-L-31", "L-031", "L-031W"]) {
         assert.throws(function () {
           cronstrue.toString(`0 0 ${dom} * *`);
         }, "DOM last day offset must be >= 0 and <= 30");
