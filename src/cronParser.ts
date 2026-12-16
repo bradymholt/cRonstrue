@@ -304,11 +304,18 @@ export class CronParser {
     //     For example:
     //     0-20/3 9 * * * => 0-20/3 9-9 * * * (9 => 9-9) => Every 3 minutes, minutes 0 through 20 past the hour, between 09:00 AM and 09:59 AM
     //     */5 3 * * * => */5 3-3 * * * (3 => 3-3) => Every 5 minutes, between 03:00 AM and 03:59 AM
-    if (
-      !/\*|\-|\,|\//.test(expressionParts[2]) &&
-      (/\*|\//.test(expressionParts[1]) || /\*|\//.test(expressionParts[0]))
-    ) {
+    const minutesOrSecondsVary = /\*|\//.test(expressionParts[1]) || /\*|\//.test(expressionParts[0]);
+    if (!/\*|\-|\,|\//.test(expressionParts[2]) && minutesOrSecondsVary) {
       expressionParts[2] += `-${expressionParts[2]}`;
+    }
+
+    // The same goes for each single hour of a list: "*/5 14,18" runs from 14:00 to 14:55 and from 18:00 to 18:55, so read
+    // it as "*/5 14-14,18-18" rather than as the times 14:00 and 18:00. A minute range ("0-30 6,8-9") also spans the hour.
+    if (expressionParts[2].indexOf(",") > -1 && (minutesOrSecondsVary || /^\d+-\d+$/.test(expressionParts[1]))) {
+      expressionParts[2] = expressionParts[2]
+        .split(",")
+        .map((item) => (/^\d+$/.test(item) ? `${item}-${item}` : item))
+        .join(",");
     }
 
     // Loop through all parts and apply global normalization
