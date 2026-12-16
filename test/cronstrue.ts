@@ -134,6 +134,108 @@ describe("Cronstrue", function () {
         "At 12:00 AM, every day and on day 3 of the month, and on Monday",
       );
     });
+
+    it("0 0 ? 2/1,6 *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, February through December and only in June",
+      );
+    });
+
+    it("0 0 ? JAN/1,JUN *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, January through December and only in June",
+      );
+    });
+
+    it("0 0 5/1,8 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, between day 5 and 31 of the month and on day 8 of the month",
+      );
+    });
+
+    it("0 0 15 * 2/1,4", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, on day 15 of the month, and Tuesday through Saturday and on Thursday",
+      );
+    });
+
+    it("0 0 ? * 2/1,5", function () {
+      // with dayOfWeekStartIndexZero false, "2/1" runs from Monday (2) to Saturday (7)
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { dayOfWeekStartIndexZero: false }),
+        "At 12:00 AM, Monday through Saturday and only on Thursday",
+      );
+    });
+
+    it("0 0 15 * 2-4/1,5", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, on day 15 of the month, and Tuesday through Thursday and on Friday",
+      );
+    });
+
+    it("0 0 31/1 * 2/1,5L", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, starting on day 31 of the month, and Tuesday through Saturday and on the last Friday of the month",
+      );
+    });
+
+    it("0 0 0 * * * 2027/1,2026", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, every 1 year, 2027 through 9999 and only in 2026",
+      );
+    });
+
+    it("0 0 * * 3,7/1", function () {
+      // "7/1" runs on Sunday only (7 is the last day), unlike "0/1"
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, only on Wednesday and starting only on Sunday",
+      );
+    });
+
+    // An "X/1" item that starts on the field's last value is that value alone, so it is not made a range of one value
+    it("0 0 31/1,5 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, starting on day 31 of the month and on day 5 of the month",
+      );
+    });
+
+    it("0 0 ? 12/1,5 *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, starting only in December and only in May",
+      );
+    });
+
+    it("0 0 ? * 6/1,2", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, starting only on Saturday and only on Tuesday",
+      );
+    });
+
+    it("0 0 ? * 7/1,2", function () {
+      // with dayOfWeekStartIndexZero false, 7 is Saturday, the last day
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { dayOfWeekStartIndexZero: false }),
+        "At 12:00 AM, starting only on Saturday and only on Monday",
+      );
+    });
+
+    it("0 0 0 * * * 9999/1,2026", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, every 1 year, starting only in 9999 and only in 2026",
+      );
+    });
   });
 
   describe("interval", function () {

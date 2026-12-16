@@ -72,6 +72,13 @@ describe("i18n", function () {
       );
     });
 
+    it("0 0 15 * 2/1,4", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "de" }),
+        "Um 00:00, an Tag 15 des Monats, und Dienstag bis Samstag und jeden Donnerstag",
+      );
+    });
+
     it("0 12 15 * 1,3#2,5L", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "de" }),
@@ -472,6 +479,21 @@ describe("i18n", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "uk" }),
         "Кожні 5 хвилин, між 15:00 та 15:59, понеділок по п'ятниця",
+      );
+    });
+
+    // uk does not start a day with its "та", so a list with a step that starts with a step or a range gets the "та"
+    it("0 0 15 * */2,1-2", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "uk" }),
+        "О 00:00, на 15 день місяця, та кожен 2 день тижня та понеділок по вівторок",
+      );
+    });
+
+    it("0 0 15 * 1-2,*/2", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "uk" }),
+        "О 00:00, на 15 день місяця, та понеділок по вівторок та кожен 2 день тижня",
       );
     });
   });

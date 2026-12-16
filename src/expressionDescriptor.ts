@@ -404,14 +404,13 @@ export class ExpressionDescriptor {
       // A list with a step has no outer format to carry that "and", and its first item only has one when it is a
       // single day that keeps its own "and" (see dropsDayAnd). Give the list the "and" its first item gets on its own.
       const firstItem = dayOfWeekItems[0];
-      const firstStep = firstItem.split("/")[1];
       if (
         isListWithStep &&
         andPrefix &&
         description &&
         this.expressionParts[3] != "*" &&
         !this.options.logicalAndDayFields &&
-        (firstStep === undefined ? firstItem.indexOf("-") > -1 || dropsDayAnd : parseInt(firstStep) != 1)
+        (firstItem.indexOf("/") > -1 || firstItem.indexOf("-") > -1 || dropsDayAnd)
       ) {
         description = andPrefix + ExpressionDescriptor.removeLeadingComma(description);
       }
