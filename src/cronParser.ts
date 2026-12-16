@@ -242,8 +242,8 @@ export class CronParser {
       .map((item) => (item == "L" ? "6" : item))
       .join(",");
 
-    // i.e. 15W-2 or 15W+2 (offset from the nearest weekday)
-    const weekdayOffsetRegex = /^\d{1,2}W[+-]\d{1,2}$/;
+    // i.e. 15W-2 or 15W+2 (offset from the nearest weekday), or L-3W (the weekday nearest 3 days before the last day)
+    const weekdayOffsetRegex = /^(?:\d{1,2}W[+-]\d{1,2}|L-\d{1,2}W)$/;
 
     if (
       expressionParts[3].indexOf("W") > -1 &&

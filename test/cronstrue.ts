@@ -662,6 +662,27 @@ describe("Cronstrue", function () {
         "At 12:00 AM, 3 days after the weekday nearest day 15 of the month",
       );
     });
+
+    it("0 0 L-3W * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, on the weekday nearest 3 days before the last day of the month",
+      );
+    });
+
+    it("0 0 L-1W * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, on the weekday nearest 1 day before the last day of the month",
+      );
+    });
+
+    it("0 0 0 L-5W * ?", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, on the weekday nearest 5 days before the last day of the month",
+      );
+    });
   });
 
   describe("last", function () {
@@ -1870,7 +1891,7 @@ describe("Cronstrue", function () {
     });
 
     it("'W' offset is invalid unless a single day with a single offset", function () {
-      for (const dom of ["1-5W", "LW-2", "1W+2+3", "1W+-2"]) {
+      for (const dom of ["1-5W", "LW-2", "1W+2+3", "1W+-2", "L-3W-2", "L-100W", "1,L-3W"]) {
         assert.throws(function () {
           cronstrue.toString(`0 0 ${dom} * *`);
         }, "Error: The 'W' character can be specified only when the day-of-month is a single day, not a range or list of days.");
