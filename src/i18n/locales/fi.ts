@@ -68,7 +68,7 @@ export class fi implements Locale {
     return ", kuukauden viimeisenä päivänä";
   }
   commaOnTheLastWeekdayOfTheMonth(): string {
-    return ", kuukauden viimeisenä viikonpäivänä";
+    return ", kuukauden viimeisenä arkipäivänä";
   }
   commaOnTheLastX0OfTheMonth(): string {
     return ", kuukauden viimeinen %s";
@@ -116,7 +116,7 @@ export class fi implements Locale {
     return "ensimmäinen";
   }
   firstWeekday(): string {
-    return "ensimmäinen viikonpäivä";
+    return "ensimmäinen arkipäivä";
   }
   fourth(): string {
     return "neljäs";
@@ -143,7 +143,7 @@ export class fi implements Locale {
     return "kolmas";
   }
   weekdayNearestDayX0(): string {
-    return "viikonpäivä lähintä %s päivää";
+    return "arkipäivä lähintä %s päivää";
   }
   lastDay() {
     return "viimeinen päivä";

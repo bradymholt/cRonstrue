@@ -117,10 +117,10 @@ export class he implements Locale {
     return ", %s ימים לפני היום האחרון בחודש";
   }
   firstWeekday() {
-    return "יום החול הראשון";
+    return "חול הראשון";
   }
   weekdayNearestDayX0() {
-    return "יום החול הראשון הקרוב אל %s";
+    return "חול הקרוב אל %s";
   }
   commaOnTheX0OfTheMonth() {
     return ", ביום ה%s של החודש";

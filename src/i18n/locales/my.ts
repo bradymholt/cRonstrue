@@ -118,7 +118,7 @@ export class my implements Locale {
     return ", %s hari sebelum hari terakhir bulan";
   }
   firstWeekday() {
-    return "hari pertama minggu bekerja";
+    return "hari bekerja pertama";
   }
   weekdayNearestDayX0() {
     return "hari bekerja yang terdekat dengan %s";
