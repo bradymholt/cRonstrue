@@ -530,8 +530,17 @@ export class ExpressionDescriptor {
           break;
         } else {
           // Handle "last day offset" (i.e. L-5:  "5 days before the last day of the month")
-          let lastDayOffSetMatches = expression.match(/L-(\d{1,2})/);
-          if (lastDayOffSetMatches) {
+          let lastDayOffSetMatches = expression.match(/L-(\d{1,2})(W?)/);
+          if (lastDayOffSetMatches && lastDayOffSetMatches[2]) {
+            // L-3W is the weekday nearest 3 days before the last day of the month
+            let offSetDays = lastDayOffSetMatches[1];
+            description = StringUtilities.format(
+              this.i18n.commaOnTheWeekdayNearestX0DaysBeforeTheLastDayOfTheMonth?.(offSetDays) ||
+                english.commaOnTheWeekdayNearestX0DaysBeforeTheLastDayOfTheMonth(offSetDays),
+              offSetDays,
+            );
+            break;
+          } else if (lastDayOffSetMatches) {
             let offSetDays = lastDayOffSetMatches[1];
             description = StringUtilities.format(this.i18n.commaDaysBeforeTheLastDayOfTheMonth(offSetDays), offSetDays);
             break;

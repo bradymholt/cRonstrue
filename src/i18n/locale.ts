@@ -56,6 +56,7 @@ export interface Locale {
   commaOnTheLastDayOfTheMonth(): string;
   commaOnTheLastWeekdayOfTheMonth(): string;
   commaDaysBeforeTheLastDayOfTheMonth(s?: string): string;
+  commaOnTheWeekdayNearestX0DaysBeforeTheLastDayOfTheMonth?(s?: string): string;
   firstWeekday(): string;
   weekdayNearestDayX0(): string;
   commaOnTheX0OfTheMonth(): string;

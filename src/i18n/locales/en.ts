@@ -121,6 +121,11 @@ export class en implements Locale {
   commaDaysBeforeTheLastDayOfTheMonth(s?: string) {
     return isOne(s) ? ", %s day before the last day of the month" : ", %s days before the last day of the month";
   }
+  commaOnTheWeekdayNearestX0DaysBeforeTheLastDayOfTheMonth(s?: string) {
+    return isOne(s)
+      ? ", on the weekday nearest %s day before the last day of the month"
+      : ", on the weekday nearest %s days before the last day of the month";
+  }
   firstWeekday() {
     return "first weekday";
   }
