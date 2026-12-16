@@ -132,6 +132,24 @@ describe("Cronstrue", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
     });
 
+    it("0 0 01/1,3 * MON", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 1/1 * MON", function () {
+      // "1/1" does not start with * either, so it is combined using OR too
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
+    it("0 0 */1 * MON", function () {
+      // "*/1" starts with *, so the day parts are combined using AND
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Monday");
+    });
+
+    it("0 0 1/1 * MON with logicalAndDayFields", function () {
+      assert.equal(cronstrue.toString("0 0 1/1 * MON", { logicalAndDayFields: true }), "At 12:00 AM, only on Monday");
+    });
+
     it("0 0 15 * 0/1,*", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
     });
@@ -179,6 +197,10 @@ describe("Cronstrue", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
     });
 
+    it("0 0 * 01/1,3 *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
+    });
+
     it("0 0 * JAN/1,3 *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM");
     });
@@ -204,6 +226,10 @@ describe("Cronstrue", function () {
     });
 
     it("0 0 * 0/1,3 *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string, { monthStartIndexZero: true }), "At 12:00 AM");
+    });
+
+    it("0 0 * 00/1,3 *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string, { monthStartIndexZero: true }), "At 12:00 AM");
     });
 

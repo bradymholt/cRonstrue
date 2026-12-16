@@ -63,7 +63,8 @@ export class CronParser {
     }
 
     // The day parts as written decide how they are combined (see below). Keep them: normalize() can turn a first item
-    // into "*" ("1/1,3" is "*,3", and "1/8" is "*/8"), and a whole list into "*" ("0/1,*" is "*,*", listed once as "*")
+    // into "*" ("1/1,3" is "*,3", and "1/8" is "*/8"), and a whole part into "*" ("1/1" alone, and "0/1,*" is "*,*",
+    // listed once as "*")
     const writtenParts = parsed.slice();
     // "?" is "*" for the day parts (see normalize()), so "?,5" starts with "*" too
     const writtenStartsWithStar = (part: string) => part[0] === "*" || part[0] === "?";
@@ -82,8 +83,7 @@ export class CronParser {
       [3, 5],
       [5, 3],
     ]) {
-      const coversEveryValue =
-        writtenParts[part].indexOf(",") > -1 && (parsed[part] == "*" || hasWildcardItem(parsed[part]));
+      const coversEveryValue = parsed[part] == "*" || hasWildcardItem(parsed[part]);
       if (
         !this.logicalAndDayFields &&
         coversEveryValue &&
@@ -207,7 +207,8 @@ export class CronParser {
 
     // A "*/1" item of a list is "*" ("*/1,3" is "*,3", which parse() reads as "*"). So is a step of 1 from the field's
     // first value, which covers every value too: by default "0/1" for seconds, minutes, hours and day of week, "1/1"
-    // for the rest (see dayOfWeekStartIndexZero and monthStartIndexZero below)
+    // for the rest (see dayOfWeekStartIndexZero and monthStartIndexZero below). The start is compared as a number, as
+    // the day of month and month keep their leading zeros: "01/1" is "1/1"
     const firstValues: { [index: number]: string[] } = {
       0: ["0"],
       1: ["0"],
@@ -222,7 +223,10 @@ export class CronParser {
       expressionParts[i] = items
         .map((item) => {
           const [start, step] = item.split("/");
-          return item == "*/1" || (items.length > 1 && step == "1" && firstValues[i].indexOf(start) > -1) ? "*" : item;
+          const startValue = start.replace(/^0+(?=\d)/, "");
+          return item == "*/1" || (items.length > 1 && step == "1" && firstValues[i].indexOf(startValue) > -1)
+            ? "*"
+            : item;
         })
         .join(",");
     }
