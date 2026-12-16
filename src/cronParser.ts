@@ -176,8 +176,15 @@ export class CronParser {
     // Convert ? to * for Hour. ? isn't valid for hour position but we can work around it.
     expressionParts[2] = expressionParts[2].replace("?", "*");
 
-    // A leading zero does not change a second, minute or hour, so "00" is 0 and "05" is 5
-    for (let i = 0; i <= 2; i++) {
+    // A leading zero does not change a step, so "1/02" is 1/2. The day of week and year drop it here; the fields below
+    // drop every leading zero
+    for (const i of [5, 6]) {
+      expressionParts[i] = expressionParts[i].replace(/\/0+(?=\d)/g, "/");
+    }
+
+    // A leading zero does not change a second, minute, hour, day of month or month, so "00" is 0 and "05" is 5. This
+    // also reads a day offset "L-030" as L-30 (as in Quartz) and "15W-02" as 15W-2
+    for (let i = 0; i <= 4; i++) {
       expressionParts[i] = expressionParts[i].replace(/(^|\D)0+(?=\d)/g, "$1");
     }
 
@@ -241,10 +248,6 @@ export class CronParser {
       .split(",")
       .map((item) => (item == "L" ? "6" : item))
       .join(",");
-
-    // A leading zero does not change a day offset, so "L-030" is L-30 (as in Quartz), "15W-02" is 15W-2 and "L-00" is L-0.
-    // Drop it before the offset is matched below and described
-    expressionParts[3] = expressionParts[3].replace(/(L-|W[+-])0+(?=\d)/g, "$1");
 
     // i.e. 15W-2 or 15W+2 (offset from the nearest weekday), or L-3W (the weekday nearest 3 days before the last day)
     const weekdayOffsetRegex = /^(?:\d{1,2}W[+-]\d{1,2}|L-\d{1,2}W)$/;

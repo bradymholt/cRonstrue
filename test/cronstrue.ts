@@ -502,8 +502,52 @@ describe("Cronstrue", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 09:46 AM, on the second Sunday of the month");
     });
 
+    // Nor does it change a step: "1/02" is 1/2
+    it("46 9 * * 1/02", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 09:46 AM, every 2 days of the week, Monday through Saturday",
+      );
+    });
+
     it("23 12 15 * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, on day 15 of the month");
+    });
+
+    // A leading zero does not change a day of month or month: "05" is 5, as "15" is 15, and "1/01" is 1/1
+    it("23 12 05 * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, on day 5 of the month");
+    });
+
+    it("23 12 01-05 * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, between day 1 and 5 of the month");
+    });
+
+    it("23 12 05/3 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:23 PM, every 3 days in a month, starting on day 5 of the month",
+      );
+    });
+
+    it("23 12 01/5 * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, every 5 days in a month");
+    });
+
+    it("23 12 1/01 * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM");
+    });
+
+    it("23 12 * 01/2 *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, every 2 months");
+    });
+
+    it("23 12 * 1/02 *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, every 2 months");
+    });
+
+    it("23 12 * * * 2020/02", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, every 2 years, 2020 through 9999");
     });
 
     it("23 12 * JAN *", function () {
@@ -1115,6 +1159,14 @@ describe("Cronstrue", function () {
   });
 
   describe("monthStartIndexZero=true", function () {
+    // A leading zero does not change a month: "011" is 11 (December), as in "11"
+    it("30 * * 011 *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { monthStartIndexZero: true }),
+        "At 30 minutes past the hour, only in December",
+      );
+    });
+
     it("* * * 7 *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { monthStartIndexZero: true }),
