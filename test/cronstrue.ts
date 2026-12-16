@@ -683,6 +683,13 @@ describe("Cronstrue", function () {
         "At 12:00 AM, on the weekday nearest 5 days before the last day of the month",
       );
     });
+
+    it("0 0 L-30W * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, on the weekday nearest 30 days before the last day of the month",
+      );
+    });
   });
 
   describe("last", function () {
@@ -851,6 +858,13 @@ describe("Cronstrue", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string),
         "At 12:00 AM, 5 days before the last day of the month",
+      );
+    });
+
+    it("0 0 L-30 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, 30 days before the last day of the month",
       );
     });
 
@@ -1766,6 +1780,14 @@ describe("Cronstrue", function () {
       assert.throws(function () {
         cronstrue.toString("0 0 0 32 * *");
       }, "DOM part must be >= 1 and <= 31");
+    });
+
+    it("dayOfMonth last day offset out of range", function () {
+      for (const dom of ["L-31", "L-99", "L-100", "L-31W", "1,L-31", "L-3,L-45", "1-L-31"]) {
+        assert.throws(function () {
+          cronstrue.toString(`0 0 ${dom} * *`);
+        }, "DOM last day offset must be >= 0 and <= 30");
+      }
     });
 
     it("month out of range", function () {
