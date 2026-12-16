@@ -46,6 +46,11 @@ export default class RangeValidator {
   }
 
   static dayOfMonthRange(parse: string) {
+    // "L-n" and "L-nW" count back from the last day, at most 30 days as in Quartz ("L-30" is day 1 of a 31 day month)
+    for (const lastDayOffset of parse.match(/L-\d+/g) || []) {
+      assert(parseInt(lastDayOffset.substring(2), 10) <= 30, "DOM last day offset must be >= 0 and <= 30");
+    }
+
     assertInRange(parse, 1, 31, "DOM part must be >= 1 and <= 31");
   }
 
