@@ -1251,6 +1251,27 @@ describe("i18n", function () {
     });
   });
 
+  describe("days of the week in Portuguese", function () {
+    // sábado and domingo are masculine, the other days are feminine
+    const cases: [string, string][] = [
+      ["0 9 * * 0L", "Às 09:00, no último domingo do mês"],
+      ["0 9 * * 7L", "Às 09:00, no último domingo do mês"],
+      ["0 9 * * 6L", "Às 09:00, no último sábado do mês"],
+      ["0 9 * * 5L", "Às 09:00, na última sexta-feira do mês"],
+      ["0 9 * * 1,6L", "Às 09:00, somente de segunda-feira e no último sábado do mês"],
+      // "dias de semana" would mean Monday to Friday
+      ["0 9 * * */2", "Às 09:00, a cada 2 dias da semana"],
+    ];
+
+    ["pt_BR", "pt_PT"].forEach((locale) => {
+      cases.forEach(([expression, expected]) => {
+        it(`${locale}: ${expression}`, function () {
+          assert.equal(cronstrue.toString(expression, { locale }), expected);
+        });
+      });
+    });
+  });
+
   describe("a list that starts with a range", function () {
     // The range brings its own "from" ("de lunes a miércoles"), so "only on/in" leaves out its preposition
     const cases: [string, string, string][] = [
