@@ -510,6 +510,44 @@ describe("Cronstrue", function () {
       );
     });
 
+    // A range of one value is that value: "5-5" is 5
+    it("5-5 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 5 minutes past the hour");
+    });
+
+    it("0 9-9 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 09:00 AM");
+    });
+
+    it("0 0 5-5 * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, on day 5 of the month");
+    });
+
+    it("0 0 1 6-6 *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, on day 1 of the month, only in June");
+    });
+
+    it("0 0 * * MON-MON", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Monday");
+    });
+
+    it("0 0 * * 7-7", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Sunday");
+    });
+
+    it("0 0 * * 1-1,3", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Monday and Wednesday");
+    });
+
+    it("30,5-5 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 5 and 30 minutes past the hour");
+    });
+
+    // A single hour still spans its minutes when they vary
+    it("*/5 9-9 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "Every 5 minutes, between 09:00 AM and 09:59 AM");
+    });
+
     it("23 12 15 * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:23 PM, on day 15 of the month");
     });

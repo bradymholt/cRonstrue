@@ -116,6 +116,10 @@ export class CronParser {
           .split(",")
           .map((item) => item.trim())
           .filter((item) => item !== "")
+          // A range of one value is that value (see normalize()), so that "3,0-0" is sorted like "3,0"
+          .map((item) =>
+            item.replace(/^(\d+)-(\d+)$/, (range, from, to) => (Number(from) === Number(to) ? from : range)),
+          )
           .map((item) => (!isNaN(Number(item)) ? Number(item) : item))
           .filter((item) => item !== null && item !== "");
 
@@ -291,6 +295,15 @@ export class CronParser {
     // Convert JAN-DEC format to 1-12 format
     for (const month in MONTHS) {
       expressionParts[4] = expressionParts[4].replace(new RegExp(month, "gi"), MONTHS[month].toString());
+    }
+
+    // A range of one value is that value: "5-5" is 5 and "MON-MON" is Monday. Do this before the duplicates are
+    // listed once ("5,5-5" is 5) and before a single hour gets its self-range below
+    for (let i = 0; i < expressionParts.length; i++) {
+      expressionParts[i] = expressionParts[i]
+        .split(",")
+        .map((item) => item.replace(/^(\d+)-\1$/, "$1"))
+        .join(",");
     }
 
     // list duplicate items once before the single-item steps below (e.g. hour 1,1 => 1 => 1-1)
