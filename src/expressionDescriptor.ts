@@ -463,15 +463,21 @@ export class ExpressionDescriptor {
 
     const dayOfMonthItems = expression.split(",");
     if (dayOfMonthItems.length > 1) {
-      const isLastDayOffset = (s: string) => /^L-\d{1,2}$/.test(s);
-      const lastDayOffsetItems = dayOfMonthItems.filter((s) => isLastDayOffset(s));
-      // "L,15" would read "on day the last day and 15", so put the items with L after the numbered days
+      // An L item is not a day number, so it can't go in "on day %s of the month" ("1,L" read
+      // "月の 1と 最終日 日目" in ja and "в 1 и последний день число месяца" in ru); describe it on its own,
+      // as L-n items are. A list with a step already describes each item on its own (see format below).
+      const hasStep = dayOfMonthItems.some((s) => s.indexOf("/") > -1);
+      const isLastDayOffset = (s: string) => (s == "L" && !hasStep) || /^L-\d{1,2}$/.test(s);
+      const lastDayOffsetItems = dayOfMonthItems
+        .filter((s) => isLastDayOffset(s))
+        .sort((a, b) => Number(a != "L") - Number(b != "L"));
+      // "20-L,1-5" would read "on day 20 through the last day and 1 through 5", so put the items with L after the numbered days
       const otherItems = dayOfMonthItems
         .filter((s) => !isLastDayOffset(s))
         .sort((a, b) => Number(a.indexOf("L") > -1) - Number(b.indexOf("L") > -1));
 
       if (lastDayOffsetItems.length > 0) {
-        // "1,L-3" runs on day 1 and 3 days before the last day, so describe each L-n item on its own
+        // "1,L-3" runs on day 1 and 3 days before the last day, so describe each L and L-n item on its own
         const parts = (otherItems.length > 0 ? [otherItems.join(",")] : []).concat(lastDayOffsetItems);
         return (
           parts
