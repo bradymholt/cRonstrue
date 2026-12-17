@@ -2,6 +2,9 @@
 import { Locale } from "../locale";
 import { startsWithRange } from "../localeHelpers";
 
+// A count of 1 takes the singular unit
+const isOne = (s?: string) => Number(s) === 1;
+
 export class ca implements Locale {
   use24HourTimeFormatByDefault() {
     return true;
@@ -64,8 +67,8 @@ export class ca implements Locale {
   commaOnTheLastWeekdayOfTheMonth() {
     return ", en l'últim dia laborable del mes";
   }
-  commaDaysBeforeTheLastDayOfTheMonth() {
-    return ", %s dies abans de l'últim dia del mes";
+  commaDaysBeforeTheLastDayOfTheMonth(s?: string) {
+    return isOne(s) ? ", %s dia abans de l'últim dia del mes" : ", %s dies abans de l'últim dia del mes";
   }
   commaOnTheLastX0OfTheMonth() {
     return ", en l'últim %s del mes";

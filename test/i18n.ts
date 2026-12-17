@@ -47,7 +47,7 @@ describe("i18n", function () {
     it("0 0 1,L-3 * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "de" }),
-        "Um 00:00, an Tag 1 des Monats und 3 tage vor dem letzten Tag des Monats",
+        "Um 00:00, an Tag 1 des Monats und 3 Tage vor dem letzten Tag des Monats",
       );
     });
 
@@ -1189,6 +1189,18 @@ describe("i18n", function () {
       ["ca", "0 9 LW * *", "A les 09:00, en l'últim dia laborable del mes"],
       ["ca", "0 9 1W * *", "A les 09:00, en el primer dia laborable del mes"],
       ["ca", "0 9 15W * *", "A les 09:00, en el dia laborable més proper al 15 del mes"],
+      ["es", "0 9 L-1 * *", "A las 09:00, 1 día antes del último día del mes"],
+      ["es", "0 9 L-3 * *", "A las 09:00, 3 días antes del último día del mes"],
+      ["fr", "0 9 L-1 * *", "À 09:00, 1 jour avant le dernier jour du mois"],
+      ["fr", "0 9 L-3 * *", "À 09:00, 3 jours avant le dernier jour du mois"],
+      ["it", "0 9 L-1 * *", "Alle 09:00, 1 giorno prima dell'ultimo giorno del mese"],
+      ["it", "0 9 L-3 * *", "Alle 09:00, 3 giorni prima dell'ultimo giorno del mese"],
+      ["de", "0 9 L-1 * *", "Um 09:00, 1 Tag vor dem letzten Tag des Monats"],
+      ["de", "0 9 L-3 * *", "Um 09:00, 3 Tage vor dem letzten Tag des Monats"],
+      ["ca", "0 9 L-1 * *", "A les 09:00, 1 dia abans de l'últim dia del mes"],
+      ["ca", "0 9 L-3 * *", "A les 09:00, 3 dies abans de l'últim dia del mes"],
+      ["nl", "0 9 L-1 * *", "Om 09:00, 1 dag vóór de laatste dag van de maand"],
+      ["nl", "0 9 L-3 * *", "Om 09:00, 3 dagen vóór de laatste dag van de maand"],
       ["it", "0 9 1W * *", "Alle 09:00, il primo giorno feriale del mese"],
       ["it", "0 9 15W * *", "Alle 09:00, il giorno feriale più vicino al 15 del mese"],
       ["pt_BR", "0 9 LW * *", "Às 09:00, no último dia útil do mês"],
