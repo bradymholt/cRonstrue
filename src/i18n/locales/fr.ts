@@ -2,6 +2,10 @@
 
 import { Locale } from "../locale";
 import { startsWithRange } from "../localeHelpers";
+
+// A count of 1 takes the singular unit
+const isOne = (s?: string) => Number(s) === 1;
+
 export class fr implements Locale {
   conciseVerbosityReplacements() {
     return {
@@ -121,8 +125,8 @@ export class fr implements Locale {
   commaOnTheLastWeekdayOfTheMonth() {
     return ", le dernier jour ouvrable du mois";
   }
-  commaDaysBeforeTheLastDayOfTheMonth() {
-    return ", %s jours avant le dernier jour du mois";
+  commaDaysBeforeTheLastDayOfTheMonth(s?: string) {
+    return isOne(s) ? ", %s jour avant le dernier jour du mois" : ", %s jours avant le dernier jour du mois";
   }
   firstWeekday() {
     return "premier jour ouvrable";

@@ -1,6 +1,10 @@
 // Dutch
 
 import { Locale } from "../locale";
+
+// A count of 1 takes the singular unit
+const isOne = (s?: string) => Number(s) === 1;
+
 export class nl implements Locale {
   use24HourTimeFormatByDefault() {
     return true;
@@ -113,8 +117,8 @@ export class nl implements Locale {
   commaOnTheLastWeekdayOfTheMonth() {
     return ", op de laatste werkdag van de maand";
   }
-  commaDaysBeforeTheLastDayOfTheMonth() {
-    return ", %s dagen vóór de laatste dag van de maand";
+  commaDaysBeforeTheLastDayOfTheMonth(s?: string) {
+    return isOne(s) ? ", %s dag vóór de laatste dag van de maand" : ", %s dagen vóór de laatste dag van de maand";
   }
   firstWeekday() {
     return "eerste werkdag";
