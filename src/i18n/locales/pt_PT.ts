@@ -41,7 +41,7 @@ export class pt_PT implements Locale {
     return ", a cada %s dias";
   }
   commaEveryX0DaysOfTheWeek() {
-    return ", a cada %s dias de semana";
+    return ", a cada %s dias da semana";
   }
   commaEveryX0Months() {
     return ", a cada %s meses";
@@ -75,8 +75,8 @@ export class pt_PT implements Locale {
       ? ", no dia útil mais próximo de %s dia antes do último dia do mês"
       : ", no dia útil mais próximo de %s dias antes do último dia do mês";
   }
-  commaOnTheLastX0OfTheMonth() {
-    return ", na última %s do mês";
+  commaOnTheLastX0OfTheMonth(s?: string) {
+    return s === "6" || s === "0" ? ", no último %s do mês" : ", na última %s do mês";
   }
   commaOnTheX0OfTheMonth() {
     return ", no %s do mês";
