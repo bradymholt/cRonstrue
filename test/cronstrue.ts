@@ -901,7 +901,7 @@ describe("Cronstrue", function () {
     it("0 20 15,L * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string),
-        "At 08:00 PM, on day 15 and the last day of the month",
+        "At 08:00 PM, on day 15 of the month and on the last day of the month",
       );
     });
 
@@ -973,7 +973,7 @@ describe("Cronstrue", function () {
     it("0 20 L,15 * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string),
-        "At 08:00 PM, on day 15 and the last day of the month",
+        "At 08:00 PM, on day 15 of the month and on the last day of the month",
       );
     });
 
