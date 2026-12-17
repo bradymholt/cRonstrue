@@ -40,7 +40,7 @@ describe("i18n", function () {
     it("0 0 L,15 * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "de" }),
-        "Um 00:00, an Tag 15 und der letzte Tag des Monats",
+        "Um 00:00, an Tag 15 des Monats und am letzten Tag des Monats",
       );
     });
 
@@ -1220,6 +1220,28 @@ describe("i18n", function () {
       ["he", "0 9 1W * *", "ב 09:00, ביום החול הראשון של החודש"],
       ["he", "0 9 15W * *", "ב 09:00, ביום החול הקרוב אל 15 של החודש"],
       ["my", "0 9 1W * *", "Pada 09:00 AM, pada hari bekerja pertama bulan"],
+    ];
+
+    cases.forEach(([locale, expression, expected]) => {
+      it(`${locale}: ${expression}`, function () {
+        assert.equal(cronstrue.toString(expression, { locale }), expected);
+      });
+    });
+  });
+
+  describe("a day of month list with L", function () {
+    // L is not a day number, so it is described on its own and not put in "on day %s of the month"
+    const cases: [string, string, string][] = [
+      ["ja", "0 0 1,L * *", "次において実施00:00、月の 1 日目と 月の最終日に"],
+      ["ko", "0 0 1,L * *", "오전 12:00, 매월 1일, 해당 월의 마지막 날에"],
+      ["ru", "0 0 1,L * *", "В 00:00, в 1 число месяца и в последний день месяца"],
+      ["uk", "0 0 1,L * *", "О 00:00, на 1 день місяця та в останній день місяця"],
+      ["pl", "0 0 1,L * *", "O 00:00, 1-ego dnia miesiąca i ostatni dzień miesiąca"],
+      ["cs", "0 0 1,L * *", "V 00:00, 1. den v měsíci a poslední den v měsíci"],
+      ["tr", "0 0 1,L * *", "Saat 00:00, ayın 1. günü ve ayın son günü"],
+      ["fi", "0 0 1,L * *", "Klo 00:00, kuukauden 1 päivä ja kuukauden viimeisenä päivänä"],
+      ["de", "0 0 1,15,L * *", "Um 00:00, an Tag 1 und 15 des Monats und am letzten Tag des Monats"],
+      ["vi", "0 0 1,L * *", "Vào 00:00, vào 1 ngày trong tháng và vào ngày cuối cùng của tháng"],
     ];
 
     cases.forEach(([locale, expression, expected]) => {
