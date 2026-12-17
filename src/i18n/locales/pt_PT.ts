@@ -2,6 +2,10 @@
 
 import { Locale } from "../locale";
 import { startsWithRange } from "../localeHelpers";
+
+// A count of 1 takes the singular unit
+const isOne = (s?: string) => Number(s) === 1;
+
 export class pt_PT implements Locale {
   use24HourTimeFormatByDefault() {
     return true;
@@ -63,14 +67,25 @@ export class pt_PT implements Locale {
   commaOnTheLastWeekdayOfTheMonth() {
     return ", no último dia útil do mês";
   }
-  commaDaysBeforeTheLastDayOfTheMonth() {
-    return ", %s dias antes do último dia do mês";
+  commaDaysBeforeTheLastDayOfTheMonth(s?: string) {
+    return isOne(s) ? ", %s dia antes do último dia do mês" : ", %s dias antes do último dia do mês";
+  }
+  commaOnTheWeekdayNearestX0DaysBeforeTheLastDayOfTheMonth(s?: string) {
+    return isOne(s)
+      ? ", no dia útil mais próximo de %s dia antes do último dia do mês"
+      : ", no dia útil mais próximo de %s dias antes do último dia do mês";
   }
   commaOnTheLastX0OfTheMonth() {
     return ", na última %s do mês";
   }
   commaOnTheX0OfTheMonth() {
     return ", no %s do mês";
+  }
+  commaDaysBeforeTheX0OfTheMonth(s?: string) {
+    return isOne(s) ? ", %s dia antes do %s do mês" : ", %s dias antes do %s do mês";
+  }
+  commaDaysAfterTheX0OfTheMonth(s?: string) {
+    return isOne(s) ? ", %s dia depois do %s do mês" : ", %s dias depois do %s do mês";
   }
   commaX0ThroughX1() {
     return ", de %s a %s";

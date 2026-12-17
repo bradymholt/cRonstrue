@@ -299,6 +299,55 @@ describe("i18n", function () {
         "Às 10:45, na terceira segunda-feira do mês",
       );
     });
+
+    it("0 0 15W-2 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_BR" }),
+        "Às 00:00, 2 dias antes do dia útil mais próximo do dia 15 do mês",
+      );
+    });
+
+    it("0 0 15W+2 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_BR" }),
+        "Às 00:00, 2 dias depois do dia útil mais próximo do dia 15 do mês",
+      );
+    });
+
+    it("0 0 1W+1 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_BR" }),
+        "Às 00:00, 1 dia depois do primeiro dia útil do mês",
+      );
+    });
+
+    it("0 0 L-3W * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_BR" }),
+        "Às 00:00, no dia útil mais próximo de 3 dias antes do último dia do mês",
+      );
+    });
+
+    it("0 0 L-1W * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_BR" }),
+        "Às 00:00, no dia útil mais próximo de 1 dia antes do último dia do mês",
+      );
+    });
+
+    it("0 0 L-3 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_BR" }),
+        "Às 00:00, 3 dias antes do último dia do mês",
+      );
+    });
+
+    it("0 0 L-1 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_BR" }),
+        "Às 00:00, 1 dia antes do último dia do mês",
+      );
+    });
   });
 
   describe("pt_PT", function () {
@@ -331,6 +380,55 @@ describe("i18n", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "pt_BR" }),
         "Às 10:45, na terceira segunda-feira do mês",
+      );
+    });
+
+    it("0 0 15W-2 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_PT" }),
+        "Às 00:00, 2 dias antes do dia útil mais próximo do dia 15 do mês",
+      );
+    });
+
+    it("0 0 15W+2 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_PT" }),
+        "Às 00:00, 2 dias depois do dia útil mais próximo do dia 15 do mês",
+      );
+    });
+
+    it("0 0 1W+1 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_PT" }),
+        "Às 00:00, 1 dia depois do primeiro dia útil do mês",
+      );
+    });
+
+    it("0 0 L-3W * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_PT" }),
+        "Às 00:00, no dia útil mais próximo de 3 dias antes do último dia do mês",
+      );
+    });
+
+    it("0 0 L-1W * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_PT" }),
+        "Às 00:00, no dia útil mais próximo de 1 dia antes do último dia do mês",
+      );
+    });
+
+    it("0 0 L-3 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_PT" }),
+        "Às 00:00, 3 dias antes do último dia do mês",
+      );
+    });
+
+    it("0 0 L-1 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "pt_PT" }),
+        "Às 00:00, 1 dia antes do último dia do mês",
       );
     });
   });
