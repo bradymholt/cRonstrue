@@ -100,7 +100,7 @@ export class vi implements Locale {
     return ", chỉ trên %s";
   }
   commaAndOnX0() {
-    return ", và hơn %s";
+    return ", và vào %s";
   }
   commaEveryX0Months() {
     return ", mỗi %s tháng";

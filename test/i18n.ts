@@ -151,6 +151,27 @@ describe("i18n", function () {
         "Pada 00:00, pada hari 1 dalam sebulan, setiap 3 bulan",
       );
     });
+
+    it("3/7 * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "id" }),
+        "Setiap 7 menit, mulai pada 3 menit melewati jam",
+      );
+    });
+
+    it("0 1/3 * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "id" }),
+        "Tepat pada jam, setiap 3 jam, mulai pada 01:00",
+      );
+    });
+
+    it("0 0 5/7 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "id" }),
+        "Pada 00:00, setiap 7 hari, mulai pada hari 5 dalam sebulan",
+      );
+    });
   });
 
   describe("sw", function () {
@@ -1163,6 +1184,13 @@ describe("i18n", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "vi" }),
         "Vào 09:00, chỉ trong Tháng 2 và mỗi 2 tháng, Tháng 3 đến Tháng 9",
+      );
+    });
+
+    it("0 0 1-5 * MON", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "vi" }),
+        "Vào 00:00, giữa ngày 1 và 5 trong tháng, và vào Thứ 2",
       );
     });
   });
