@@ -1964,6 +1964,27 @@ describe("Cronstrue", function () {
       );
     });
 
+    it("5/50 * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { verbose: true }),
+        "Every 50 minutes, starting at 5 minutes past the hour, at 5 and 55 minutes past the hour, every hour, every day",
+      );
+    });
+
+    it("7/50 * * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { verbose: true }),
+        "Every 50 seconds, starting at 7 seconds past the minute, at 7 and 57 seconds past the minute, every minute, every hour, every day",
+      );
+    });
+
+    it("0 7/5 * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { verbose: true }),
+        "On the hour, every 5 hours, starting at 07:00 AM, at 07:00 AM, 12:00 PM, 05:00 PM, and 10:00 PM, every day",
+      );
+    });
+
     // A step which divides the field evenly is a constant interval and stays as it is
     it("*/15 * * * *", function () {
       assert.equal(
