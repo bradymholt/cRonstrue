@@ -142,7 +142,7 @@ export class id implements Locale {
     return ", setiap %s tahun";
   }
   commaStartingX0() {
-    return ", mulai pada %s";
+    return ", mulai %s";
   }
   daysOfTheWeek() {
     return ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
