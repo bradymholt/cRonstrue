@@ -68,6 +68,10 @@ export default class RangeValidator {
       if (part.indexOf("#") > -1) {
         const nthString = part.substring(part.indexOf("#") + 1);
         assert(/^[1-5]$/.test(nthString), "DOW nth weekday must be >= 1 and <= 5");
+        // "#2", "1-3#2" and "1L#2" have no single day before the # (they read "the second undefined",
+        // "Monday through second Wednesday" and "the second Monday"). A day 0 is -1 here when the week starts at 1,
+        // which the range check below reports
+        assert(/^-?\d+$/.test(part.substring(0, part.indexOf("#"))), "DOW nth weekday must follow a single day");
       }
     }
 
