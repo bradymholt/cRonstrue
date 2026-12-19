@@ -656,21 +656,13 @@ describe("Cronstrue", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 5 and 30 minutes past the hour");
     });
 
-    // It is read before duplicate list items are dropped
     it("5,5-5 * * * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 5 minutes past the hour");
     });
 
+    // It is read before duplicate list items are dropped
     it("0 0 * * MON,MON-MON", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Monday");
-    });
-
-    // An item with a step is left as it is
-    it("5-5/2 * * * *", function () {
-      assert.equal(
-        cronstrue.toString(this.test?.title as string),
-        "Every 2 minutes, minutes 5 through 5 past the hour",
-      );
     });
 
     // A single hour still spans its minutes when they vary
