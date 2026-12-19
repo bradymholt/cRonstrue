@@ -60,7 +60,7 @@ export class tr implements Locale {
     return ", her gün";
   }
   commaEveryX0DaysOfTheWeek() {
-    return ", ayın her %s günü";
+    return ", haftanın her %s günü";
   }
   commaX0ThroughX1() {
     return ", %s ile %s arasında";
@@ -114,7 +114,7 @@ export class tr implements Locale {
     return ", ayın son iş günü";
   }
   commaDaysBeforeTheLastDayOfTheMonth() {
-    return ", %s ayın son gününden önceki günler";
+    return ", ayın son gününden %s gün önce";
   }
   firstWeekday() {
     return "ilk iş günü";

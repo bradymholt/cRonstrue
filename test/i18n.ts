@@ -1181,6 +1181,8 @@ describe("i18n", function () {
       ["fa", "0 9 * * 5L", "در 09:00, در آخرین جمعه ماه"],
       ["he", "0 9 * * 5L", "ב 09:00, ביום שישי האחרון של החודש"],
       ["tr", "0 9 15W * *", "Saat 09:00, ayın 15. gününe en yakın iş günü"],
+      ["tr", "0 9 L-1 * *", "Saat 09:00, ayın son gününden 1 gün önce"],
+      ["tr", "0 9 L-3 * *", "Saat 09:00, ayın son gününden 3 gün önce"],
       ["zh_CN", "0 9 L-3 * *", "在上午 09:00, 限每月最后一天之前的第3天"],
       ["zh_TW", "0 9 L-3 * *", "在 09:00, 每月最後一天之前的第 3 天"],
       ["es", "0 9 LW * *", "A las 09:00, en el último día hábil del mes"],
@@ -1248,6 +1250,12 @@ describe("i18n", function () {
       it(`${locale}: ${expression}`, function () {
         assert.equal(cronstrue.toString(expression, { locale }), expected);
       });
+    });
+  });
+
+  describe("days of the week in Turkish", function () {
+    it("0 9 * * */3", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string, { locale: "tr" }), "Saat 09:00, haftanın her 3 günü");
     });
   });
 
