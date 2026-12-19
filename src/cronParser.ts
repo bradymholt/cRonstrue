@@ -335,12 +335,13 @@ export class CronParser {
       expressionParts[4] = expressionParts[4].replace(new RegExp(month, "gi"), MONTHS[month].toString());
     }
 
-    // A range of one value is that value: "5-5" is 5 and "MON-MON" is Monday. Do this before the duplicates are
-    // listed once ("5,5-5" is 5) and before a single hour gets its self-range below
+    // A range of one value is that value: "5-5" is 5 and "MON-MON" is Monday. A step does not change that, as the
+    // range has no second value to step to: "5-5/2" is 5 too. Do this before the duplicates are listed once ("5,5-5"
+    // is 5) and before a single hour gets its self-range below
     for (let i = 0; i < expressionParts.length; i++) {
       expressionParts[i] = expressionParts[i]
         .split(",")
-        .map((item) => item.replace(/^(\d+)-\1$/, "$1"))
+        .map((item) => item.replace(/^(\d+)-\1(?:\/[1-9]\d*)?$/, "$1"))
         .join(",");
     }
 
