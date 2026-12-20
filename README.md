@@ -226,6 +226,7 @@ The following locales can be passed in for the `locale` option.  Thank you to th
 | `th` | Thai | [Teerapat Prommarak](https://github.com/xeusteerapat) |
 | `tr` | Turkish | [Mustafa SADEDİL](https://github.com/sadedil) |
 | `uk` | Ukrainian | [Taras](https://github.com/tbudurovych) |
+| `ur` | Urdu | [Munib Ahmad](https://github.com/MunibAhmad-dev) |
 | `vi` | Vietnamese | [Nguyen Tan Phap](https://github.com/rikkapro0128) |
 | `zh_CN` | Chinese (Simplified) | [Star Peng](https://github.com/starpeng) |
 | `zh_TW` | Chinese (Traditional) | [Ricky Chiang](https://github.com/metavige) |
