@@ -2,14 +2,16 @@ export class StringUtilities {
   /**
    * Takes a string with '%s' placeholders and replaces them with provided values.
    * Works like sprintf in C or string.Format in C#.
+   * '%1$s', '%2$s' pick a value by its position, for a locale which needs the values in another order.
    * @static
    * @param {string} template - The string template with enclosed %s replacements
    * @param {...string[]} values - The ordered replacement text
    * @returns {string}
    */
   static format(template: string, ...values: string[]): string {
-    return template.replace(/%s/g, function (substring: string, ...args: any[]): string {
-      return values.shift() as string;
+    let next = 0;
+    return template.replace(/%(?:(\d+)\$)?s/g, (_placeholder: string, position?: string): string => {
+      return values[position ? parseInt(position) - 1 : next++];
     });
   }
 

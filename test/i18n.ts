@@ -663,6 +663,29 @@ describe("i18n", function () {
         "在 12:00, 在每月第二個 星期五 和 每月的最後一個 星期五",
       );
     });
+
+    it("describes weekday offsets without English text", function () {
+      const cases: [string, string][] = [
+        ["0 9 15W-2 * *", "在 09:00, 每月最接近 15 號的工作日之前的第 2 天"],
+        ["0 9 15W+2 * *", "在 09:00, 每月最接近 15 號的工作日之後的第 2 天"],
+        ["0 9 1W+1 * *", "在 09:00, 每月第一個工作日之後的第 1 天"],
+        ["0 9 L-3W * *", "在 09:00, 每月最接近最後一天前 3 天的工作日"],
+      ];
+      for (const [expression, expected] of cases) {
+        assert.equal(cronstrue.toString(expression, { locale: "zh_TW" }), expected);
+      }
+    });
+
+    it("uses 上午 and 下午 before the time in the 12 hour format", function () {
+      const cases: [string, string][] = [
+        ["0 9 * * *", "在 上午 09:00"],
+        ["0 9,13 * * *", "在 上午 09:00 和 下午 01:00"],
+        ["*/5 15 * * *", "每 5 分鐘, 在 下午 03:00 和 下午 03:59 之間"],
+      ];
+      for (const [expression, expected] of cases) {
+        assert.equal(cronstrue.toString(expression, { locale: "zh_TW", use24HourTimeFormat: false }), expected);
+      }
+    });
   });
 
   describe("he", function () {

@@ -2,6 +2,15 @@
 
 import { Locale } from "../locale";
 export class zh_TW implements Locale {
+  setPeriodBeforeTime() {
+    return true;
+  }
+  am() {
+    return "上午";
+  }
+  pm() {
+    return "下午";
+  }
   commaYearX0ThroughYearX1() {
     return ", 從 %s 年至 %s 年";
   }
@@ -125,6 +134,9 @@ export class zh_TW implements Locale {
   commaDaysBeforeTheLastDayOfTheMonth() {
     return ", 每月最後一天之前的第 %s 天";
   }
+  commaOnTheWeekdayNearestX0DaysBeforeTheLastDayOfTheMonth() {
+    return ", 每月最接近最後一天前 %s 天的工作日";
+  }
   firstWeekday() {
     return "第一個工作日";
   }
@@ -133,6 +145,13 @@ export class zh_TW implements Locale {
   }
   commaOnTheX0OfTheMonth() {
     return ", 每月的%s";
+  }
+  // %1$s is the number of days, %2$s is the weekday it is counted from
+  commaDaysBeforeTheX0OfTheMonth() {
+    return ", 每月%2$s之前的第 %1$s 天";
+  }
+  commaDaysAfterTheX0OfTheMonth() {
+    return ", 每月%2$s之後的第 %1$s 天";
   }
   commaEveryX0Days() {
     return ", 每 %s 天";
