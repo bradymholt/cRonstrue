@@ -123,7 +123,7 @@ export class es implements Locale {
     return "segundo";
   }
   secondsX0ThroughX1PastTheMinute() {
-    return "En los segundos %s al %s de cada minuto";
+    return "en los segundos %s al %s de cada minuto";
   }
   spaceAnd() {
     return " y";

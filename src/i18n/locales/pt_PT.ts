@@ -20,7 +20,7 @@ export class pt_PT implements Locale {
     return "às ";
   }
   atX0(s?: string) {
-    return startsWithRange(s) ? "%s" : "Às %s";
+    return startsWithRange(s) ? "%s" : "às %s";
   }
   atX0MinutesPastTheHour(s?: string) {
     return startsWithRange(s) ? "%s minutos da hora" : "aos %s minutos da hora";
@@ -133,7 +133,7 @@ export class pt_PT implements Locale {
     return s === "6" || s === "0" ? "segundo" : "segunda";
   }
   secondsX0ThroughX1PastTheMinute() {
-    return "No segundo %s até %s de cada minuto";
+    return "no segundo %s até %s de cada minuto";
   }
   spaceAnd() {
     return " e";
