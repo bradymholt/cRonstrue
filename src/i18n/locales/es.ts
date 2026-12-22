@@ -95,14 +95,14 @@ export class es implements Locale {
   everySecond() {
     return "cada segundo";
   }
-  everyX0Hours() {
-    return "cada %s horas";
+  everyX0Hours(s?: string) {
+    return isOne(s) ? "cada %s hora" : "cada %s horas";
   }
-  everyX0Minutes() {
-    return "cada %s minutos";
+  everyX0Minutes(s?: string) {
+    return isOne(s) ? "cada %s minuto" : "cada %s minutos";
   }
-  everyX0Seconds() {
-    return "cada %s segundos";
+  everyX0Seconds(s?: string) {
+    return isOne(s) ? "cada %s segundo" : "cada %s segundos";
   }
   fifth() {
     return "quinto";
@@ -140,8 +140,8 @@ export class es implements Locale {
   weekdayNearestDayX0() {
     return "día hábil más próximo al %s";
   }
-  commaEveryX0Years() {
-    return ", cada %s años";
+  commaEveryX0Years(s?: string) {
+    return isOne(s) ? ", cada %s año" : ", cada %s años";
   }
   commaStartingX0() {
     return ", comenzando %s";

@@ -46,8 +46,8 @@ export class it implements Locale {
   commaEveryX0Months() {
     return ", ogni %s mesi";
   }
-  commaEveryX0Years() {
-    return ", ogni %s anni";
+  commaEveryX0Years(s?: string) {
+    return isOne(s) ? ", ogni %s anno" : ", ogni %s anni";
   }
   commaOnDayX0OfTheMonth() {
     return ", il giorno %s del mese";
@@ -97,14 +97,14 @@ export class it implements Locale {
   everySecond() {
     return "ogni secondo";
   }
-  everyX0Hours() {
-    return "ogni %s ore";
+  everyX0Hours(s?: string) {
+    return isOne(s) ? "ogni %s ora" : "ogni %s ore";
   }
-  everyX0Minutes() {
-    return "ogni %s minuti";
+  everyX0Minutes(s?: string) {
+    return isOne(s) ? "ogni %s minuto" : "ogni %s minuti";
   }
-  everyX0Seconds() {
-    return "ogni %s secondi";
+  everyX0Seconds(s?: string) {
+    return isOne(s) ? "ogni %s secondo" : "ogni %s secondi";
   }
   fifth() {
     return "quinto";

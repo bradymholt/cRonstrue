@@ -94,14 +94,14 @@ export class ca implements Locale {
   everySecond() {
     return "cada segon";
   }
-  everyX0Hours() {
-    return "cada %s hores";
+  everyX0Hours(s?: string) {
+    return isOne(s) ? "cada %s hora" : "cada %s hores";
   }
-  everyX0Minutes() {
-    return "cada %s minuts";
+  everyX0Minutes(s?: string) {
+    return isOne(s) ? "cada %s minut" : "cada %s minuts";
   }
-  everyX0Seconds() {
-    return "cada %s segons";
+  everyX0Seconds(s?: string) {
+    return isOne(s) ? "cada %s segon" : "cada %s segons";
   }
   fifth() {
     return "cinquè";
@@ -139,8 +139,8 @@ export class ca implements Locale {
   weekdayNearestDayX0() {
     return "dia laborable més proper al %s";
   }
-  commaEveryX0Years() {
-    return ", cada %s anys";
+  commaEveryX0Years(s?: string) {
+    return isOne(s) ? ", cada %s any" : ", cada %s anys";
   }
   commaStartingX0() {
     return ", començant %s";
