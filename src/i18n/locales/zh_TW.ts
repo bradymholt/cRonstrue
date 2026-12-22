@@ -135,7 +135,7 @@ export class zh_TW implements Locale {
     return ", 每月最後一天之前的第 %s 天";
   }
   commaOnTheWeekdayNearestX0DaysBeforeTheLastDayOfTheMonth() {
-    return ", 每月最接近最後一天前 %s 天的工作日";
+    return ", 每月最接近最後一天之前第 %s 天的工作日";
   }
   firstWeekday() {
     return "第一個工作日";

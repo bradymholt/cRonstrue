@@ -669,7 +669,7 @@ describe("i18n", function () {
         ["0 9 15W-2 * *", "在 09:00, 每月最接近 15 號的工作日之前的第 2 天"],
         ["0 9 15W+2 * *", "在 09:00, 每月最接近 15 號的工作日之後的第 2 天"],
         ["0 9 1W+1 * *", "在 09:00, 每月第一個工作日之後的第 1 天"],
-        ["0 9 L-3W * *", "在 09:00, 每月最接近最後一天前 3 天的工作日"],
+        ["0 9 L-3W * *", "在 09:00, 每月最接近最後一天之前第 3 天的工作日"],
       ];
       for (const [expression, expected] of cases) {
         assert.equal(cronstrue.toString(expression, { locale: "zh_TW" }), expected);
