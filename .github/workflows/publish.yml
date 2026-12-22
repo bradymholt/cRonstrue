@@ -34,6 +34,7 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     outputs:
       release: ${{ steps.changes.outputs.release }}
+      resume-tag: ${{ steps.changes.outputs.resume-tag }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -53,6 +54,17 @@ jobs:
           changed=$(git diff --name-only "$last_tag" HEAD -- . \
             ':!*.md' ':!docs/**' ':!test/**' ':!.github/**' ':!.vscode/**' \
             ':!.editorconfig' ':!.gitignore' ':!.tool-versions' ':!LICENSE')
+
+          # The tag is pushed before publishing to npm, so a failed publish leaves a tag with no npm version
+          npm_status=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' \
+            "https://registry.npmjs.org/cronstrue/${last_tag#v}" || true)
+
+          if [ -z "$changed" ] && [ "$npm_status" = "404" ]; then
+            echo "$last_tag is tagged but not on npm; publishing it."
+            echo "release=true" >> $GITHUB_OUTPUT
+            echo "resume-tag=$last_tag" >> $GITHUB_OUTPUT
+            exit 0
+          fi
           if [ -z "$changed" ]; then
             echo "No releasable changes since $last_tag; skipping release."
             echo "release=false" >> $GITHUB_OUTPUT
@@ -62,7 +74,7 @@ jobs:
           echo "$changed"
 
           age_hours=$(( ($(date +%s) - $(git log -1 --format=%ct "$last_tag")) / 3600 ))
-          if [ "$age_hours" -lt "$COOLDOWN_HOURS" ]; then
+          if [ "$npm_status" != "404" ] && [ "$age_hours" -lt "$COOLDOWN_HOURS" ]; then
             echo "$last_tag was released ${age_hours}h ago (cooldown ${COOLDOWN_HOURS}h); deferring to a scheduled run."
             echo "release=false" >> $GITHUB_OUTPUT
             exit 0
@@ -87,7 +99,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha || 'refs/heads/main' }}
+          ref: ${{ needs.check.outputs.resume-tag && format('refs/tags/{0}', needs.check.outputs.resume-tag) || github.event.workflow_run.head_sha || 'refs/heads/main' }}
           # A deploy key on the main ruleset's bypass list, so the release push isn't rejected
           ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
       - name: Setup git repo
@@ -100,9 +112,11 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
       - run: npm install
       - name: Version
+        if: needs.check.outputs.resume-tag == ''
         run: |
           npm version ${{ github.event.inputs.version_type || 'minor' }} --force -m "Version %s"
       - name: Push release commit and tag to GitHub
+        if: needs.check.outputs.resume-tag == ''
         id: push
         run: |
           git push --atomic origin HEAD:main --tags
@@ -122,7 +136,7 @@ jobs:
         id: create-release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ steps.push.outputs.tag-name }}
+          tag_name: ${{ needs.check.outputs.resume-tag || steps.push.outputs.tag-name }}
           generate_release_notes: true
           files: assets.zip
       - name: Comment on PRs with link to release they are included in
