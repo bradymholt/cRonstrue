@@ -39,8 +39,8 @@ export class nl implements Locale {
   secondsX0ThroughX1PastTheMinute() {
     return "seconden %s t/m %s na de minuut";
   }
-  atX0SecondsPastTheMinute() {
-    return "op %s seconden na de minuut";
+  atX0SecondsPastTheMinute(s?: string) {
+    return isOne(s) ? "op %s seconde na de minuut" : "op %s seconden na de minuut";
   }
   everyX0Minutes() {
     return "elke %s minuten";
@@ -48,8 +48,8 @@ export class nl implements Locale {
   minutesX0ThroughX1PastTheHour() {
     return "minuut %s t/m %s na het uur";
   }
-  atX0MinutesPastTheHour() {
-    return "op %s minuten na het uur";
+  atX0MinutesPastTheHour(s?: string) {
+    return isOne(s) ? "op %s minuut na het uur" : "op %s minuten na het uur";
   }
   everyX0Hours() {
     return "elke %s uur";

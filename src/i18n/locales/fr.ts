@@ -47,8 +47,8 @@ export class fr implements Locale {
   secondsX0ThroughX1PastTheMinute() {
     return "les secondes entre %s et %s après la minute";
   }
-  atX0SecondsPastTheMinute() {
-    return "%s secondes après la minute";
+  atX0SecondsPastTheMinute(s?: string) {
+    return isOne(s) ? "%s seconde après la minute" : "%s secondes après la minute";
   }
   everyX0Minutes() {
     return "toutes les %s minutes";
@@ -56,8 +56,8 @@ export class fr implements Locale {
   minutesX0ThroughX1PastTheHour() {
     return "les minutes entre %s et %s après l'heure";
   }
-  atX0MinutesPastTheHour() {
-    return "%s minutes après l'heure";
+  atX0MinutesPastTheHour(s?: string) {
+    return isOne(s) ? "%s minute après l'heure" : "%s minutes après l'heure";
   }
   everyX0Hours() {
     return "toutes les %s heures";

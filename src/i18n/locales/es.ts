@@ -24,9 +24,11 @@ export class es implements Locale {
     return startsWithRange(s) ? "%s" : "a las %s";
   }
   atX0MinutesPastTheHour(s?: string) {
+    if (isOne(s)) return "al %s minuto de la hora";
     return startsWithRange(s) ? "%s minutos de la hora" : "a los %s minutos de la hora";
   }
   atX0SecondsPastTheMinute(s?: string) {
+    if (isOne(s)) return "al %s segundo del minuto";
     return startsWithRange(s) ? "%s segundos del minuto" : "a los %s segundos del minuto";
   }
   betweenX0AndX1() {
