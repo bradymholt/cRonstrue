@@ -1272,6 +1272,36 @@ describe("i18n", function () {
     });
   });
 
+  describe("one minute and one second past", function () {
+    // A count of 1 takes the singular unit
+    const cases: [string, string, string][] = [
+      ["pt_BR", "1 * * * *", "Ao 1 minuto da hora"],
+      ["pt_BR", "2 * * * *", "Aos 2 minutos da hora"],
+      ["pt_BR", "1 1 * * * *", "Ao 1 segundo do minuto, ao 1 minuto da hora"],
+      ["pt_PT", "1 * * * *", "Ao 1 minuto da hora"],
+      ["pt_PT", "1 1 * * * *", "Ao 1 segundo do minuto, ao 1 minuto da hora"],
+      ["es", "1 * * * *", "Al 1 minuto de la hora"],
+      ["es", "2 * * * *", "A los 2 minutos de la hora"],
+      ["es", "1 1 * * * *", "Al 1 segundo del minuto, al 1 minuto de la hora"],
+      ["fr", "1 * * * *", "1 minute après l'heure"],
+      ["fr", "2 * * * *", "2 minutes après l'heure"],
+      ["fr", "1 1 * * * *", "1 seconde après la minute, 1 minute après l'heure"],
+      ["ca", "1 * * * *", "Al 1 minut de l'hora"],
+      ["ca", "2 * * * *", "Als 2 minuts de l'hora"],
+      ["ca", "1 1 * * * *", "Al 1 segon del minut, al 1 minut de l'hora"],
+      ["ca", "2 * * * * *", "Als 2 segons del minut"],
+      ["nl", "1 * * * *", "Op 1 minuut na het uur"],
+      ["nl", "2 * * * *", "Op 2 minuten na het uur"],
+      ["nl", "1 1 * * * *", "Op 1 seconde na de minuut, op 1 minuut na het uur"],
+    ];
+
+    cases.forEach(([locale, expression, expected]) => {
+      it(`${locale}: ${expression}`, function () {
+        assert.equal(cronstrue.toString(expression, { locale }), expected);
+      });
+    });
+  });
+
   describe("a list that starts with a range", function () {
     // The range brings its own "from" ("de lunes a miércoles"), so "only on/in" leaves out its preposition
     const cases: [string, string, string][] = [

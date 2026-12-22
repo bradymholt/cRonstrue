@@ -23,10 +23,12 @@ export class ca implements Locale {
     return startsWithRange(s) ? "%s" : "a les %s";
   }
   atX0MinutesPastTheHour(s?: string) {
+    if (isOne(s)) return "al %s minut de l'hora";
     return startsWithRange(s) ? "%s minuts de l'hora" : "als %s minuts de l'hora";
   }
   atX0SecondsPastTheMinute(s?: string) {
-    return startsWithRange(s) ? "%s segonds del minut" : "als %s segonds del minut";
+    if (isOne(s)) return "al %s segon del minut";
+    return startsWithRange(s) ? "%s segons del minut" : "als %s segons del minut";
   }
   betweenX0AndX1() {
     return "entre les %s i les %s";
