@@ -122,7 +122,7 @@ export class ca implements Locale {
     return "segon";
   }
   secondsX0ThroughX1PastTheMinute() {
-    return "En els segons %s al %s de cada minut";
+    return "en els segons %s al %s de cada minut";
   }
   spaceAnd() {
     return " i";

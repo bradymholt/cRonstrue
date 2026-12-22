@@ -1251,6 +1251,29 @@ describe("i18n", function () {
     });
   });
 
+  describe("lower case inside the description", function () {
+    // Only the first letter of the description is a capital
+    const cases: [string, string, string][] = [
+      ["pt_BR", "0 2/3 * * *", "Na hora certa, a cada 3 horas, iniciando às 02:00"],
+      ["pt_BR", "30 2/3 * * *", "Aos 30 minutos da hora, a cada 3 horas, iniciando às 02:00"],
+      ["pt_BR", "0 9 * * *", "Às 09:00"],
+      ["pt_BR", "5-10/2 * * * * *", "A cada 2 segundos, no segundo 5 até 10 de cada minuto"],
+      ["pt_BR", "5-10 * * * * *", "No segundo 5 até 10 de cada minuto"],
+      ["pt_PT", "0 2/3 * * *", "À hora certa, a cada 3 horas, iniciando às 02:00"],
+      ["pt_PT", "5-10/2 * * * * *", "A cada 2 segundos, no segundo 5 até 10 de cada minuto"],
+      ["es", "5-10/2 * * * * *", "Cada 2 segundos, en los segundos 5 al 10 de cada minuto"],
+      ["es", "5-10 * * * * *", "En los segundos 5 al 10 de cada minuto"],
+      ["ca", "5-10/2 * * * * *", "Cada 2 segons, en els segons 5 al 10 de cada minut"],
+      ["ca", "5-10 * * * * *", "En els segons 5 al 10 de cada minut"],
+    ];
+
+    cases.forEach(([locale, expression, expected]) => {
+      it(`${locale}: ${expression}`, function () {
+        assert.equal(cronstrue.toString(expression, { locale }), expected);
+      });
+    });
+  });
+
   describe("days of the week in Portuguese", function () {
     // sábado and domingo are masculine, the other days are feminine
     const cases: [string, string][] = [
