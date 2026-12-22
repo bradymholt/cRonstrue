@@ -1345,6 +1345,39 @@ describe("i18n", function () {
     });
   });
 
+  describe("a step of one", function () {
+    // A step of 1 takes the singular unit
+    const cases: [string, string, string][] = [
+      ["pt_BR", "5/1 * * * *", "A cada 1 minuto, iniciando aos 5 minutos da hora"],
+      ["pt_BR", "5/2 * * * *", "A cada 2 minutos, iniciando aos 5 minutos da hora"],
+      ["pt_BR", "3/1 * * * * *", "A cada 1 segundo, iniciando aos 3 segundos do minuto"],
+      ["pt_BR", "0 2-5/1 * * *", "Na hora certa, a cada 1 hora, entre 02:00 e 05:00"],
+      ["pt_BR", "0 2-5/2 * * *", "Na hora certa, a cada 2 horas, entre 02:00 e 05:00"],
+      ["pt_BR", "0 0 0 1 1 * 2020/1", "Às 00:00, no dia 1 do mês, somente em janeiro, a cada 1 ano, de 2020 a 9999"],
+      ["pt_PT", "5/1 * * * *", "A cada 1 minuto, iniciando aos 5 minutos da hora"],
+      ["pt_PT", "3/1 * * * * *", "A cada 1 segundo, iniciando aos 3 segundos do minuto"],
+      ["pt_PT", "0 2-5/1 * * *", "À hora certa, a cada 1 hora, entre 02:00 e 05:00"],
+      ["pt_PT", "0 0 0 1 1 * 2020/1", "Às 00:00, no dia 1 do mês, somente em janeiro, a cada 1 ano, de 2020 a 9999"],
+      ["es", "5/1 * * * *", "Cada 1 minuto, comenzando a los 5 minutos de la hora"],
+      ["es", "5/2 * * * *", "Cada 2 minutos, comenzando a los 5 minutos de la hora"],
+      ["es", "3/1 * * * * *", "Cada 1 segundo, comenzando a los 3 segundos del minuto"],
+      ["es", "0 2-5/1 * * *", "En punto, cada 1 hora, entre las 02:00 y las 05:00"],
+      ["es", "0 0 0 1 1 * 2020/1", "A las 00:00, el día 1 del mes, sólo en enero, cada 1 año, de 2020 a 9999"],
+      ["ca", "0 2-5/1 * * *", "En punt, cada 1 hora, entre les 02:00 i les 05:00"],
+      ["ca", "0 2-5/2 * * *", "En punt, cada 2 hores, entre les 02:00 i les 05:00"],
+      ["it", "5-10/1 * * * *", "Ogni 1 minuto, minuti 5 al 10 dopo l'ora"],
+      ["it", "0 2-5/1 * * *", "All'ora esatta, ogni 1 ora, tra le 02:00 e le 05:00"],
+      ["it", "5-10/2 * * * *", "Ogni 2 minuti, minuti 5 al 10 dopo l'ora"],
+      ["it", "0 0 0 1 1 * 2020/1", "Alle 00:00, il giorno 1 del mese, solo in gennaio, ogni 1 anno, 2020 al 9999"],
+    ];
+
+    cases.forEach(([locale, expression, expected]) => {
+      it(`${locale}: ${expression}`, function () {
+        assert.equal(cronstrue.toString(expression, { locale }), expected);
+      });
+    });
+  });
+
   describe("@reboot", function () {
     const expectedByLocale: { [locale: string]: string } = {
       af: "Loop een keer, met opstart",
