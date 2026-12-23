@@ -193,6 +193,7 @@ The following locales can be passed in for the `locale` option.  Thank you to th
 | `az` | Azerbaijani | [Jamal Kamaladdin](https://github.com/jamalkamaladdin) |
 | `be` | Belarusian | [Kirill Mikulich](https://github.com/KirillMikulich) |
 | `bg` | Bulgarian | [kamenf](https://github.com/kamenf) |
+| `bn` | Bengali | [Asif Alam](https://github.com/Asif-Alam1) |
 | `ca` | Catalan | [Francisco Javier Barrena](https://github.com/fjbarrena) |
 | `cs` | Czech | [hanbar](https://github.com/hanbar) |
 | `da` | Danish | [Rasmus Melchior Jacobsen](https://github.com/rmja) |
