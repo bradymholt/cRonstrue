@@ -762,6 +762,21 @@ describe("i18n", function () {
         "Vsakih 5 minut, zadnji dan v mesecu, samo v januar",
       );
     });
+
+    it("5 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string, { locale: "sl" }), "Ob 5. minuti");
+    });
+
+    it("30 5 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string, { locale: "sl" }), "Ob 30. sekundi, ob 5. minuti");
+    });
+
+    it("5/15 * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "sl" }),
+        "Vsakih 15 minut, začenši ob 5. minuti",
+      );
+    });
   });
 
   describe("ca", function () {
@@ -1328,6 +1343,8 @@ describe("i18n", function () {
       ["hr", "5-10,20 * * * *", "Od 5 do 10 i 20 minuta nakon punog sata"],
       ["sr", "0 9-11,15 * * *", "Svaki sat, od 09:00 do 11:00 i 15:00"],
       ["pl", "5-10,20 * * * *", "W minutach od 5 do 10 i 20"],
+      ["sl", "5-10,20 * * * *", "Minute od 5 do 10 in 20"],
+      ["sl", "5-10,20 * * * * *", "Sekunde od 5 do 10 in 20"],
       ["sl", "0 9-11,15 * * *", "Vsako uro, od 09:00 do 11:00 in 15:00"],
       ["ro", "25-30,40 * * * *", "De 25 până 30 și 40 de minute"],
       ["ro", "25-30,40 * * * * *", "De 25 până 30 și 40 de secunde"],
