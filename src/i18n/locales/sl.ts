@@ -19,10 +19,10 @@ export class sl implements Locale {
     return startsWithRange(s) ? "%s" : "ob %s";
   }
   atX0MinutesPastTheHour(s?: string) {
-    return startsWithRange(s) ? "%s." : "ob %s.";
+    return startsWithRange(s) ? "minute %s" : "ob %s. minuti";
   }
   atX0SecondsPastTheMinute(s?: string) {
-    return startsWithRange(s) ? "%s." : "ob %s.";
+    return startsWithRange(s) ? "sekunde %s" : "ob %s. sekundi";
   }
   betweenX0AndX1() {
     return "od %s do %s";
