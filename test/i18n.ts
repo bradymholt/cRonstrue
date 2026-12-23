@@ -1167,6 +1167,30 @@ describe("i18n", function () {
     });
   });
 
+  describe("bn", function () {
+    [
+      ["* * * * *", "প্রতি মিনিটে"],
+      ["*/5 15 * * MON-FRI", "প্রতি 5 মিনিটে, 03:00 PM থেকে 03:59 PM-এর মধ্যে, সোমবার থেকে শুক্রবার পর্যন্ত"],
+      ["30 8 * * 1,3", "সময় 08:30 AM, শুধু সোমবার এবং বুধবার"],
+      ["5/15 * * * *", "প্রতি 15 মিনিটে, শুরু ঘণ্টার 5 মিনিটে"],
+      ["0 0 1 */3 *", "সময় 12:00 AM, মাসের 1 তারিখে, প্রতি 3 মাসে"],
+      ["0 9 15 * 1", "সময় 09:00 AM, মাসের 15 তারিখে, এবং সোমবার"],
+      ["0 9 * * 5#1", "সময় 09:00 AM, মাসের প্রথম শুক্রবার"],
+      ["0 9 * * 5L", "সময় 09:00 AM, মাসের শেষ শুক্রবার"],
+      ["0 0 1 1 * 2027", "সময় 12:00 AM, মাসের 1 তারিখে, শুধু জানুয়ারি মাসে, শুধু 2027 সালে"],
+      ["0 9 LW * *", "সময় 09:00 AM, মাসের শেষ কর্মদিবসে"],
+      ["0 9 15W * *", "সময় 09:00 AM, মাসের 15 তারিখের নিকটতম কর্মদিবসে"],
+      ["0 9 L-3 * *", "সময় 09:00 AM, মাসের শেষ দিনের 3 দিন আগে"],
+      // the last day is not a date, so it takes no "তারিখ"
+      ["0 9 1-5 * *", "সময় 09:00 AM, মাসের 1 থেকে 5 তারিখ পর্যন্ত"],
+      ["0 9 20-L * *", "সময় 09:00 AM, মাসের 20 তারিখ থেকে শেষ দিন পর্যন্ত"],
+    ].forEach(([expression, expected]) => {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "bn" }), expected);
+      });
+    });
+  });
+
   describe("last/nearest weekday and last-day offsets", function () {
     const cases: [string, string, string][] = [
       ["it", "0 9 LW * *", "Alle 09:00, l'ultimo giorno feriale del mese"],
@@ -1352,6 +1376,7 @@ describe("i18n", function () {
       az: "Başlanğıcda bir dəfə icra olunur",
       be: "Выканаць адзін раз, пры запуску",
       bg: "Изпълнение веднъж, при стартиране",
+      bn: "চালু হওয়ার সময় একবার",
       ca: "Executa una vegada, en iniciar",
       cs: "Spustit jednou, při startu",
       da: "Kør én gang, ved opstart",
