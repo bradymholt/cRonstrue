@@ -939,14 +939,14 @@ describe("i18n", function () {
     it("0 0 L-3,L-1 * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        "00:00، 3 أيام قبل آخر يوم من الشهر و 1 أيام قبل آخر يوم من الشهر",
+        "00:00، قبل آخر يوم من الشهر بـ3 أيام و قبل آخر يوم من الشهر بيوم",
       );
     });
 
     it("0 0 * * 1,5L", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        "00:00، الإثنين فقط و في آخر الجمعة من الشهر",
+        "00:00، الإثنين فقط و في يوم الجمعة الأخير من الشهر",
       );
     });
 
@@ -964,7 +964,7 @@ describe("i18n", function () {
     it("0 0 1-5,15 * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        "00:00، في اليوم 1 حتى 5 و 15 من الشهر",
+        "00:00، يوم 1 حتى 5 و 15 من الشهر",
       );
     });
 
@@ -978,14 +978,14 @@ describe("i18n", function () {
     it("0 0 * 3/2 *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        "00:00، كل 2 أشهر، مارس حتى ديسمبر",
+        "00:00، كل شهرين، مارس حتى ديسمبر",
       );
     });
 
     it("0 0 5/5 * *", function () {
       assert.equal(
         cronstrue.toString(this.test?.title as string, { locale: "ar" }),
-        "00:00، كل 5 أيام، بداية من في اليوم 5 من الشهر",
+        "00:00، كل 5 أيام، بداية من يوم 5 من الشهر",
       );
     });
   });
@@ -1225,6 +1225,44 @@ describe("i18n", function () {
     cases.forEach(([locale, expression, expected]) => {
       it(`${locale}: ${expression}`, function () {
         assert.equal(cronstrue.toString(expression, { locale }), expected);
+      });
+    });
+  });
+
+  describe("ar number and noun agreement", function () {
+    // 1 and 2 are the noun on its own, 3 to 10 take the plural and 11 and up take the singular
+    const cases: [string, string][] = [
+      ["*/2 * * * * *", "كل ثانيتين"],
+      ["*/10 * * * * *", "كل 10 ثوانٍ"],
+      ["*/15 * * * * *", "كل 15 ثانية"],
+      ["*/2 * * * *", "كل دقيقتين"],
+      ["*/10 * * * *", "كل 10 دقائق"],
+      ["*/15 * * * *", "كل 15 دقيقة"],
+      ["0 */2 * * *", "في تمام الساعة, كل ساعتين"],
+      ["0 */3 * * *", "في تمام الساعة, كل 3 ساعات"],
+      ["0 */12 * * *", "في تمام الساعة, كل 12 ساعة"],
+      ["0 9 */2 * *", "09:00، كل يومين"],
+      ["0 9 */5 * *", "09:00، كل 5 أيام"],
+      ["0 9 */15 * *", "09:00، كل 15 يوماً"],
+      ["0 9 1 */2 *", "09:00، يوم 1 من الشهر، كل شهرين"],
+      ["0 9 1 */3 *", "09:00، يوم 1 من الشهر، كل 3 أشهر"],
+      ["0 9 * * */2", "09:00، كل يومين من الأسبوع"],
+      ["0 9 * * */3", "09:00، كل 3 أيام من الأسبوع"],
+      ["0 0 9 * * * 2024/2", "09:00، كل سنتين، 2024 حتى 9999"],
+      ["0 0 9 * * * 2024/11", "09:00، كل 11 سنة، 2024 حتى 9999"],
+      ["0 0 9 * * * 2024/100", "09:00، كل 100 سنة، 2024 حتى 9999"],
+      ["0 9 L-1 * *", "09:00، قبل آخر يوم من الشهر بيوم"],
+      ["0 9 L-2 * *", "09:00، قبل آخر يوم من الشهر بيومين"],
+      ["0 9 L-3 * *", "09:00، قبل آخر يوم من الشهر بـ3 أيام"],
+      ["0 9 L-12 * *", "09:00، قبل آخر يوم من الشهر بـ12 يوماً"],
+      ["0 9 * * 1#2", "09:00، في ثاني أيام الإثنين من الشهر"],
+      ["0 9 * * 5L", "09:00، في يوم الجمعة الأخير من الشهر"],
+      ["0 9 * 4 *", "09:00، أبريل فقط"],
+    ];
+
+    cases.forEach(([expression, expected]) => {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "ar" }), expected);
       });
     });
   });
