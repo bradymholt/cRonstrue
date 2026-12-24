@@ -137,9 +137,12 @@ export class CronParser {
           .split(",")
           .map((item) => item.trim())
           .filter((item) => item !== "")
-          // A range of one value is that value (see normalize()), so that "3,0-0" is sorted like "3,0"
+          // A range of one value, with or without a step, is that value (see normalize()), so that "3,0-0" and "3,0-0/2"
+          // are sorted like "3,0"
           .map((item) =>
-            item.replace(/^(\d+)-(\d+)$/, (range, from, to) => (Number(from) === Number(to) ? from : range)),
+            item.replace(/^(\d+)-(\d+)(?:\/0*[1-9]\d*)?$/, (range, from, to) =>
+              Number(from) === Number(to) ? from : range,
+            ),
           )
           .map((item) => (!isNaN(Number(item)) ? Number(item) : item))
           .filter((item) => item !== null && item !== "");

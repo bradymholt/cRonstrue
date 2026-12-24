@@ -657,6 +657,19 @@ describe("Cronstrue", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 5 and 10 minutes past the hour");
     });
 
+    // It is sorted in the list like the plain value
+    it("10,5-5/2 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 5 and 10 minutes past the hour");
+    });
+
+    it("10,5-5/02 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 5 and 10 minutes past the hour");
+    });
+
+    it("0 9 5-5/2,1 * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 09:00 AM, on day 1 and 5 of the month");
+    });
+
     it("0 9-9/3 * * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 09:00 AM");
     });
