@@ -119,7 +119,9 @@ export class ExpressionDescriptor {
       const dayOfWeekDesc = this.getDayOfWeekDescription();
       const yearDesc = this.getYearDescription();
 
-      description += timeSegment + dayOfMonthDesc + dayOfWeekDesc + monthDesc + yearDesc;
+      description += this.i18n.dateBeforeTime?.()
+        ? this.joinWithSpaces([dayOfMonthDesc, dayOfWeekDesc, monthDesc, yearDesc, timeSegment])
+        : timeSegment + dayOfMonthDesc + dayOfWeekDesc + monthDesc + yearDesc;
       description = this.transformVerbosity(description, !!this.options.verbose);
 
       // uppercase first character
@@ -134,10 +136,19 @@ export class ExpressionDescriptor {
     return description;
   }
 
+  // Joins the parts of a sentence in a dateBeforeTime locale, with a space where the other locales have a comma
+  private joinWithSpaces(parts: (string | null)[]): string {
+    return parts
+      .map((part) => ExpressionDescriptor.removeLeadingComma(part ?? ""))
+      .filter((part) => part !== "")
+      .join(" ");
+  }
+
   protected getTimeOfDayDescription() {
     let secondsExpression: string = this.expressionParts[0];
     let minuteExpression: string = this.expressionParts[1];
     let hourExpression: string = this.expressionParts[2];
+    const dateBeforeTime = !!this.i18n.dateBeforeTime?.();
 
     let description = "";
 
@@ -148,7 +159,8 @@ export class ExpressionDescriptor {
       !StringUtilities.containsAny(secondsExpression, ExpressionDescriptor.specialCharacters)
     ) {
       // specific time of day (i.e. 10 14)
-      description += this.i18n.atSpace() + this.formatTime(hourExpression, minuteExpression, secondsExpression);
+      const time = this.formatTime(hourExpression, minuteExpression, secondsExpression);
+      description += dateBeforeTime ? time + this.i18n.atSpace() : this.i18n.atSpace() + time;
     } else if (
       !secondsExpression &&
       minuteExpression.indexOf("-") > -1 &&
@@ -174,7 +186,7 @@ export class ExpressionDescriptor {
     ) {
       // hours list with single minute (i.e. 30 6,14,16)
       let hourParts: string[] = hourExpression.split(",");
-      description += this.i18n.at();
+      description += dateBeforeTime ? "" : this.i18n.at();
 
       for (let i = 0; i < hourParts.length; i++) {
         if (description) {
@@ -190,6 +202,8 @@ export class ExpressionDescriptor {
           description += this.i18n.spaceAnd();
         }
       }
+
+      description += dateBeforeTime ? this.i18n.at() : "";
     } else {
       // default time description
       let secondsDescription = this.getSecondsDescription();
@@ -206,6 +220,10 @@ export class ExpressionDescriptor {
 
       if (minutesDescription === hoursDescription) {
         return description;
+      }
+
+      if (dateBeforeTime) {
+        return this.joinWithSpaces([hoursDescription, minutesDescription, secondsDescription]);
       }
 
       if (description && hoursDescription) {
@@ -310,7 +328,9 @@ export class ExpressionDescriptor {
         this.expressionParts[3] != "*" && !this.options.logicalAndDayFields && dayOfWeekExpression.indexOf(",") == -1;
       const stepSegments = dayOfWeekExpression.split("/");
       const hasStep = stepSegments.length > 1 && parseInt(stepSegments[1]) != 1;
-      const andPrefix = this.getAndPrefix();
+      // A dateBeforeTime locale says the range of a step first, so there the range gets the "and"
+      const isRangeFirst = startsWithAnd && stepSegments[0].indexOf("-") > -1 && this.i18n.dateBeforeTime?.();
+      const andPrefix = isRangeFirst ? null : this.getAndPrefix();
       const isListWithStep = dayOfWeekItems.length > 1 && dayOfWeekExpression.indexOf("/") > -1;
       // A list with a step joins its items with its own "and", so a day in it leaves out the "and" of
       // ", and on %s" ("*\/2,1" would read "every 2 days of the week and and on Monday"). The "and" that
@@ -662,6 +682,7 @@ export class ExpressionDescriptor {
 
       let segments: string[] = expression.split("/");
       description = StringUtilities.format(describers.increment(segments[1]), segments[1]);
+      let bounds = "";
 
       if (segments[0].indexOf("-") > -1) {
         // Range with Increment (ex: 2-59/3 )
@@ -669,10 +690,10 @@ export class ExpressionDescriptor {
         let rangeSegmentDescription: string = this.generateRangeSegmentDescription(segments[0], describers);
 
         if (!ExpressionDescriptor.hasLeadingComma(rangeSegmentDescription)) {
-          description += ", ";
+          bounds += ", ";
         }
 
-        description += rangeSegmentDescription;
+        bounds += rangeSegmentDescription;
       } else if (segments[0].indexOf("*") == -1) {
         let rangeItemDescription: string = StringUtilities.format(
           describers.format(segments[0]),
@@ -682,8 +703,10 @@ export class ExpressionDescriptor {
         // remove any leading comma
         rangeItemDescription = ExpressionDescriptor.removeLeadingComma(rangeItemDescription);
 
-        description += StringUtilities.format(this.i18n.commaStartingX0(), rangeItemDescription);
+        bounds += StringUtilities.format(this.i18n.commaStartingX0(rangeItemDescription), rangeItemDescription);
       }
+
+      description = this.i18n.dateBeforeTime?.() ? this.joinWithSpaces([bounds, description]) : description + bounds;
 
       description += this.getWrappingIncrementDescription(expression, describers);
     } else if (doesExpressionContainRange) {
