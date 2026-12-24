@@ -137,9 +137,12 @@ export class CronParser {
           .split(",")
           .map((item) => item.trim())
           .filter((item) => item !== "")
-          // A range of one value is that value (see normalize()), so that "3,0-0" is sorted like "3,0"
+          // A range of one value, with or without a step, is that value (see normalize()), so that "3,0-0" and "3,0-0/2"
+          // are sorted like "3,0"
           .map((item) =>
-            item.replace(/^(\d+)-(\d+)$/, (range, from, to) => (Number(from) === Number(to) ? from : range)),
+            item.replace(/^(\d+)-(\d+)(?:\/0*[1-9]\d*)?$/, (range, from, to) =>
+              Number(from) === Number(to) ? from : range,
+            ),
           )
           .map((item) => (!isNaN(Number(item)) ? Number(item) : item))
           .filter((item) => item !== null && item !== "");
@@ -335,12 +338,13 @@ export class CronParser {
       expressionParts[4] = expressionParts[4].replace(new RegExp(month, "gi"), MONTHS[month].toString());
     }
 
-    // A range of one value is that value: "5-5" is 5 and "MON-MON" is Monday. Do this before the duplicates are
-    // listed once ("5,5-5" is 5) and before a single hour gets its self-range below
+    // A range of one value is that value: "5-5" is 5 and "MON-MON" is Monday. A step does not change that, as the
+    // range has no second value to step to: "5-5/2" is 5 too. Do this before the duplicates are listed once ("5,5-5"
+    // is 5) and before a single hour gets its self-range below
     for (let i = 0; i < expressionParts.length; i++) {
       expressionParts[i] = expressionParts[i]
         .split(",")
-        .map((item) => item.replace(/^(\d+)-\1$/, "$1"))
+        .map((item) => item.replace(/^(\d+)-\1(?:\/[1-9]\d*)?$/, "$1"))
         .join(",");
     }
 

@@ -648,6 +648,58 @@ describe("Cronstrue", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Sunday");
     });
 
+    // A step does not change it: the range has no second value to step to
+    it("5-5/2 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 5 minutes past the hour");
+    });
+
+    it("5-5/2,10 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 5 and 10 minutes past the hour");
+    });
+
+    // It is sorted in the list like the plain value
+    it("10,5-5/2 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 5 and 10 minutes past the hour");
+    });
+
+    it("10,5-5/02 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 5 and 10 minutes past the hour");
+    });
+
+    it("0 9 5-5/2,1 * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 09:00 AM, on day 1 and 5 of the month");
+    });
+
+    it("0 9-9/3 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 09:00 AM");
+    });
+
+    it("0 0 5-5/2 * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, on day 5 of the month");
+    });
+
+    it("0 0 * 3-3/2 *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only in March");
+    });
+
+    it("0 0 * * MON-MON/2", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Monday");
+    });
+
+    // A range of two values keeps its step
+    it("5-6/2 * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "Every 2 minutes, minutes 5 through 6 past the hour",
+      );
+    });
+
+    it("5-5/0 * * * *", function () {
+      assert.throws(function () {
+        cronstrue.toString("5-5/0 * * * *");
+      }, /step value must be greater than 0/);
+    });
+
     it("0 0 * * 1-1,3", function () {
       assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Monday and Wednesday");
     });
