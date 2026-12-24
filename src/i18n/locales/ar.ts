@@ -1,6 +1,27 @@
 // Arabic
 
 import { Locale } from "../locale";
+
+// The noun changes with the number: 1 and 2 are the noun on its own ("كل دقيقة", "كل دقيقتين"), 3 to 10 take the
+// plural ("كل 5 دقائق") and 11 to 99 take the singular ("كل 15 دقيقة"). After 100 this starts again.
+const withCount = (s: string | undefined, one: string, two: string, few: string, many: string) => {
+  const count = Number(s);
+  if (count === 1) {
+    return one;
+  }
+  if (count === 2) {
+    return two;
+  }
+  const rest = count % 100;
+  return `%s ${rest >= 3 && rest <= 10 ? few : rest >= 11 ? many : one}`;
+};
+const seconds = (s?: string) => withCount(s, "ثانية", "ثانيتين", "ثوانٍ", "ثانية");
+const minutes = (s?: string) => withCount(s, "دقيقة", "دقيقتين", "دقائق", "دقيقة");
+const hours = (s?: string) => withCount(s, "ساعة", "ساعتين", "ساعات", "ساعة");
+const days = (s?: string) => withCount(s, "يوم", "يومين", "أيام", "يوماً");
+const months = (s?: string) => withCount(s, "شهر", "شهرين", "أشهر", "شهراً");
+const years = (s?: string) => withCount(s, "سنة", "سنتين", "سنوات", "سنة");
+
 export class ar implements Locale {
   use24HourTimeFormatByDefault() {
     return true;
@@ -30,8 +51,8 @@ export class ar implements Locale {
   everySecond() {
     return "كل ثانية";
   }
-  everyX0Seconds() {
-    return "كل %s ثواني";
+  everyX0Seconds(s?: string) {
+    return `كل ${seconds(s)}`;
   }
   secondsX0ThroughX1PastTheMinute() {
     return "الثواني %s حتى %s من بداية الدقيقة";
@@ -39,8 +60,8 @@ export class ar implements Locale {
   atX0SecondsPastTheMinute() {
     return "الثانية %s من بداية الدقيقة";
   }
-  everyX0Minutes() {
-    return "كل %s دقائق";
+  everyX0Minutes(s?: string) {
+    return `كل ${minutes(s)}`;
   }
   minutesX0ThroughX1PastTheHour() {
     return "الدقائق %s حتى %s من بداية الساعة";
@@ -48,8 +69,8 @@ export class ar implements Locale {
   atX0MinutesPastTheHour() {
     return "الدقيقة %s من بداية الساعة";
   }
-  everyX0Hours() {
-    return "كل %s ساعات";
+  everyX0Hours(s?: string) {
+    return `كل ${hours(s)}`;
   }
   betweenX0AndX1() {
     return "بين %s و %s";
@@ -60,8 +81,8 @@ export class ar implements Locale {
   commaEveryDay() {
     return "، كل يوم";
   }
-  commaEveryX0DaysOfTheWeek() {
-    return "، كل %s من أيام الأسبوع";
+  commaEveryX0DaysOfTheWeek(s?: string) {
+    return `، كل ${days(s)} من الأسبوع`;
   }
   commaX0ThroughX1() {
     return "، %s حتى %s";
@@ -70,22 +91,22 @@ export class ar implements Locale {
     return "، و %s حتى %s";
   }
   first() {
-    return "أول";
+    return "أول أيام";
   }
   second() {
-    return "ثاني";
+    return "ثاني أيام";
   }
   third() {
-    return "ثالث";
+    return "ثالث أيام";
   }
   fourth() {
-    return "رابع";
+    return "رابع أيام";
   }
   fifth() {
-    return "خامس";
+    return "خامس أيام";
   }
   commaOnThe() {
-    return "، في ال";
+    return "، في";
   }
   spaceX0OfTheMonth() {
     return " %s من الشهر";
@@ -94,7 +115,7 @@ export class ar implements Locale {
     return "اليوم الأخير";
   }
   commaOnTheLastX0OfTheMonth() {
-    return "، في آخر %s من الشهر";
+    return "، في يوم %s الأخير من الشهر";
   }
   commaOnlyOnX0() {
     return "، %s فقط";
@@ -102,8 +123,8 @@ export class ar implements Locale {
   commaAndOnX0() {
     return "، وفي %s";
   }
-  commaEveryX0Months() {
-    return "، كل %s أشهر";
+  commaEveryX0Months(s?: string) {
+    return `، كل ${months(s)}`;
   }
   commaOnlyInX0() {
     return "، %s فقط";
@@ -114,8 +135,8 @@ export class ar implements Locale {
   commaOnTheLastWeekdayOfTheMonth() {
     return "، في آخر يوم عمل من الشهر";
   }
-  commaDaysBeforeTheLastDayOfTheMonth() {
-    return "، %s أيام قبل آخر يوم من الشهر";
+  commaDaysBeforeTheLastDayOfTheMonth(s?: string) {
+    return `، قبل آخر يوم من الشهر ${Number(s) > 2 ? "بـ" : "ب"}${days(s)}`;
   }
   firstWeekday() {
     return "أول يوم عمل";
@@ -126,20 +147,20 @@ export class ar implements Locale {
   commaOnTheX0OfTheMonth() {
     return "، في %s من الشهر";
   }
-  commaEveryX0Days() {
-    return "، كل %s أيام";
+  commaEveryX0Days(s?: string) {
+    return `، كل ${days(s)}`;
   }
   commaBetweenDayX0AndX1OfTheMonth() {
     return "، بين يوم %s و %s من الشهر";
   }
   commaOnDayX0OfTheMonth() {
-    return "، في اليوم %s من الشهر";
+    return "، يوم %s من الشهر";
   }
   commaEveryHour() {
     return "، كل ساعة";
   }
-  commaEveryX0Years() {
-    return "، كل %s سنوات";
+  commaEveryX0Years(s?: string) {
+    return `، كل ${years(s)}`;
   }
   commaStartingX0() {
     return "، بداية من %s";
@@ -152,7 +173,7 @@ export class ar implements Locale {
       "يناير",
       "فبراير",
       "مارس",
-      "ابريل",
+      "أبريل",
       "مايو",
       "يونيو",
       "يوليو",
