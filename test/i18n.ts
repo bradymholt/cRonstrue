@@ -164,6 +164,21 @@ describe("i18n", function () {
         "Sekunde 15 baada ya dakika, kila dakika 5",
       );
     });
+
+    it("3-18 * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "sw" }),
+        "Dakika ya 3 hadi 18 baada ya saa",
+      );
+    });
+
+    it("5 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string, { locale: "sw" }), "Dakika 5 baada ya saa");
+    });
+
+    it("0 */7 * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string, { locale: "sw" }), "Saa kamili, kila saa 7");
+    });
   });
 
   describe("nb", function () {

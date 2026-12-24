@@ -43,13 +43,13 @@ export class sw implements Locale {
     return "kila dakika %s";
   }
   minutesX0ThroughX1PastTheHour() {
-    return "minutes %s through %s past the hour";
+    return "dakika ya %s hadi %s baada ya saa";
   }
   atX0MinutesPastTheHour() {
-    return "at %s minutes past the hour";
+    return "dakika %s baada ya saa";
   }
   everyX0Hours() {
-    return "every %s hours";
+    return "kila saa %s";
   }
   betweenX0AndX1() {
     return "kati ya %s na %s";
