@@ -40,3 +40,4 @@ export { bg } from "./locales/bg"; // Bulgarian
 export { hr } from "./locales/hr"; // Croatian
 export { sr } from "./locales/sr"; // Serbian
 export { az } from "./locales/az"; // Azerbaijani
+export { hi } from "./locales/hi"; // Hindi

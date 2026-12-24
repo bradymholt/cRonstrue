@@ -1167,6 +1167,50 @@ describe("i18n", function () {
     });
   });
 
+  describe("hi", function () {
+    [
+      ["* * * * *", "हर मिनट"],
+      ["30 8 * * *", "08:30 AM पर"],
+      ["0 9,18 * * *", "09:00 AM और 06:00 PM पर"],
+      // the larger unit comes first: weekday, hours, minutes
+      ["*/5 15 * * MON-FRI", "सोमवार से शुक्रवार तक 03:00 PM और 03:59 PM के बीच हर 5 मिनट में"],
+      ["*/5 8,10 * * *", "08:00 AM से 08:59 AM तक और 10:00 AM से 10:59 AM तक हर 5 मिनट में"],
+      ["0 */2 * * *", "हर 2 घंटे में घंटा शुरू होते ही"],
+      ["30 8 * * 1,3", "केवल सोमवार और बुधवार को 08:30 AM पर"],
+      ["0 9 * * 5#1", "महीने के पहले शुक्रवार को 09:00 AM पर"],
+      ["0 9 * * 5L", "महीने के आखिरी शुक्रवार को 09:00 AM पर"],
+      ["0 0 25 12 *", "महीने की 25 तारीख को केवल दिसंबर में 12:00 AM पर"],
+      ["0 0 1 */3 *", "महीने की 1 तारीख को हर 3 महीने में 12:00 AM पर"],
+      ["0 0 * 1-3 *", "जनवरी से मार्च तक 12:00 AM पर"],
+      // a start or a range comes before its step
+      ["5/15 * * * *", "घंटा शुरू होने के 5 मिनट बाद हर 15 मिनट में"],
+      ["5,0/20 * * * *", "घंटा शुरू होने के 5 मिनट बाद और घंटा शुरू होते ही हर 20 मिनट में"],
+      ["0 5/2 * * *", "05:00 AM से हर 2 घंटे में घंटा शुरू होते ही"],
+      ["0 0 3/5 * *", "महीने की 3 तारीख से हर 5 दिन में 12:00 AM पर"],
+      ["0 9 * * 1-5/2", "सोमवार से शुक्रवार तक हर 2 दिन में 09:00 AM पर"],
+      // "और" (and) comes before a weekday that is added to a date
+      ["0 9 15 * 1", "महीने की 15 तारीख को और सोमवार को 09:00 AM पर"],
+      ["0 9 15 * */2", "महीने की 15 तारीख को और सप्ताह के हर 2 दिन में 09:00 AM पर"],
+      ["0 9 15 * 1-5/2", "महीने की 15 तारीख को और सोमवार से शुक्रवार तक हर 2 दिन में 09:00 AM पर"],
+      // "of the month" is "महीने की" before a date and "महीने के" before a day
+      ["0 9 1W * *", "महीने के पहले कामकाजी दिन 09:00 AM पर"],
+      ["0 9 15W * *", "महीने की 15 तारीख के सबसे नज़दीकी कामकाजी दिन 09:00 AM पर"],
+      ["0 9 15W-2 * *", "2 दिन पहले (महीने की 15 तारीख के सबसे नज़दीकी कामकाजी दिन से) 09:00 AM पर"],
+      ["0 9 L-3 * *", "महीने के आखिरी दिन से 3 दिन पहले 09:00 AM पर"],
+      // the end of the month is "the last date" in a range of dates
+      ["0 0 20-L * *", "महीने की 20 से आखिरी तारीख तक 12:00 AM पर"],
+      ["0 0 1-5,10 * *", "महीने की 1 से 5 और 10 तारीख को 12:00 AM पर"],
+    ].forEach(([expression, expected]) => {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "hi" }), expected);
+      });
+    });
+
+    it("*/5 * * * * verbose", function () {
+      assert.equal(cronstrue.toString("*/5 * * * *", { locale: "hi", verbose: true }), "हर दिन हर घंटे हर 5 मिनट में");
+    });
+  });
+
   describe("last/nearest weekday and last-day offsets", function () {
     const cases: [string, string, string][] = [
       ["it", "0 9 LW * *", "Alle 09:00, l'ultimo giorno feriale del mese"],
@@ -1362,6 +1406,7 @@ describe("i18n", function () {
       fi: "Suorita kerran, käynnistyksen yhteydessä",
       fr: "Exécuter une fois, au démarrage",
       he: "הרצה אחת, בעת ההפעלה",
+      hi: "सिस्टम शुरू होने पर एक बार चलाएँ",
       hr: "Pokreni jednom, pri pokretanju",
       hu: "Egyszer fut le, rendszerindításkor",
       id: "Jalankan sekali, saat mulai",
