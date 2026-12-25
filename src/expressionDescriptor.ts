@@ -584,7 +584,8 @@ export class ExpressionDescriptor {
   }
 
   protected getSegmentDescription(expression: string, describers: SegmentDescribers): string | null {
-    // list items and steps of list items describe their own values, so only the whole field gets bounds
+    // Simple list items describe their own values, so they get no bounds. A step item
+    // still needs the field bounds to spell out an uneven step in verbose mode.
     const itemDescribers: SegmentDescribers = { ...describers, bounds: undefined };
     let description: string | null = null;
     const doesExpressionContainIncrement = expression.indexOf("/") > -1;
@@ -631,7 +632,7 @@ export class ExpressionDescriptor {
             segments[i],
             isBareRange
               ? { ...itemDescribers, range: describers.listRange || ((s) => this.i18n.commaX0ThroughX1(s)) }
-              : itemDescribers,
+              : describers,
           );
 
           if (isBareRange || i > 0) {

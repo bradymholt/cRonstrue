@@ -1986,6 +1986,30 @@ describe("Cronstrue", function () {
         "Every 7 minutes, minutes 5 through 30 past the hour, every hour, every day",
       );
     });
+
+    // An uneven step inside a list spells out its values like a whole-field step
+    it("*/50,5 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "Every 50 minutes and at 5 minutes past the hour");
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { verbose: true }),
+        "Every 50 minutes, at 0 and 50 minutes past the hour and at 5 minutes past the hour, every hour, every day",
+      );
+    });
+
+    it("0 */7,5 * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { verbose: true }),
+        "On the hour, every 7 hours, at 12:00 AM, 07:00 AM, 02:00 PM, and 09:00 PM and at 05:00 AM, every day",
+      );
+    });
+
+    // An even step inside a list is a constant interval and stays as it is
+    it("*/15,5 * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { verbose: true }),
+        "Every 15 minutes and at 5 minutes past the hour, every hour, every day",
+      );
+    });
   });
 
   describe("errors", function () {
