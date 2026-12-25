@@ -48,7 +48,7 @@ export interface Locale {
   lastDay(): string;
   commaOnTheLastX0OfTheMonth(s?: string): string;
   commaOnlyOnX0(s?: string): string;
-  commaAndOnX0(): string;
+  commaAndOnX0(s?: string): string;
   commaEveryX0Months(s?: string): string;
   commaOnlyInX0(s?: string): string;
   commaOnlyInMonthX0?(): string;
