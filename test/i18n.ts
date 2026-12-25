@@ -1241,7 +1241,7 @@ describe("i18n", function () {
       ["tr", "0 0 1,L * *", "Saat 00:00, ayın 1. günü ve ayın son günü"],
       ["fi", "0 0 1,L * *", "Klo 00:00, kuukauden 1 päivä ja kuukauden viimeisenä päivänä"],
       ["de", "0 0 1,15,L * *", "Um 00:00, an Tag 1 und 15 des Monats und am letzten Tag des Monats"],
-      ["vi", "0 0 1,L * *", "Vào 00:00, vào 1 ngày trong tháng và vào ngày cuối cùng của tháng"],
+      ["vi", "0 0 1,L * *", "Vào 00:00, vào ngày 1 trong tháng và vào ngày cuối cùng của tháng"],
     ];
 
     cases.forEach(([locale, expression, expected]) => {
@@ -1399,6 +1399,28 @@ describe("i18n", function () {
 
     it("is covered by every locale", function () {
       assert.deepEqual(Object.keys(allLocales).sort(), Object.keys(expectedByLocale).sort());
+    });
+  });
+
+  describe("Vietnamese wording", function () {
+    const cases: [string, string][] = [
+      ["0-10 * * * *", "Phút 0 đến 10 của mỗi tiếng"],
+      ["10-20 * * * * *", "Giây 10 đến 20 của mỗi phút"],
+      ["5-10 11 * * *", "Mỗi phút giữa 11:05 và 11:10"],
+      ["0 0 13 * *", "Vào 00:00, vào ngày 13 trong tháng"],
+      ["0 0 * * 1", "Vào 00:00, chỉ vào Thứ 2"],
+      ["0 0 * * 1#2", "Vào 00:00, vào lần thứ 2 của Thứ 2 trong tháng"],
+      ["0 0 13 * 5#1", "Vào 00:00, vào ngày 13 trong tháng, và vào lần đầu tiên của Thứ 6 trong tháng"],
+      ["0 0 1-5 * 1-5", "Vào 00:00, giữa ngày 1 và 5 trong tháng, và Thứ 2 đến Thứ 6"],
+      ["0 0 L-3W * *", "Vào 00:00, vào ngày làm việc gần nhất với ngày cách ngày cuối cùng của tháng 3 ngày"],
+      ["0 0 15W+2 * *", "Vào 00:00, 2 ngày sau ngày làm việc gần ngày 15 nhất của tháng"],
+      ["0 0 15W-2 * *", "Vào 00:00, 2 ngày trước ngày làm việc gần ngày 15 nhất của tháng"],
+    ];
+
+    cases.forEach(([expression, expected]) => {
+      it(`vi: ${expression}`, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "vi" }), expected);
+      });
     });
   });
 });

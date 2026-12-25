@@ -19,7 +19,7 @@ export class vi implements Locale {
     return "Vào ";
   }
   everyMinuteBetweenX0AndX1() {
-    return "Mỗi phút giữa %s and %s";
+    return "Mỗi phút giữa %s và %s";
   }
   at() {
     return "Vào";
@@ -34,7 +34,7 @@ export class vi implements Locale {
     return "mỗi %s giây";
   }
   secondsX0ThroughX1PastTheMinute() {
-    return "giây thứ %s qua phút thứ %s";
+    return "giây %s đến %s của mỗi phút";
   }
   atX0SecondsPastTheMinute() {
     return "tại giây thứ %s của mỗi phút";
@@ -43,7 +43,7 @@ export class vi implements Locale {
     return "mỗi %s phút";
   }
   minutesX0ThroughX1PastTheHour() {
-    return "phút thứ %s qua %s tiếng";
+    return "phút %s đến %s của mỗi tiếng";
   }
   atX0MinutesPastTheHour() {
     return "vào %s phút của mỗi tiếng";
@@ -67,28 +67,28 @@ export class vi implements Locale {
     return ", %s đến %s";
   }
   commaAndX0ThroughX1() {
-    return ", %s đến %s";
+    return ", và %s đến %s";
   }
   first() {
-    return "đầu tiên";
+    return "lần đầu tiên của";
   }
   second() {
-    return "thứ 2";
+    return "lần thứ 2 của";
   }
   third() {
-    return "thứ 3";
+    return "lần thứ 3 của";
   }
   fourth() {
-    return "thứ 4";
+    return "lần thứ 4 của";
   }
   fifth() {
-    return "thứ 5";
+    return "lần thứ 5 của";
   }
   commaOnThe() {
-    return ", trên ";
+    return ", vào ";
   }
   spaceX0OfTheMonth() {
-    return " %s của tháng";
+    return " %s trong tháng";
   }
   lastDay() {
     return "ngày cuối cùng";
@@ -97,7 +97,7 @@ export class vi implements Locale {
     return ", vào ngày %s cuối cùng của tháng";
   }
   commaOnlyOnX0() {
-    return ", chỉ trên %s";
+    return ", chỉ vào %s";
   }
   commaAndOnX0() {
     return ", và hơn %s";
@@ -117,6 +117,15 @@ export class vi implements Locale {
   commaDaysBeforeTheLastDayOfTheMonth() {
     return ", %s ngày trước ngày cuối cùng của tháng";
   }
+  commaOnTheWeekdayNearestX0DaysBeforeTheLastDayOfTheMonth() {
+    return ", vào ngày làm việc gần nhất với ngày cách ngày cuối cùng của tháng %s ngày";
+  }
+  commaDaysBeforeTheX0OfTheMonth() {
+    return ", %s ngày trước %s của tháng";
+  }
+  commaDaysAfterTheX0OfTheMonth() {
+    return ", %s ngày sau %s của tháng";
+  }
   firstWeekday() {
     return "ngày làm việc đầu tiên";
   }
@@ -133,7 +142,7 @@ export class vi implements Locale {
     return ", giữa ngày %s và %s trong tháng";
   }
   commaOnDayX0OfTheMonth() {
-    return ", vào %s ngày trong tháng";
+    return ", vào ngày %s trong tháng";
   }
   commaEveryHour() {
     return ", mỗi tiếng";
