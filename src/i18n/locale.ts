@@ -38,6 +38,8 @@ export interface Locale {
   commaMonthX0ThroughMonthX1?(): string;
   commaYearX0ThroughYearX1?(): string;
   commaDayX0ThroughDayX1?(): string;
+  // a range of numbers or times inside a list ("5-10,20"), when it can not share the wording of day and month names
+  commaNumberX0ThroughNumberX1?(): string;
   first(s?: string): string;
   second(s?: string): string;
   third(s?: string): string;

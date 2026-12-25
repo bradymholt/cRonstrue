@@ -1152,6 +1152,53 @@ describe("i18n", function () {
         "Saat 12:23, yanvardan marta qədər",
       );
     });
+
+    // Numbers and times in a list have no case endings, unlike the day and month names in the last two.
+    it("5-10,20 * * * *", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string, { locale: "az" }), "Saatın 5-10 və 20 dəqiqələrində");
+    });
+
+    it("5-10,20 * * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "az" }),
+        "Dəqiqənin 5-10 və 20 saniyələrində",
+      );
+    });
+
+    it("* 9,17 * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "az" }),
+        "Hər dəqiqə, saat 09:00-09:59 və 17:00-17:59",
+      );
+    });
+
+    it("0 0 1,10-15 * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "az" }),
+        "Saat 00:00, ayın 1 və 10-15 günləri",
+      );
+    });
+
+    it("0 0 0 1 1 * 2025,2027-2029", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "az" }),
+        "Saat 00:00, ayın 1-ci günü, yalnız yanvarda, yalnız 2025 və 2027-2029 ili",
+      );
+    });
+
+    it("0 0 * * 1,3-5", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "az" }),
+        "Saat 00:00, yalnız bazar ertəsi və çərşənbədən cüməyə qədər",
+      );
+    });
+
+    it("0 0 * 1,3-5 *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "az" }),
+        "Saat 00:00, yalnız yanvarda və martdan maya qədər",
+      );
+    });
   });
 
   describe("vi", function () {
