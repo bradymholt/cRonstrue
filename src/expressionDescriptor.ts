@@ -394,7 +394,7 @@ export class ExpressionDescriptor {
             } else if (dropsDayAnd) {
               format = dayWithAnd.substring(andWord.length).replace(/^\s+/, "");
             } else {
-              format = this.i18n.commaAndOnX0();
+              format = this.i18n.commaAndOnX0(s);
             }
           }
 
