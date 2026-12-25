@@ -255,6 +255,9 @@ export class CronParser {
     }
 
     if (this.dayOfWeekStartIndexZero) {
+      // 7 is the last day, so a step from it has no later day to step to: "7/2" is Sunday alone, unlike "0/2"
+      expressionParts[5] = expressionParts[5].replace(/^7\/[1-9]\d*$/, "7");
+
       // "0-7" runs from Sunday to Sunday again, i.e. every day. Read it as 0-6 so that 7 => 0 below
       // does not turn it into "0-0" (Sunday through Sunday).
       expressionParts[5] = expressionParts[5]
@@ -398,12 +401,15 @@ export class CronParser {
            For example:
            - month part '3/2' will be converted to '3-12/2' (every 2 months between March and December)
            - DOW part '3/2' will be converted to '3-6/2' (every 2 days between Tuesday and Saturday)
+
+         A step from the last value has no later value to step to, so it is that value alone: month part '12/2' is '12'.
       */
 
       const stepRangeThrough = STEP_RANGE_THROUGH[i];
       if (stepRangeThrough && expressionParts[i].indexOf("/") > -1 && !/^\*|\-|\,/.test(expressionParts[i])) {
-        const parts = expressionParts[i].split("/");
-        expressionParts[i] = `${parts[0]}-${stepRangeThrough}/${parts[1]}`;
+        const [start, step] = expressionParts[i].split("/");
+        expressionParts[i] =
+          start === stepRangeThrough && /^[1-9]\d*$/.test(step) ? start : `${start}-${stepRangeThrough}/${step}`;
       } else if ((stepRangeThrough || i == 3) && expressionParts[i].indexOf(",") > -1) {
         // An "X/1" item of a list runs from X to the last value, so give it that range: "2/1,6" is "2-12/1,6" and
         // "5/1,*\/10" is "5-31/1,*\/10". Without it a step of 1, which is left out ("every 1 month") or dropped ("every
