@@ -66,5 +66,25 @@ describe("CronParser", function () {
       assert.equal(parsedReboot.length, 7);
       assert.equal(parsedReboot[0], "@reboot");
     });
+
+    it("should parse cron @ expression with leading and trailing whitespace", function () {
+      assert.deepEqual(new CronParser("  @weekly  ").parse(), new CronParser("@weekly").parse());
+    });
+
+    it("should parse @reboot expression with leading and trailing whitespace", function () {
+      const parsedReboot = new CronParser("  @reboot  ").parse();
+      assert.equal(parsedReboot.length, 7);
+      assert.equal(parsedReboot[0], "@reboot");
+    });
+
+    it("should parse uppercase and mixed-case special @ expressions", function () {
+      assert.deepEqual(new CronParser("@DAILY").parse(), new CronParser("@daily").parse());
+      assert.deepEqual(new CronParser("@Reboot").parse(), ["@reboot", "", "", "", "", "", ""]);
+    });
+
+    it("should trim and lowercase input in parseSpecial", function () {
+      const parser = new CronParser("@daily");
+      assert.equal(parser.parseSpecial("  @DAILY  "), "0 0 * * *");
+    });
   });
 });
