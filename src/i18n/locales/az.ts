@@ -51,6 +51,11 @@ export class az implements Locale {
   commaMonthX0ThroughMonthX1() {
     return ", %s %s qədər";
   }
+  // Day and month names carry the case endings of "from X to Y" themselves, but
+  // numbers and times do not, so a range of them in a list is written as "10-15".
+  commaNumberX0ThroughNumberX1() {
+    return ", %s-%s";
+  }
   commaYearX0ThroughYearX1() {
     return ", %s ilindən %s ilinə qədər";
   }

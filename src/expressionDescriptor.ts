@@ -224,6 +224,7 @@ export class ExpressionDescriptor {
       single: (s) => s,
       increment: (s) => StringUtilities.format(this.i18n.everyX0Seconds(s), s),
       range: () => this.i18n.secondsX0ThroughX1PastTheMinute(),
+      listRange: (s) => this.getNumberListRange(s),
       format: (s) =>
         parseInt(s) < 20
           ? this.i18n.atX0SecondsPastTheMinute(s)
@@ -241,6 +242,7 @@ export class ExpressionDescriptor {
       single: (s) => s,
       increment: (s) => StringUtilities.format(this.i18n.everyX0Minutes(s), s),
       range: () => this.i18n.minutesX0ThroughX1PastTheHour(),
+      listRange: (s) => this.getNumberListRange(s),
       // "Every hour" is only for a whole minute part of 0 ("0 * * * *"). A 0 item of a list with a step
       // ("0,10-50/20") or the start of a step item ("5,0/20") is "on the hour".
       format: (s) =>
@@ -263,6 +265,7 @@ export class ExpressionDescriptor {
       single: (s, form) => this.formatTime(s, form === 2 && this.expressionParts[1] !== "0" ? "59" : "0", ""),
       increment: (s) => StringUtilities.format(this.i18n.everyX0Hours(s), s),
       range: () => this.i18n.betweenX0AndX1(),
+      listRange: (s) => this.getNumberListRange(s),
       format: (s) => this.i18n.atX0(s),
       bounds: { min: 0, max: 23 },
     });
@@ -561,7 +564,7 @@ export class ExpressionDescriptor {
                 s == "L" ? this.i18n.lastDay() : this.i18n.dayX0 ? StringUtilities.format(this.i18n.dayX0(), s) : s,
               increment: (s) => (s == "1" ? this.i18n.commaEveryDay() : this.i18n.commaEveryX0Days(s)),
               range: (s) => this.i18n.commaBetweenDayX0AndX1OfTheMonth(s),
-              listRange: (s) => this.i18n.commaDayX0ThroughDayX1?.() || this.i18n.commaX0ThroughX1(s),
+              listRange: (s) => this.i18n.commaDayX0ThroughDayX1?.() || this.getNumberListRange(s),
               // a lone L item of a list with a step ("1-5/2,L") has no day number to put in "on day %s"
               format: (s) => (s == "L" ? this.i18n.commaOnTheLastDayOfTheMonth() : this.i18n.commaOnDayX0OfTheMonth(s)),
             });
@@ -579,8 +582,13 @@ export class ExpressionDescriptor {
       single: (s) => (/^\d+$/.test(s) ? new Date(parseInt(s), 1).getFullYear().toString() : s),
       increment: (s) => StringUtilities.format(this.i18n.commaEveryX0Years(s), s),
       range: () => this.i18n.commaYearX0ThroughYearX1?.() || this.i18n.commaX0ThroughX1(),
+      listRange: (s) => this.getNumberListRange(s),
       format: (s) => (this.i18n.commaOnlyInYearX0 ? this.i18n.commaOnlyInYearX0() : this.i18n.commaOnlyInX0(s)),
     });
+  }
+
+  private getNumberListRange(s: string): string {
+    return this.i18n.commaNumberX0ThroughNumberX1?.() || this.i18n.commaX0ThroughX1(s);
   }
 
   protected getSegmentDescription(expression: string, describers: SegmentDescribers): string | null {
