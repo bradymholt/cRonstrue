@@ -305,6 +305,35 @@ describe("Cronstrue", function () {
       );
     });
 
+    it("0 0 * * 7/2", function () {
+      // A step from the last day has no later day to step to, unlike "0/2"
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Sunday");
+    });
+
+    it("0 0 * * SAT/2", function () {
+      assert.equal(cronstrue.toString(this.test?.title as string), "At 12:00 AM, only on Saturday");
+    });
+
+    it("0 0 * * 7/2 with dayOfWeekStartIndexZero false", function () {
+      assert.equal(
+        cronstrue.toString("0 0 * * 7/2", { dayOfWeekStartIndexZero: false }),
+        "At 12:00 AM, only on Saturday",
+      );
+    });
+
+    it("0 0 1 12/2 *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string),
+        "At 12:00 AM, on day 1 of the month, only in December",
+      );
+    });
+
+    it("0 0 * * 7/0", function () {
+      assert.throws(function () {
+        cronstrue.toString("0 0 * * 7/0");
+      }, "step value must be greater than 0");
+    });
+
     it("0 0 * * 3,7/1", function () {
       // "7/1" runs on Sunday only (7 is the last day), unlike "0/1"
       assert.equal(
