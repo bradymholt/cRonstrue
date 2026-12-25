@@ -98,6 +98,13 @@ describe("i18n", function () {
         "Cada 5 minutos, entre las 15:00 y las 15:59, de lunes a viernes",
       );
     });
+
+    it("0 9 * * 1#1", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { locale: "es" }),
+        "A las 09:00, en el primer lunes del mes",
+      );
+    });
   });
 
   describe("fr", function () {
