@@ -49,14 +49,15 @@ export class CronParser {
   parse(): string[] {
     let parsed: string[];
 
-    const expression = this.expression ?? "";
+    const expression = (this.expression ?? "").trim();
+    const lowerExpression = expression.toLowerCase();
 
-    if (expression === "@reboot") {
+    if (lowerExpression === "@reboot") {
       // Special handling for @reboot - create a marker array with a special format
       parsed = ["@reboot", "", "", "", "", "", ""];
       return parsed;
-    } else if (expression.startsWith("@")) {
-      const special = this.parseSpecial(this.expression);
+    } else if (lowerExpression.startsWith("@")) {
+      const special = this.parseSpecial(lowerExpression);
       parsed = this.extractParts(special);
     } else {
       parsed = this.extractParts(this.expression);
@@ -114,7 +115,7 @@ export class CronParser {
       "@hourly": "0 * * * *",
     };
 
-    const special = specialExpressions[expression];
+    const special = specialExpressions[expression.trim().toLowerCase()];
     if (!special) {
       throw new Error("Unknown special expression.");
     }
