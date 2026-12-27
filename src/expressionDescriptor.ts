@@ -711,13 +711,13 @@ export class ExpressionDescriptor {
     const step = parseInt(stepValue);
     const length = range.max - range.min + 1;
 
-    // A range with a step ("2-30/7") already states its bounds. A dividing step
-    // is a constant interval for */N; numeric starts >= step on such a step
-    // (e.g. 20/15) stay unexpanded.
+    // A range with a step ("2-30/7") already states its bounds. An evenly dividing step
+    // is a constant interval only if the first value is within one step of the minimum:
+    // "5/15" is, but "20/15" matches 20, 35 and 50.
     const coversWholeField = start === "*" || /^\d+$/.test(start);
     const firstValue = start === "*" ? range.min : Number(start);
     const isUsableStep = Number.isInteger(step) && step > 1;
-    const dividesEvenly = isUsableStep && length % step === 0;
+    const dividesEvenly = isUsableStep && length % step === 0 && firstValue - range.min < step;
 
     if (!coversWholeField || !isUsableStep || dividesEvenly) {
       return "";

@@ -1985,6 +1985,21 @@ describe("Cronstrue", function () {
       );
     });
 
+    it("20/15 * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { verbose: true }),
+        "Every 15 minutes, starting at 20 minutes past the hour, at 20, 35, and 50 minutes past the hour, every hour, every day",
+      );
+    });
+
+    // The first value is within one step of the minimum, so the interval is constant
+    it("5/15 * * * *", function () {
+      assert.equal(
+        cronstrue.toString(this.test?.title as string, { verbose: true }),
+        "Every 15 minutes, starting at 5 minutes past the hour, every hour, every day",
+      );
+    });
+
     // A step which divides the field evenly is a constant interval and stays as it is
     it("*/15 * * * *", function () {
       assert.equal(
