@@ -248,6 +248,24 @@ describe("i18n", function () {
     });
   });
 
+  describe("cs", function () {
+    [
+      ["*/3 * * * * *", "Každé 3 sekundy"],
+      ["*/2 * * * *", "Každé 2 minuty"],
+      ["*/12 * * * *", "Každých 12 minut"],
+      ["0 */4 * * *", "V celou hodinu, každé 4 hodiny"],
+      ["0 */6 * * *", "V celou hodinu, každých 6 hodin"],
+      ["0 0 */2 * *", "V 00:00, každé 2 dny"],
+      ["0 0 */5 * *", "V 00:00, každých 5 dnů"],
+      ["0 0 1 */3 *", "V 00:00, 1. den v měsíci, každé 3 měsíce"],
+      ["0 0 L-1 * *", "V 00:00, 1 den před posledním dnem v měsíci"],
+      ["0 0 L-3 * *", "V 00:00, 3 dny před posledním dnem v měsíci"],
+    ].forEach(([expression, expected]) => {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "cs" }), expected);
+      });
+    });
+  });
   describe("pl", function () {
     it("* * * * *", function () {
       assert.equal(cronstrue.toString(this.test?.title as string, { locale: "pl" }), "Co minutę");
@@ -258,6 +276,22 @@ describe("i18n", function () {
         cronstrue.toString(this.test?.title as string, { locale: "pl" }),
         "Co 5 minut, od 15:00 do 15:59, od poniedziałek do piątek",
       );
+    });
+
+    [
+      ["*/3 * * * * *", "Co 3 sekundy"],
+      ["*/2 * * * *", "Co 2 minuty"],
+      ["*/12 * * * *", "Co 12 minut"],
+      ["*/22 * * * *", "Co 22 minuty"],
+      ["0 */4 * * *", "O pełnej godzinie, co 4 godziny"],
+      ["0 */6 * * *", "O pełnej godzinie, co 6 godzin"],
+      ["0 0 1 */3 *", "O 00:00, 1-ego dnia miesiąca, co 3 miesiące"],
+      ["0 0 1 */6 *", "O 00:00, 1-ego dnia miesiąca, co 6 miesięcy"],
+      ["0 0 L-1 * *", "O 00:00, 1 dzień przed ostatnim dniem miesiąca"],
+    ].forEach(([expression, expected]) => {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "pl" }), expected);
+      });
     });
   });
   describe("pt_BR", function () {

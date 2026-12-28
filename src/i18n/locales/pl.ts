@@ -2,6 +2,10 @@
 
 import { Locale } from "../locale";
 import { startsWithRange } from "../localeHelpers";
+
+// 2, 3, 4, 22, 23, 24, 32... but not 12, 13, 14
+const isFew = (s?: string) => /(^|[^1])[234]$/.test(s || "");
+
 export class pl implements Locale {
   use24HourTimeFormatByDefault() {
     return true;
@@ -39,11 +43,11 @@ export class pl implements Locale {
   commaEveryX0DaysOfTheWeek() {
     return ", co %s dni tygodnia";
   }
-  commaEveryX0Months() {
-    return ", co %s miesięcy";
+  commaEveryX0Months(s?: string) {
+    return isFew(s) ? ", co %s miesiące" : ", co %s miesięcy";
   }
-  commaEveryX0Years() {
-    return ", co %s lat";
+  commaEveryX0Years(s?: string) {
+    return isFew(s) ? ", co %s lata" : ", co %s lat";
   }
   commaOnDayX0OfTheMonth() {
     return ", %s-ego dnia miesiąca";
@@ -66,8 +70,8 @@ export class pl implements Locale {
   commaOnTheLastWeekdayOfTheMonth() {
     return ", ostatni dzień roboczy miesiąca";
   }
-  commaDaysBeforeTheLastDayOfTheMonth() {
-    return ", %s dni przed ostatnim dniem miesiąca";
+  commaDaysBeforeTheLastDayOfTheMonth(s?: string) {
+    return s === "1" ? ", %s dzień przed ostatnim dniem miesiąca" : ", %s dni przed ostatnim dniem miesiąca";
   }
   commaOnTheLastX0OfTheMonth() {
     return ", ostatni %s miesiąca";
@@ -93,14 +97,14 @@ export class pl implements Locale {
   everySecond() {
     return "co sekundę";
   }
-  everyX0Hours() {
-    return "co %s godzin";
+  everyX0Hours(s?: string) {
+    return isFew(s) ? "co %s godziny" : "co %s godzin";
   }
-  everyX0Minutes() {
-    return "co %s minut";
+  everyX0Minutes(s?: string) {
+    return isFew(s) ? "co %s minuty" : "co %s minut";
   }
-  everyX0Seconds() {
-    return "co %s sekund";
+  everyX0Seconds(s?: string) {
+    return isFew(s) ? "co %s sekundy" : "co %s sekund";
   }
   fifth() {
     return "piąty";
