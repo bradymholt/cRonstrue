@@ -161,7 +161,7 @@ export class ru implements Locale {
     return s && s.substring(0, s.indexOf("-")) == "2" ? ", со %s по %s число месяца" : ", с %s по %s число месяца";
   }
   commaOnDayX0OfTheMonth(s?: string) {
-    return startsWithRange(s) ? ", %s число месяца" : s && s[0] == "2" ? ", во %s число месяца" : ", в %s число месяца";
+    return startsWithRange(s) ? ", %s число месяца" : ", %s числа месяца";
   }
   commaEveryX0Years(s?: string) {
     return getPhraseByNumber(s, [", каждый %s год", ", каждые %s года", ", каждые %s лет"]);
@@ -179,18 +179,18 @@ export class ru implements Locale {
   }
   monthsOfTheYear() {
     return [
-      "январь",
-      "февраль",
-      "март",
-      "апрель",
-      "май",
-      "июнь",
-      "июль",
-      "август",
-      "сентябрь",
-      "октябрь",
-      "ноябрь",
-      "декабрь",
+      "в январе",
+      "в феврале",
+      "в марте",
+      "в апреле",
+      "в мае",
+      "в июне",
+      "в июле",
+      "в августе",
+      "в сентябре",
+      "в октябре",
+      "в ноябре",
+      "в декабре",
     ];
   }
   monthsOfTheYearInCase(f?: number) {
@@ -209,7 +209,20 @@ export class ru implements Locale {
           "ноября",
           "декабря",
         ]
-      : this.monthsOfTheYear();
+      : [
+          "январь",
+          "февраль",
+          "март",
+          "апрель",
+          "май",
+          "июнь",
+          "июль",
+          "август",
+          "сентябрь",
+          "октябрь",
+          "ноябрь",
+          "декабрь",
+        ];
   }
 
   atReboot() {
