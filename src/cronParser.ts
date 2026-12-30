@@ -362,7 +362,9 @@ export class CronParser {
     //     For example:
     //     0-20/3 9 * * * => 0-20/3 9-9 * * * (9 => 9-9) => Every 3 minutes, minutes 0 through 20 past the hour, between 09:00 AM and 09:59 AM
     //     */5 3 * * * => */5 3-3 * * * (3 => 3-3) => Every 5 minutes, between 03:00 AM and 03:59 AM
-    const minutesOrSecondsVary = /\*|\//.test(expressionParts[1]) || /\*|\//.test(expressionParts[0]);
+    // Seconds that vary at minute 0 do not span the hour: "* 0 9 * * *" only runs from 09:00:00 to 09:00:59.
+    const minutesOrSecondsVary =
+      /\*|\//.test(expressionParts[1]) || (expressionParts[1] != "0" && /\*|\//.test(expressionParts[0]));
     if (!/\*|\-|\,|\//.test(expressionParts[2]) && minutesOrSecondsVary) {
       expressionParts[2] += `-${expressionParts[2]}`;
     }
