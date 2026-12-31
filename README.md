@@ -202,6 +202,7 @@ The following locales can be passed in for the `locale` option.  Thank you to th
 | `fi` | Finnish | [Mikael Rosenberg](https://github.com/MR77FI) |
 | `fr` | French | [Arnaud TAMAILLON](https://github.com/Greybird) |
 | `he` | Hebrew | [Ilan Firsov](https://github.com/IlanF) |
+| `hi` | Hindi | [Lakshya](https://github.com/iLakshya04) |
 | `hr` | Croatian | [Rok Šekoranja](https://github.com/Rookxc) |
 | `hu` | Hungarian | [Orcsity Norbert](https://github.com/Northber), Szabó Dániel |
 | `id` | Indonesian | [Hasan Basri](https://github.com/hasanbasri1993) |

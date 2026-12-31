@@ -9,6 +9,12 @@ export interface Locale {
   */
   conciseVerbosityReplacements?(): Record<string, string>;
   setPeriodBeforeTime?(): boolean;
+  /**
+   * True if the language says the date before the time, as in Hindi "महीने की 1 तारीख को 09:00 AM पर" (word for word:
+   * "month's 1 date on 09:00 AM at"). The hours then come before the minutes, a range or start before its step
+   * ("Monday through Friday every 2 days"), and at() and atSpace() go after the time.
+   */
+  dateBeforeTime?(): boolean;
   pm?(): string;
   am?(): string;
   use24HourTimeFormatByDefault(): boolean;
@@ -66,7 +72,7 @@ export interface Locale {
   commaBetweenDayX0AndX1OfTheMonth(s?: string): string;
   commaOnDayX0OfTheMonth(s?: string): string;
   commaEveryX0Years(s?: string): string;
-  commaStartingX0(): string;
+  commaStartingX0(s?: string): string;
   dayX0?(): string;
   daysOfTheWeek(): string[];
   /** If multiple forms are needed in "%s through %s"
