@@ -164,9 +164,11 @@ export class hi implements Locale {
   commaEveryX0Years() {
     return ", हर %s साल में";
   }
-  // "05:00 AM से" (from 05:00 AM). It replaces "को" (on), and isn't needed after "बाद" (after) or "ही" (as soon as).
+  // "05:00 AM से" (from 05:00 AM). It replaces "को" (on) or "में" (in), and isn't needed after "बाद" (after) or "ही" (as
+  // soon as). "केवल" (only) is dropped too: "केवल शनिवार को" (only on Saturday) becomes "शनिवार से" (from Saturday).
   commaStartingX0(s = "") {
-    return / (?:बाद|ही)$/.test(s) ? s : s.replace(/(?: को)?$/, " से");
+    if (/ (?:बाद|ही)$/.test(s)) return s;
+    return s.replace(/^केवल /, "").replace(/(?: को| में)?$/, " से");
   }
   daysOfTheWeek() {
     return ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
