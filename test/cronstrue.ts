@@ -2137,6 +2137,19 @@ describe("Cronstrue", function () {
       }, "DOW part must be >= 0 and <= 6");
     });
 
+    it("dayOfWeek 'L' not following a single day", function () {
+      for (const dow of ["L-3", "3-L", "5L-3", "1-5L", "L/2", "LL", "1,L-3"]) {
+        assert.throws(function () {
+          cronstrue.toString(`0 0 * * ${dow}`);
+        }, "DOW 'L' must follow a single day of the week");
+      }
+
+      // Controls: "L" alone and a single day followed by "L" are still described
+      assert.equal(cronstrue.toString("0 0 * * L"), "At 12:00 AM, only on Saturday");
+      assert.equal(cronstrue.toString("0 0 * * 5L"), "At 12:00 AM, on the last Friday of the month");
+      assert.equal(cronstrue.toString("0 0 * * FRIL"), "At 12:00 AM, on the last Friday of the month");
+    });
+
     it("garbage expression", function () {
       assert.throws(function () {
         cronstrue.toString("sdlksldksldksd");

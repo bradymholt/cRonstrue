@@ -69,6 +69,12 @@ export default class RangeValidator {
         const nthString = part.substring(part.indexOf("#") + 1);
         assert(/^[1-5]$/.test(nthString), "DOW nth weekday must be >= 1 and <= 5");
       }
+      // "L" alone is normalized to "6" before validation, so a part that still
+      // contains it is only valid as a single day followed by "L" (e.g. "5L").
+      // Anything else ("L-3", "3-L", "LL") would be described with "undefined".
+      if (part.indexOf("L") > -1) {
+        assert(/^\dL$/.test(part), "DOW 'L' must follow a single day of the week");
+      }
     }
 
     assertInRange(
