@@ -65,7 +65,7 @@ export class ja implements Locale {
     return "、%s から %s まで";
   }
   commaAndX0ThroughX1() {
-    return "、%s から %s まで";
+    return "、または %s から %s まで";
   }
   first(): string {
     return "1 番目";
@@ -152,7 +152,7 @@ export class ja implements Locale {
     return "最終日";
   }
   commaAndOnX0() {
-    return "、〜と %s";
+    return "、または %s";
   }
   daysOfTheWeek() {
     return ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"];

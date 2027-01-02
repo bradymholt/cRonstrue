@@ -825,6 +825,25 @@ describe("i18n", function () {
         assert.equal(cronstrue.toString(expression, { locale: "ja" }), expected);
       });
     });
+
+    // Cron runs on either day when neither field starts with "*", so the day of week starts with "または" ("or")
+    [
+      ["0 0 15 * 1", "次において実施00:00、月の 15 日目、または 月曜日"],
+      ["0 0 15 * 1,3", "次において実施00:00、月の 15 日目、または 月曜日と 水曜日"],
+      ["0 0 15 * 1-5", "次において実施00:00、月の 15 日目、または 月曜日 から 金曜日 まで"],
+      ["0 0 15 * 1-3,5", "次において実施00:00、月の 15 日目、または 月曜日 から 水曜日 までと 金曜日"],
+      ["0 0 15 * 1-5/2", "次において実施00:00、月の 15 日目、または 週のうち 2 日ごと、月曜日 から 金曜日 まで"],
+      [
+        "0 0 15 * 1-5/2,6",
+        "次において実施00:00、月の 15 日目、または 週のうち 2 日ごと、月曜日 から 金曜日 までと 土曜日",
+      ],
+      ["0 0 15 * 1#2", "次において実施00:00、月の 15 日目、または 月のうち 2 番目 月曜日"],
+      ["0 0 15 * 5L", "次において実施00:00、月の 15 日目、または 月の最後の 金曜日 に"],
+    ].forEach(([expression, expected]) => {
+      it(expression, function () {
+        assert.equal(cronstrue.toString(expression, { locale: "ja" }), expected);
+      });
+    });
   });
 
   describe("ko", function () {
